@@ -1511,6 +1511,8 @@ CreateCampaign Create campaign
 
 Create a campaign. A campaign is part of an Application and contains a set of rules.
 
+You can use this endpoint along with [structured rulesets](https://docs.talon.one/management-api#tag/Campaigns/operation/createRulesetV2) to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
+
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param applicationId The ID of the Application. It is displayed in your Talon.One deployment URL.
 	@return ApiCreateCampaignRequest
@@ -3030,9 +3032,10 @@ func (r ApiCreateRulesetV2Request) Execute() (*RulesetV2, *http.Response, error)
 /*
 CreateRulesetV2 Create ruleset (V2)
 
-Create a ruleset from promotion and strikethrough rules in the V2 JSON block format. A ruleset is a revision of all the rules of a campaign.
-
+Create a ruleset from promotion and strikethrough rules in a structured JSON block format. A ruleset is a revision of all the rules of a campaign.
 Only the first block of a rule can be a condition. Every other block must be an effect.
+
+You can use this endpoint to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param applicationId The ID of the Application. It is displayed in your Talon.One deployment URL.

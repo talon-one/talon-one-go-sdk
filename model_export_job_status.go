@@ -20,8 +20,8 @@ type ExportJobStatus string
 
 // List of ExportJobStatus
 const (
-	IDLE    ExportJobStatus = "idle"
-	RUNNING ExportJobStatus = "running"
+	EXPORTJOBSTATUS_IDLE    ExportJobStatus = "idle"
+	EXPORTJOBSTATUS_RUNNING ExportJobStatus = "running"
 )
 
 // All allowed values of ExportJobStatus enum

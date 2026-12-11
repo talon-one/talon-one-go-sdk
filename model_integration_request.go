@@ -18,7 +18,7 @@ import (
 // checks if the IntegrationRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IntegrationRequest{}
 
-// IntegrationRequest The body of a V2 integration API request (customer session update). Next to the customer session details, this contains an optional listing of extra properties that should be returned in the response.
+// IntegrationRequest The body of a V2 integration API request (customer session update).
 type IntegrationRequest struct {
 	// The customer session update details.
 	CustomerSession NewCustomerSessionV2 `json:"customerSession"`

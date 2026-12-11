@@ -67,7 +67,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -140,7 +140,7 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -206,7 +206,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -272,7 +272,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -344,7 +344,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -410,7 +410,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -478,7 +478,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -546,7 +546,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -614,7 +614,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -684,7 +684,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -752,7 +752,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -825,7 +825,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -898,7 +898,7 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -981,7 +981,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -1063,7 +1063,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -1147,7 +1147,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -1225,11 +1225,11 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
-	customerSessionId := "customerSessionId_example" // string | The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint. **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp). 
+	customerSessionId := "customerSessionId_example" // string | The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.  **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp). 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1249,7 +1249,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**customerSessionId** | **string** | The &#x60;integration ID&#x60; of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager&#39;s **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint. **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with &#x60;%20&#x60;. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).  | 
+**customerSessionId** | **string** | The &#x60;integration ID&#x60; of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager&#39;s **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.  **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with &#x60;%20&#x60;. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).  | 
 
 ### Other Parameters
 
@@ -1295,7 +1295,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -1366,7 +1366,7 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -1448,7 +1448,7 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -1525,7 +1525,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -1613,7 +1613,7 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -1704,7 +1704,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -1792,7 +1792,7 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -1883,7 +1883,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -1954,7 +1954,7 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -2036,7 +2036,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -2118,7 +2118,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -2193,7 +2193,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -2264,7 +2264,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -2339,11 +2339,11 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
-	customerSessionId := "customerSessionId_example" // string | The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint. 
+	customerSessionId := "customerSessionId_example" // string | The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint. 
 	idempotencyKey := "idempotencyKey_example" // string | A unique identifier that enables idempotent processing. Include it to ensure that the request is processed only once, even if you send it several times. (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -2364,7 +2364,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**customerSessionId** | **string** | The &#x60;integration ID&#x60; of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager&#39;s **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.  | 
+**customerSessionId** | **string** | The &#x60;integration ID&#x60; of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager&#39;s **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.  | 
 
 ### Other Parameters
 
@@ -2411,11 +2411,11 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
-	customerSessionId := "customerSessionId_example" // string | The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint. 
+	customerSessionId := "customerSessionId_example" // string | The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint. 
 	returnIntegrationRequest := *openapiclient.NewReturnIntegrationRequest(*openapiclient.NewNewReturn([]openapiclient.ReturnedCartItem{*openapiclient.NewReturnedCartItem()})) // ReturnIntegrationRequest | body
 	dry := true // bool | Indicates whether to persist the changes. Changes are ignored when `dry=true`.  (optional)
 	runRuleEngine := true // bool | When set to `true`, reevaluates the updated session after items are returned. Only reevaluates campaigns where `reevaluateOnReturn` is set to `true` and which produced an effect when the session was closed.  (optional)
@@ -2439,7 +2439,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**customerSessionId** | **string** | The &#x60;integration ID&#x60; of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager&#39;s **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.  | 
+**customerSessionId** | **string** | The &#x60;integration ID&#x60; of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager&#39;s **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.  | 
 
 ### Other Parameters
 
@@ -2489,7 +2489,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -2561,7 +2561,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -2635,7 +2635,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -2707,7 +2707,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -2782,7 +2782,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -2856,7 +2856,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -2926,7 +2926,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -2998,7 +2998,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -3062,11 +3062,11 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
-	integrationId := "integrationId_example" // string | The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier. **Note**: It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp). 
+	integrationId := "integrationId_example" // string | The integration identifier for this customer profile. Must be:  - Unique within the deployment.  - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.   Once set, you cannot update this identifier.  **Note**: It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp). 
 	customerProfileIntegrationRequestV2 := *openapiclient.NewCustomerProfileIntegrationRequestV2() // CustomerProfileIntegrationRequestV2 | body
 	runRuleEngine := true // bool | Indicates whether to run the Rule Engine.  If `true`, the response includes: - The effects generated by the triggered campaigns are returned in the `effects` property. - The created coupons and referral objects.  If `false`: - The rules are not executed and the `effects` property is always empty. - The response time improves. - You cannot use `responseContent` in the body.  (optional) (default to false)
 	dry := true // bool | (Only works when `runRuleEngine=true`) Indicates whether to persist the changes. Changes are ignored when `dry=true`.  When set to `true`, you can use the `evaluableCampaignIds` body property to select specific campaigns to run.  (optional)
@@ -3090,7 +3090,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**integrationId** | **string** | The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier. **Note**: It must be URL-encoded. For example, replace spaces with &#x60;%20&#x60;. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).  | 
+**integrationId** | **string** | The integration identifier for this customer profile. Must be:  - Unique within the deployment.  - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.   Once set, you cannot update this identifier.  **Note**: It must be URL-encoded. For example, replace spaces with &#x60;%20&#x60;. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).  | 
 
 ### Other Parameters
 
@@ -3140,7 +3140,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
@@ -3211,11 +3211,11 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/talon-one/talon-one-go-sdk/v26"
+	openapiclient "github.com/talon-one/talon-one-go-sdk/v99"
 )
 
 func main() {
-	customerSessionId := "customerSessionId_example" // string | The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint. **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp). 
+	customerSessionId := "customerSessionId_example" // string | The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.  **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp). 
 	integrationRequest := *openapiclient.NewIntegrationRequest(*openapiclient.NewNewCustomerSessionV2()) // IntegrationRequest | body
 	dry := true // bool | Indicates whether to persist the changes. Changes are ignored when `dry=true`.  When set to `true`: - The endpoint considers **only** the payload that you pass when **closing** the session.   When you do not use the `dry` parameter, the endpoint behaves as a typical PUT endpoint. Each update builds upon the previous ones. - You can use the `evaluableCampaignIds` body property to select specific campaigns to run.  [See the docs](https://docs.talon.one/docs/dev/integration-api/dry-requests).  (optional)
 	now := time.Now() // time.Time | A timestamp value of a future date that acts as a current date when included in the query.  Use this parameter, for example, to test campaigns that would be evaluated for this customer session in the future (say, [scheduled campaigns](https://docs.talon.one/docs/product/campaigns/settings/managing-campaign-schedule)).  > [!note] **Note** > - It must be an RFC3339 timestamp string. > - It can **only** be a date in the future. > - It can **only** be used if the `dry` parameter in the query is set to `true`.  (optional)
@@ -3239,7 +3239,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**customerSessionId** | **string** | The &#x60;integration ID&#x60; of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager&#39;s **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint. **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with &#x60;%20&#x60;. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).  | 
+**customerSessionId** | **string** | The &#x60;integration ID&#x60; of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager&#39;s **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.  **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with &#x60;%20&#x60;. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).  | 
 
 ### Other Parameters
 

@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the AwardLoyaltyPointsBlock type satisfies the MappedNullable interface at compile time
@@ -27,8 +28,9 @@ type AwardLoyaltyPointsBlock struct {
 	// Semantic labels attached to this block.
 	Tags []string `json:"tags,omitempty"`
 	// The human-readable label attached to the awarded points.
-	Name    string                          `json:"name"`
-	Program AwardLoyaltyPointsBlock1Program `json:"program"`
+	Name string `json:"name"`
+	// The loyalty program points are added to.
+	Program LoyaltyProgramBlockReference `json:"program"`
 	// The customer profile that receives the points. `Current` targets the customer in the current session; `Advocate` targets the person who invited their friend via referral program.
 	Recipient string `json:"recipient"`
 	// The name of the subledger to add points to. Can be empty if this block adds points to the loyalty program's main ledger instead of a subledger.
@@ -52,11 +54,33 @@ type AwardLoyaltyPointsBlock struct {
 
 type _AwardLoyaltyPointsBlock AwardLoyaltyPointsBlock
 
+func (o *AwardLoyaltyPointsBlock) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Recipient json.RawMessage `json:"recipient"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Recipient; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "recipient")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "Current" && value != "Advocate" {
+			return fmt.Errorf("invalid value %q for property %s", value, "recipient")
+		}
+	}
+	return nil
+}
+
 // NewAwardLoyaltyPointsBlock instantiates a new AwardLoyaltyPointsBlock object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func BuildAwardLoyaltyPointsBlock(type_ string, name string, program AwardLoyaltyPointsBlock1Program, recipient string, subledger string, target AwardLoyaltyPointsTarget, value AwardLoyaltyPointsBlock1Value) *AwardLoyaltyPointsBlock {
+func BuildAwardLoyaltyPointsBlock(type_ string, name string, program LoyaltyProgramBlockReference, recipient string, subledger string, target AwardLoyaltyPointsTarget, value AwardLoyaltyPointsBlock1Value) *AwardLoyaltyPointsBlock {
 	this := AwardLoyaltyPointsBlock{}
 	this.Type = type_
 	this.Name = name
@@ -189,9 +213,9 @@ func (o *AwardLoyaltyPointsBlock) SetName(v string) {
 }
 
 // GetProgram returns the Program field value
-func (o *AwardLoyaltyPointsBlock) GetProgram() AwardLoyaltyPointsBlock1Program {
+func (o *AwardLoyaltyPointsBlock) GetProgram() LoyaltyProgramBlockReference {
 	if o == nil {
-		var ret AwardLoyaltyPointsBlock1Program
+		var ret LoyaltyProgramBlockReference
 		return ret
 	}
 
@@ -200,7 +224,7 @@ func (o *AwardLoyaltyPointsBlock) GetProgram() AwardLoyaltyPointsBlock1Program {
 
 // GetProgramOk returns a tuple with the Program field value
 // and a boolean to check if the value has been set.
-func (o *AwardLoyaltyPointsBlock) GetProgramOk() (*AwardLoyaltyPointsBlock1Program, bool) {
+func (o *AwardLoyaltyPointsBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -208,7 +232,7 @@ func (o *AwardLoyaltyPointsBlock) GetProgramOk() (*AwardLoyaltyPointsBlock1Progr
 }
 
 // SetProgram sets field value
-func (o *AwardLoyaltyPointsBlock) SetProgram(v AwardLoyaltyPointsBlock1Program) {
+func (o *AwardLoyaltyPointsBlock) SetProgram(v LoyaltyProgramBlockReference) {
 	o.Program = v
 }
 
@@ -552,6 +576,9 @@ func (o AwardLoyaltyPointsBlock) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *AwardLoyaltyPointsBlock) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -573,8 +600,19 @@ func (o *AwardLoyaltyPointsBlock) UnmarshalJSON(data []byte) (err error) {
 		return err
 	}
 
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
 	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}

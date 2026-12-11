@@ -13,302 +13,114 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
-// checks if the CheckEventBlock type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &CheckEventBlock{}
-
-// CheckEventBlock struct for CheckEventBlock
+// CheckEventBlock - struct for CheckEventBlock
 type CheckEventBlock struct {
-	// Unique identifier for this block.
-	Id *string `json:"id,omitempty"`
-	// Identifies the block variant and determines which additional properties are present in it.
-	Type string `json:"type"`
-	// Semantic labels attached to this block.
-	Tags []string `json:"tags,omitempty"`
-	// The event type to check against.
-	EventType string  `json:"eventType"`
-	Matchers  []Block `json:"matchers,omitempty"`
-	// Promotion blocks evaluated when this block fails or returns false.
-	OnFailure            []Block `json:"onFailure,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ConnectedToSessionCheckEventBlock *ConnectedToSessionCheckEventBlock
+	OfTypeCheckEventBlock             *OfTypeCheckEventBlock
 }
 
-type _CheckEventBlock CheckEventBlock
-
-// NewCheckEventBlock instantiates a new CheckEventBlock object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func BuildCheckEventBlock(type_ string, eventType string) *CheckEventBlock {
-	this := CheckEventBlock{}
-	this.Type = type_
-	this.EventType = eventType
-	return &this
-}
-
-// NewCheckEventBlockWithDefaults instantiates a new CheckEventBlock object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCheckEventBlockWithDefaults() *CheckEventBlock {
-	this := CheckEventBlock{}
-	return &this
-}
-
-// GetId returns the Id field value if set, zero value otherwise.
-func (o *CheckEventBlock) GetId() string {
-	if o == nil || IsNil(o.Id) {
-		var ret string
-		return ret
+// ConnectedToSessionCheckEventBlockAsCheckEventBlock is a convenience function that returns ConnectedToSessionCheckEventBlock wrapped in CheckEventBlock
+func ConnectedToSessionCheckEventBlockAsCheckEventBlock(v *ConnectedToSessionCheckEventBlock) CheckEventBlock {
+	return CheckEventBlock{
+		ConnectedToSessionCheckEventBlock: v,
 	}
-	return *o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CheckEventBlock) GetIdOk() (*string, bool) {
-	if o == nil || IsNil(o.Id) {
-		return nil, false
+// OfTypeCheckEventBlockAsCheckEventBlock is a convenience function that returns OfTypeCheckEventBlock wrapped in CheckEventBlock
+func OfTypeCheckEventBlockAsCheckEventBlock(v *OfTypeCheckEventBlock) CheckEventBlock {
+	return CheckEventBlock{
+		OfTypeCheckEventBlock: v,
 	}
-	return o.Id, true
 }
 
-// HasId returns a boolean if a field has been set.
-func (o *CheckEventBlock) HasId() bool {
-	if o != nil && !IsNil(o.Id) {
-		return true
-	}
-
-	return false
-}
-
-// SetId gets a reference to the given string and assigns it to the Id field.
-func (o *CheckEventBlock) SetId(v string) {
-	o.Id = &v
-}
-
-// GetType returns the Type field value
-func (o *CheckEventBlock) GetType() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Type
-}
-
-// GetTypeOk returns a tuple with the Type field value
-// and a boolean to check if the value has been set.
-func (o *CheckEventBlock) GetTypeOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Type, true
-}
-
-// SetType sets field value
-func (o *CheckEventBlock) SetType(v string) {
-	o.Type = v
-}
-
-// GetTags returns the Tags field value if set, zero value otherwise.
-func (o *CheckEventBlock) GetTags() []string {
-	if o == nil || IsNil(o.Tags) {
-		var ret []string
-		return ret
-	}
-	return o.Tags
-}
-
-// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CheckEventBlock) GetTagsOk() ([]string, bool) {
-	if o == nil || IsNil(o.Tags) {
-		return nil, false
-	}
-	return o.Tags, true
-}
-
-// HasTags returns a boolean if a field has been set.
-func (o *CheckEventBlock) HasTags() bool {
-	if o != nil && !IsNil(o.Tags) {
-		return true
-	}
-
-	return false
-}
-
-// SetTags gets a reference to the given []string and assigns it to the Tags field.
-func (o *CheckEventBlock) SetTags(v []string) {
-	o.Tags = v
-}
-
-// GetEventType returns the EventType field value
-func (o *CheckEventBlock) GetEventType() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.EventType
-}
-
-// GetEventTypeOk returns a tuple with the EventType field value
-// and a boolean to check if the value has been set.
-func (o *CheckEventBlock) GetEventTypeOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.EventType, true
-}
-
-// SetEventType sets field value
-func (o *CheckEventBlock) SetEventType(v string) {
-	o.EventType = v
-}
-
-// GetMatchers returns the Matchers field value if set, zero value otherwise.
-func (o *CheckEventBlock) GetMatchers() []Block {
-	if o == nil || IsNil(o.Matchers) {
-		var ret []Block
-		return ret
-	}
-	return o.Matchers
-}
-
-// GetMatchersOk returns a tuple with the Matchers field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CheckEventBlock) GetMatchersOk() ([]Block, bool) {
-	if o == nil || IsNil(o.Matchers) {
-		return nil, false
-	}
-	return o.Matchers, true
-}
-
-// HasMatchers returns a boolean if a field has been set.
-func (o *CheckEventBlock) HasMatchers() bool {
-	if o != nil && !IsNil(o.Matchers) {
-		return true
-	}
-
-	return false
-}
-
-// SetMatchers gets a reference to the given []Block and assigns it to the Matchers field.
-func (o *CheckEventBlock) SetMatchers(v []Block) {
-	o.Matchers = v
-}
-
-// GetOnFailure returns the OnFailure field value if set, zero value otherwise.
-func (o *CheckEventBlock) GetOnFailure() []Block {
-	if o == nil || IsNil(o.OnFailure) {
-		var ret []Block
-		return ret
-	}
-	return o.OnFailure
-}
-
-// GetOnFailureOk returns a tuple with the OnFailure field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CheckEventBlock) GetOnFailureOk() ([]Block, bool) {
-	if o == nil || IsNil(o.OnFailure) {
-		return nil, false
-	}
-	return o.OnFailure, true
-}
-
-// HasOnFailure returns a boolean if a field has been set.
-func (o *CheckEventBlock) HasOnFailure() bool {
-	if o != nil && !IsNil(o.OnFailure) {
-		return true
-	}
-
-	return false
-}
-
-// SetOnFailure gets a reference to the given []Block and assigns it to the OnFailure field.
-func (o *CheckEventBlock) SetOnFailure(v []Block) {
-	o.OnFailure = v
-}
-
-func (o CheckEventBlock) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+// Unmarshal JSON data into one of the pointers in the struct
+func (dst *CheckEventBlock) UnmarshalJSON(data []byte) error {
+	var err error
+	// use discriminator value to speed up the lookup
+	var jsonDict map[string]interface{}
+	err = newStrictDecoder(data).Decode(&jsonDict)
 	if err != nil {
-		return []byte{}, err
-	}
-	return json.Marshal(toSerialize)
-}
-
-func (o CheckEventBlock) ToMap() (map[string]interface{}, error) {
-	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Id) {
-		toSerialize["id"] = o.Id
-	}
-	toSerialize["type"] = o.Type
-	if !IsNil(o.Tags) {
-		toSerialize["tags"] = o.Tags
-	}
-	toSerialize["eventType"] = o.EventType
-	if !IsNil(o.Matchers) {
-		toSerialize["matchers"] = o.Matchers
-	}
-	if !IsNil(o.OnFailure) {
-		toSerialize["onFailure"] = o.OnFailure
+		return fmt.Errorf("failed to unmarshal JSON into map for the discriminator lookup")
 	}
 
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
-	}
-
-	return toSerialize, nil
-}
-
-func (o *CheckEventBlock) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"type",
-		"eventType",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
+	// check if the discriminator value is 'connectedToSession'
+	if jsonDict["operator"] == "connectedToSession" {
+		// try to unmarshal JSON data into ConnectedToSessionCheckEventBlock
+		err = json.Unmarshal(data, &dst.ConnectedToSessionCheckEventBlock)
+		if err == nil {
+			err = validator.Validate(dst.ConnectedToSessionCheckEventBlock)
+		}
+		if err == nil {
+			return nil // data stored in dst.ConnectedToSessionCheckEventBlock, return on the first match
+		} else {
+			dst.ConnectedToSessionCheckEventBlock = nil
+			return fmt.Errorf("failed to unmarshal CheckEventBlock as ConnectedToSessionCheckEventBlock: %s", err.Error())
 		}
 	}
 
-	varCheckEventBlock := _CheckEventBlock{}
-
-	err = json.Unmarshal(data, &varCheckEventBlock)
-
-	if err != nil {
-		return err
+	// check if the discriminator value is 'ofType'
+	if jsonDict["operator"] == "ofType" {
+		// try to unmarshal JSON data into OfTypeCheckEventBlock
+		err = json.Unmarshal(data, &dst.OfTypeCheckEventBlock)
+		if err == nil {
+			err = validator.Validate(dst.OfTypeCheckEventBlock)
+		}
+		if err == nil {
+			return nil // data stored in dst.OfTypeCheckEventBlock, return on the first match
+		} else {
+			dst.OfTypeCheckEventBlock = nil
+			return fmt.Errorf("failed to unmarshal CheckEventBlock as OfTypeCheckEventBlock: %s", err.Error())
+		}
 	}
 
-	*o = CheckEventBlock(varCheckEventBlock)
+	return nil
+}
 
-	additionalProperties := make(map[string]interface{})
-
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "id")
-		delete(additionalProperties, "type")
-		delete(additionalProperties, "tags")
-		delete(additionalProperties, "eventType")
-		delete(additionalProperties, "matchers")
-		delete(additionalProperties, "onFailure")
-		o.AdditionalProperties = additionalProperties
+// Marshal data from the first non-nil pointers in the struct to JSON
+func (src CheckEventBlock) MarshalJSON() ([]byte, error) {
+	if src.ConnectedToSessionCheckEventBlock != nil {
+		return json.Marshal(&src.ConnectedToSessionCheckEventBlock)
 	}
 
-	return err
+	if src.OfTypeCheckEventBlock != nil {
+		return json.Marshal(&src.OfTypeCheckEventBlock)
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// Get the actual instance
+func (obj *CheckEventBlock) GetActualInstance() interface{} {
+	if obj == nil {
+		return nil
+	}
+	if obj.ConnectedToSessionCheckEventBlock != nil {
+		return obj.ConnectedToSessionCheckEventBlock
+	}
+
+	if obj.OfTypeCheckEventBlock != nil {
+		return obj.OfTypeCheckEventBlock
+	}
+
+	// all schemas are nil
+	return nil
+}
+
+// Get the actual instance value
+func (obj CheckEventBlock) GetActualInstanceValue() interface{} {
+	if obj.ConnectedToSessionCheckEventBlock != nil {
+		return *obj.ConnectedToSessionCheckEventBlock
+	}
+
+	if obj.OfTypeCheckEventBlock != nil {
+		return *obj.OfTypeCheckEventBlock
+	}
+
+	// all schemas are nil
+	return nil
 }
 
 type NullableCheckEventBlock struct {

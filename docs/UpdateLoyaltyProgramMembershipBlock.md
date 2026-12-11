@@ -8,14 +8,14 @@ Name | Type | Description | Notes
 **Type** | **string** | Identifies the block variant and determines which additional properties are present in it. | 
 **Tags** | Pointer to **[]string** | Semantic labels attached to this block. | [optional] [readonly] 
 **Operator** | **string** | The action to perform. &#x60;join&#x60; adds the customer to the loyalty program. | 
-**Program** | [**UpdateLoyaltyProgramMembershipBlock1Program**](UpdateLoyaltyProgramMembershipBlock1Program.md) |  | 
+**Program** | [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) | The loyalty program the customer joins. | 
 **JoinDate** | **interface{}** | The date and time the customer joins the program. Cannot be in the future. Accepts one of: - An absolute timestamp in RFC 3339 format (e.g. &#x60;2026-01-15T10:00:00Z&#x60;). - A reference to a value, such as &#x60;{{$Now}}&#x60; or an attribute. - A relative time: an object with a &#x60;baseline&#x60; time, a &#x60;duration&#x60;, and an &#x60;operator&#x60;   that is &#x60;laterBy&#x60; or &#x60;earlierBy&#x60;. - A rounded time: an object with a &#x60;baseline&#x60; time, a &#x60;unit&#x60; (such as &#x60;day&#x60;, &#x60;hour&#x60; or   &#x60;month&#x60;), and a &#x60;direction&#x60; that is &#x60;start&#x60; or &#x60;end&#x60;. The baseline must be a relative   time whose duration uses the same unit.  See the examples for each form. | 
 
 ## Methods
 
 ### NewUpdateLoyaltyProgramMembershipBlock
 
-`func NewUpdateLoyaltyProgramMembershipBlock(type_ string, operator string, program UpdateLoyaltyProgramMembershipBlock1Program, joinDate interface{}, ) *UpdateLoyaltyProgramMembershipBlock`
+`func NewUpdateLoyaltyProgramMembershipBlock(type_ string, operator string, program LoyaltyProgramBlockReference, joinDate interface{}, ) *UpdateLoyaltyProgramMembershipBlock`
 
 NewUpdateLoyaltyProgramMembershipBlock instantiates a new UpdateLoyaltyProgramMembershipBlock object
 This constructor will assign default values to properties that have it defined,
@@ -122,20 +122,20 @@ SetOperator sets Operator field to given value.
 
 ### GetProgram
 
-`func (o *UpdateLoyaltyProgramMembershipBlock) GetProgram() UpdateLoyaltyProgramMembershipBlock1Program`
+`func (o *UpdateLoyaltyProgramMembershipBlock) GetProgram() LoyaltyProgramBlockReference`
 
 GetProgram returns the Program field if non-nil, zero value otherwise.
 
 ### GetProgramOk
 
-`func (o *UpdateLoyaltyProgramMembershipBlock) GetProgramOk() (*UpdateLoyaltyProgramMembershipBlock1Program, bool)`
+`func (o *UpdateLoyaltyProgramMembershipBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool)`
 
 GetProgramOk returns a tuple with the Program field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProgram
 
-`func (o *UpdateLoyaltyProgramMembershipBlock) SetProgram(v UpdateLoyaltyProgramMembershipBlock1Program)`
+`func (o *UpdateLoyaltyProgramMembershipBlock) SetProgram(v LoyaltyProgramBlockReference)`
 
 SetProgram sets Program field to given value.
 

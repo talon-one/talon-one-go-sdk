@@ -7,12 +7,14 @@ Name | Type | Description | Notes
 **VariantId** | Pointer to **int64** | The ID of the variant. | [optional] 
 **VariantName** | Pointer to **string** | The name of the variant. | [optional] 
 **VariantWeight** | Pointer to **int64** | The weight of the variant. | [optional] 
+**Order** | Pointer to **int64** | The position of this variant in the experiment. The variant with &#x60;order: 0&#x60; is the baseline (primary) variant. | [optional] 
 **IsWinner** | Pointer to **bool** | Calculated flag if the variant is the winner. | [optional] 
+**Confidence** | Pointer to [**ExperimentVariantResultConfidence**](ExperimentVariantResultConfidence.md) | The statistical confidence of this variant&#39;s performance relative to the baseline variant (&#x60;order: 0&#x60;). Absent for the baseline variant itself. | [optional] 
 **TotalRevenue** | Pointer to **float32** | The total, pre-discount value of all items purchased in a customer session. | [optional] 
 **SessionsCount** | Pointer to **float32** | The number of all closed sessions. | [optional] 
 **AvgItemsPerSession** | Pointer to **float32** | The number of items from sessions divided by the number of sessions. | [optional] 
-**AvgSessionValue** | Pointer to **float32** | The average customer session value, calculated by dividing the revenue value by the number of sessions. | [optional] 
-**AvgDiscountedSessionValue** | Pointer to **float32** | The average customer session value, calculated by dividing the revenue value by the number of sessions. | [optional] 
+**AvgSessionValue** | Pointer to **float32** | The gross average order value (AOV), calculated by dividing the revenue value by the number of sessions. | [optional] 
+**AvgDiscountedSessionValue** | Pointer to **float32** | The net average order value (AOV), calculated by dividing the discounted revenue value by the number of sessions. | [optional] 
 **TotalDiscounts** | Pointer to **float32** | The total value of discounts given for cart items in sessions. | [optional] 
 **CouponsCount** | Pointer to **float32** | The number of times a coupon was successfully redeemed in sessions. | [optional] 
 
@@ -110,6 +112,31 @@ SetVariantWeight sets VariantWeight field to given value.
 
 HasVariantWeight returns a boolean if a field has been set.
 
+### GetOrder
+
+`func (o *ExperimentVariantResult) GetOrder() int64`
+
+GetOrder returns the Order field if non-nil, zero value otherwise.
+
+### GetOrderOk
+
+`func (o *ExperimentVariantResult) GetOrderOk() (*int64, bool)`
+
+GetOrderOk returns a tuple with the Order field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOrder
+
+`func (o *ExperimentVariantResult) SetOrder(v int64)`
+
+SetOrder sets Order field to given value.
+
+### HasOrder
+
+`func (o *ExperimentVariantResult) HasOrder() bool`
+
+HasOrder returns a boolean if a field has been set.
+
 ### GetIsWinner
 
 `func (o *ExperimentVariantResult) GetIsWinner() bool`
@@ -134,6 +161,31 @@ SetIsWinner sets IsWinner field to given value.
 `func (o *ExperimentVariantResult) HasIsWinner() bool`
 
 HasIsWinner returns a boolean if a field has been set.
+
+### GetConfidence
+
+`func (o *ExperimentVariantResult) GetConfidence() ExperimentVariantResultConfidence`
+
+GetConfidence returns the Confidence field if non-nil, zero value otherwise.
+
+### GetConfidenceOk
+
+`func (o *ExperimentVariantResult) GetConfidenceOk() (*ExperimentVariantResultConfidence, bool)`
+
+GetConfidenceOk returns a tuple with the Confidence field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConfidence
+
+`func (o *ExperimentVariantResult) SetConfidence(v ExperimentVariantResultConfidence)`
+
+SetConfidence sets Confidence field to given value.
+
+### HasConfidence
+
+`func (o *ExperimentVariantResult) HasConfidence() bool`
+
+HasConfidence returns a boolean if a field has been set.
 
 ### GetTotalRevenue
 

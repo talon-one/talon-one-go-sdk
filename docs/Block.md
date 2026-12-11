@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **Name** | **string** | A custom description recorded as the reason for the point deduction. | 
 **Value** | [**RedeemLoyaltyPointsBlock1Value**](RedeemLoyaltyPointsBlock1Value.md) |  | 
 **Partial** | **bool** | When &#x60;true&#x60;, applies a partial points reward when the requested value exceeds the configured budget. | 
+**Scope** | Pointer to **string** | The scope the discount applies to. Determined by the &#x60;target&#x60;.   For a &#x60;cart&#x60; target, the discount applies to the whole session: - &#x60;item&#x60; applies to the cart items only. - &#x60;additionalCost&#x60; applies to the additional costs only. - &#x60;cart&#x60; applies to both cart items and additional costs.  For per-item targets (&#x60;allItems&#x60;, &#x60;selector&#x60;, &#x60;globalFilter&#x60;, and &#x60;bundle&#x60;), the discount applies to each matched item: - &#x60;item&#x60; applies to the item&#39;s price, excluding its additional costs. - &#x60;additionalCost&#x60; applies to the item&#39;s additional costs only. - &#x60;cart&#x60; applies to the item&#39;s price and its additional costs.   If omitted, the Application&#39;s default discount scope is used. Not supported for prorated targets or for the &#x60;additionalCost&#x60; target. | [optional] 
 **Target** | [**AwardLoyaltyPointsTarget**](AwardLoyaltyPointsTarget.md) |  | 
 **ExcludedFromPriceHistory** | Pointer to **bool** | When set to &#x60;true&#x60;, the applied discount is excluded from the item&#39;s [price history](https://docs.talon.one/docs/dev/integration-guides/best-prior-price#price-history). | [optional] 
 **Expression** | **[]interface{}** | The raw Talang expression as an array. For a function call, the first element is the function name and subsequent elements are its arguments. For any other expression (for example a bare attribute path or a literal value), this is a single-element array containing that value. | 
@@ -24,18 +25,27 @@ Name | Type | Description | Notes
 **Quantity** | **string** | The number of items to award. Supports template placeholders (e.g. \&quot;{{$Session.Total / 2}}\&quot;) for dynamic quantities. | 
 **GiveawayPool** | [**GiveawayPoolBlockReference**](GiveawayPoolBlockReference.md) | The giveaway pool from which an item is awarded. | 
 **Profile** | **string** | The customer profile to add or remove from the audience. &#x60;Current&#x60; targets the customer in the current session; &#x60;Advocate&#x60; targets the person who invited their friend via referral program. | 
+**Attribute** | [**AttributeBlockReference**](AttributeBlockReference.md) | The attribute being updated. | 
+**Min** | **interface{}** | The minimum value allowed for the &#x60;between&#x60; operator. | 
+**Max** | **interface{}** | The maximum value allowed for the &#x60;between&#x60; operator. | 
+**Start** | [**WithinCheckAttributeBlock1Start**](WithinCheckAttributeBlock1Start.md) |  | 
+**End** | [**WithinCheckAttributeBlock1End**](WithinCheckAttributeBlock1End.md) |  | 
+**StartInclusive** | Pointer to **bool** | Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;start&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value. | [optional] 
+**EndInclusive** | Pointer to **bool** | Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;end&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value. | [optional] 
+**TimezoneInsensitive** | Pointer to **bool** | Only &#x60;false&#x60; is valid for &#x60;within&#x60; and &#x60;not(within)&#x60;. Omitting it has the same effect. | [optional] 
+**Values** | [**LocationCheckAttributeBlock1Values**](LocationCheckAttributeBlock1Values.md) |  | 
+**Count** | **interface{}** | The count threshold for this operator. | 
 **Audience** | [**AudienceBlockReference**](AudienceBlockReference.md) | The audience to add the customer to or remove them from. | 
-**Program** | [**RedeemLoyaltyPointsBlock1Program**](RedeemLoyaltyPointsBlock1Program.md) |  | 
+**Program** | [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) | The loyalty program whose balance points are deducted from. | 
 **Subledger** | **string** | The name of the subledger to deduct points from. Can be empty if this block deducts from the loyalty program&#39;s main ledger instead of a subledger. | 
 **Balance** | **string** | The type of balance to check:  - &#x60;current&#x60; is the sum of currently active points  - &#x60;pending&#x60; is the sum of pending points.  - &#x60;negative&#x60; is the sum of negative points. It cannot be used with a subledger.  - &#x60;tentativeCurrent&#x60; is the tentative points balance within the current open customer session. | 
 **Redeem** | **bool** | When &#x60;true&#x60;, the referral code is redeemed. | 
 **Achievement** | [**AchievementBlockReference**](AchievementBlockReference.md) | The achievement to check for. | 
-**Attribute** | [**AttributeBlockReference**](AttributeBlockReference.md) | The attribute being updated. | 
 **Webhook** | [**WebhookBlockReference**](WebhookBlockReference.md) | The webhook to trigger. | 
 **Params** | Pointer to **map[string]interface{}** | The custom effect&#39;s parameters, in configured order. Each property name is the parameter&#39;s title, lowercased with spaces replaced by underscores (for example, &#x60;Order ID&#x60; becomes &#x60;order_id&#x60;); falls back to &#x60;param_0&#x60;, &#x60;param_1&#x60;, and so on if a title is blank or collides with another. | [optional] 
 **CustomEffect** | [**CustomEffectBlockReference**](CustomEffectBlockReference.md) | The custom effect to trigger. | 
 **EventType** | **string** | The event type to check against. | 
-**Matchers** | Pointer to [**[]Block**](Block.md) |  | [optional] 
+**Matchers** | Pointer to [**[]Block**](Block.md) | Conditions on the event&#39;s attributes. All must pass. A bare &#x60;attribute&#x60; name refers to an event attribute. In requests, each must be a &#x60;checkAttribute&#x60; block without &#x60;onFailure&#x60;. | [optional] 
 **Action** | **string** | The limitable action to check. | 
 **CampaignId** | [**CreateReferralBlock1CampaignId**](CreateReferralBlock1CampaignId.md) |  | 
 **RecipientId** | **string** | The integration ID of the customer that is allowed to redeem this coupon. | 
@@ -59,7 +69,7 @@ Name | Type | Description | Notes
 
 ### NewBlock
 
-`func NewBlock(type_ string, operator string, blocks []Block, name string, value RedeemLoyaltyPointsBlock1Value, partial bool, target AwardLoyaltyPointsTarget, expression []interface{}, notificationType string, title string, body string, sku string, quantity string, giveawayPool GiveawayPoolBlockReference, profile string, audience AudienceBlockReference, program RedeemLoyaltyPointsBlock1Program, subledger string, balance string, redeem bool, achievement AchievementBlockReference, attribute AttributeBlockReference, webhook WebhookBlockReference, customEffect CustomEffectBlockReference, eventType string, action string, campaignId CreateReferralBlock1CampaignId, recipientId string, storeInSession bool, friendId string, recipient string, joinDate interface{}, tier TierBlockReference, ) *Block`
+`func NewBlock(type_ string, operator string, blocks []Block, name string, value RedeemLoyaltyPointsBlock1Value, partial bool, target AwardLoyaltyPointsTarget, expression []interface{}, notificationType string, title string, body string, sku string, quantity string, giveawayPool GiveawayPoolBlockReference, profile string, attribute AttributeBlockReference, min interface{}, max interface{}, start WithinCheckAttributeBlock1Start, end WithinCheckAttributeBlock1End, values LocationCheckAttributeBlock1Values, count interface{}, audience AudienceBlockReference, program LoyaltyProgramBlockReference, subledger string, balance string, redeem bool, achievement AchievementBlockReference, webhook WebhookBlockReference, customEffect CustomEffectBlockReference, eventType string, action string, campaignId CreateReferralBlock1CampaignId, recipientId string, storeInSession bool, friendId string, recipient string, joinDate interface{}, tier TierBlockReference, ) *Block`
 
 NewBlock instantiates a new Block object
 This constructor will assign default values to properties that have it defined,
@@ -294,6 +304,31 @@ and a boolean to check if the value has been set.
 SetPartial sets Partial field to given value.
 
 
+### GetScope
+
+`func (o *Block) GetScope() string`
+
+GetScope returns the Scope field if non-nil, zero value otherwise.
+
+### GetScopeOk
+
+`func (o *Block) GetScopeOk() (*string, bool)`
+
+GetScopeOk returns a tuple with the Scope field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScope
+
+`func (o *Block) SetScope(v string)`
+
+SetScope sets Scope field to given value.
+
+### HasScope
+
+`func (o *Block) HasScope() bool`
+
+HasScope returns a boolean if a field has been set.
+
 ### GetTarget
 
 `func (o *Block) GetTarget() AwardLoyaltyPointsTarget`
@@ -499,6 +534,251 @@ and a boolean to check if the value has been set.
 SetProfile sets Profile field to given value.
 
 
+### GetAttribute
+
+`func (o *Block) GetAttribute() AttributeBlockReference`
+
+GetAttribute returns the Attribute field if non-nil, zero value otherwise.
+
+### GetAttributeOk
+
+`func (o *Block) GetAttributeOk() (*AttributeBlockReference, bool)`
+
+GetAttributeOk returns a tuple with the Attribute field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAttribute
+
+`func (o *Block) SetAttribute(v AttributeBlockReference)`
+
+SetAttribute sets Attribute field to given value.
+
+
+### GetMin
+
+`func (o *Block) GetMin() interface{}`
+
+GetMin returns the Min field if non-nil, zero value otherwise.
+
+### GetMinOk
+
+`func (o *Block) GetMinOk() (*interface{}, bool)`
+
+GetMinOk returns a tuple with the Min field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMin
+
+`func (o *Block) SetMin(v interface{})`
+
+SetMin sets Min field to given value.
+
+
+### SetMinNil
+
+`func (o *Block) SetMinNil(b bool)`
+
+ SetMinNil sets the value for Min to be an explicit nil
+
+### UnsetMin
+`func (o *Block) UnsetMin()`
+
+UnsetMin ensures that no value is present for Min, not even an explicit nil
+### GetMax
+
+`func (o *Block) GetMax() interface{}`
+
+GetMax returns the Max field if non-nil, zero value otherwise.
+
+### GetMaxOk
+
+`func (o *Block) GetMaxOk() (*interface{}, bool)`
+
+GetMaxOk returns a tuple with the Max field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMax
+
+`func (o *Block) SetMax(v interface{})`
+
+SetMax sets Max field to given value.
+
+
+### SetMaxNil
+
+`func (o *Block) SetMaxNil(b bool)`
+
+ SetMaxNil sets the value for Max to be an explicit nil
+
+### UnsetMax
+`func (o *Block) UnsetMax()`
+
+UnsetMax ensures that no value is present for Max, not even an explicit nil
+### GetStart
+
+`func (o *Block) GetStart() WithinCheckAttributeBlock1Start`
+
+GetStart returns the Start field if non-nil, zero value otherwise.
+
+### GetStartOk
+
+`func (o *Block) GetStartOk() (*WithinCheckAttributeBlock1Start, bool)`
+
+GetStartOk returns a tuple with the Start field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStart
+
+`func (o *Block) SetStart(v WithinCheckAttributeBlock1Start)`
+
+SetStart sets Start field to given value.
+
+
+### GetEnd
+
+`func (o *Block) GetEnd() WithinCheckAttributeBlock1End`
+
+GetEnd returns the End field if non-nil, zero value otherwise.
+
+### GetEndOk
+
+`func (o *Block) GetEndOk() (*WithinCheckAttributeBlock1End, bool)`
+
+GetEndOk returns a tuple with the End field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnd
+
+`func (o *Block) SetEnd(v WithinCheckAttributeBlock1End)`
+
+SetEnd sets End field to given value.
+
+
+### GetStartInclusive
+
+`func (o *Block) GetStartInclusive() bool`
+
+GetStartInclusive returns the StartInclusive field if non-nil, zero value otherwise.
+
+### GetStartInclusiveOk
+
+`func (o *Block) GetStartInclusiveOk() (*bool, bool)`
+
+GetStartInclusiveOk returns a tuple with the StartInclusive field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStartInclusive
+
+`func (o *Block) SetStartInclusive(v bool)`
+
+SetStartInclusive sets StartInclusive field to given value.
+
+### HasStartInclusive
+
+`func (o *Block) HasStartInclusive() bool`
+
+HasStartInclusive returns a boolean if a field has been set.
+
+### GetEndInclusive
+
+`func (o *Block) GetEndInclusive() bool`
+
+GetEndInclusive returns the EndInclusive field if non-nil, zero value otherwise.
+
+### GetEndInclusiveOk
+
+`func (o *Block) GetEndInclusiveOk() (*bool, bool)`
+
+GetEndInclusiveOk returns a tuple with the EndInclusive field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEndInclusive
+
+`func (o *Block) SetEndInclusive(v bool)`
+
+SetEndInclusive sets EndInclusive field to given value.
+
+### HasEndInclusive
+
+`func (o *Block) HasEndInclusive() bool`
+
+HasEndInclusive returns a boolean if a field has been set.
+
+### GetTimezoneInsensitive
+
+`func (o *Block) GetTimezoneInsensitive() bool`
+
+GetTimezoneInsensitive returns the TimezoneInsensitive field if non-nil, zero value otherwise.
+
+### GetTimezoneInsensitiveOk
+
+`func (o *Block) GetTimezoneInsensitiveOk() (*bool, bool)`
+
+GetTimezoneInsensitiveOk returns a tuple with the TimezoneInsensitive field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTimezoneInsensitive
+
+`func (o *Block) SetTimezoneInsensitive(v bool)`
+
+SetTimezoneInsensitive sets TimezoneInsensitive field to given value.
+
+### HasTimezoneInsensitive
+
+`func (o *Block) HasTimezoneInsensitive() bool`
+
+HasTimezoneInsensitive returns a boolean if a field has been set.
+
+### GetValues
+
+`func (o *Block) GetValues() LocationCheckAttributeBlock1Values`
+
+GetValues returns the Values field if non-nil, zero value otherwise.
+
+### GetValuesOk
+
+`func (o *Block) GetValuesOk() (*LocationCheckAttributeBlock1Values, bool)`
+
+GetValuesOk returns a tuple with the Values field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetValues
+
+`func (o *Block) SetValues(v LocationCheckAttributeBlock1Values)`
+
+SetValues sets Values field to given value.
+
+
+### GetCount
+
+`func (o *Block) GetCount() interface{}`
+
+GetCount returns the Count field if non-nil, zero value otherwise.
+
+### GetCountOk
+
+`func (o *Block) GetCountOk() (*interface{}, bool)`
+
+GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCount
+
+`func (o *Block) SetCount(v interface{})`
+
+SetCount sets Count field to given value.
+
+
+### SetCountNil
+
+`func (o *Block) SetCountNil(b bool)`
+
+ SetCountNil sets the value for Count to be an explicit nil
+
+### UnsetCount
+`func (o *Block) UnsetCount()`
+
+UnsetCount ensures that no value is present for Count, not even an explicit nil
 ### GetAudience
 
 `func (o *Block) GetAudience() AudienceBlockReference`
@@ -521,20 +801,20 @@ SetAudience sets Audience field to given value.
 
 ### GetProgram
 
-`func (o *Block) GetProgram() RedeemLoyaltyPointsBlock1Program`
+`func (o *Block) GetProgram() LoyaltyProgramBlockReference`
 
 GetProgram returns the Program field if non-nil, zero value otherwise.
 
 ### GetProgramOk
 
-`func (o *Block) GetProgramOk() (*RedeemLoyaltyPointsBlock1Program, bool)`
+`func (o *Block) GetProgramOk() (*LoyaltyProgramBlockReference, bool)`
 
 GetProgramOk returns a tuple with the Program field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProgram
 
-`func (o *Block) SetProgram(v RedeemLoyaltyPointsBlock1Program)`
+`func (o *Block) SetProgram(v LoyaltyProgramBlockReference)`
 
 SetProgram sets Program field to given value.
 
@@ -617,26 +897,6 @@ and a boolean to check if the value has been set.
 `func (o *Block) SetAchievement(v AchievementBlockReference)`
 
 SetAchievement sets Achievement field to given value.
-
-
-### GetAttribute
-
-`func (o *Block) GetAttribute() AttributeBlockReference`
-
-GetAttribute returns the Attribute field if non-nil, zero value otherwise.
-
-### GetAttributeOk
-
-`func (o *Block) GetAttributeOk() (*AttributeBlockReference, bool)`
-
-GetAttributeOk returns a tuple with the Attribute field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAttribute
-
-`func (o *Block) SetAttribute(v AttributeBlockReference)`
-
-SetAttribute sets Attribute field to given value.
 
 
 ### GetWebhook

@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // SelectorStep - A single step in a selector item pipeline. The `type` field determines the step variant.
@@ -90,6 +91,9 @@ func (dst *SelectorStep) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into FilterSelectorStep
 		err = json.Unmarshal(data, &dst.FilterSelectorStep)
 		if err == nil {
+			err = validator.Validate(dst.FilterSelectorStep)
+		}
+		if err == nil {
 			return nil // data stored in dst.FilterSelectorStep, return on the first match
 		} else {
 			dst.FilterSelectorStep = nil
@@ -101,6 +105,9 @@ func (dst *SelectorStep) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "filterAndMapValues" {
 		// try to unmarshal JSON data into FilterAndMapValuesSelectorStep
 		err = json.Unmarshal(data, &dst.FilterAndMapValuesSelectorStep)
+		if err == nil {
+			err = validator.Validate(dst.FilterAndMapValuesSelectorStep)
+		}
 		if err == nil {
 			return nil // data stored in dst.FilterAndMapValuesSelectorStep, return on the first match
 		} else {
@@ -114,6 +121,9 @@ func (dst *SelectorStep) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into MapSelectorStep
 		err = json.Unmarshal(data, &dst.MapSelectorStep)
 		if err == nil {
+			err = validator.Validate(dst.MapSelectorStep)
+		}
+		if err == nil {
 			return nil // data stored in dst.MapSelectorStep, return on the first match
 		} else {
 			dst.MapSelectorStep = nil
@@ -125,6 +135,9 @@ func (dst *SelectorStep) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "reduce" {
 		// try to unmarshal JSON data into ReduceSelectorStep
 		err = json.Unmarshal(data, &dst.ReduceSelectorStep)
+		if err == nil {
+			err = validator.Validate(dst.ReduceSelectorStep)
+		}
 		if err == nil {
 			return nil // data stored in dst.ReduceSelectorStep, return on the first match
 		} else {
@@ -138,6 +151,9 @@ func (dst *SelectorStep) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ReverseSelectorStep
 		err = json.Unmarshal(data, &dst.ReverseSelectorStep)
 		if err == nil {
+			err = validator.Validate(dst.ReverseSelectorStep)
+		}
+		if err == nil {
 			return nil // data stored in dst.ReverseSelectorStep, return on the first match
 		} else {
 			dst.ReverseSelectorStep = nil
@@ -150,6 +166,9 @@ func (dst *SelectorStep) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into SelectSelectorStep
 		err = json.Unmarshal(data, &dst.SelectSelectorStep)
 		if err == nil {
+			err = validator.Validate(dst.SelectSelectorStep)
+		}
+		if err == nil {
 			return nil // data stored in dst.SelectSelectorStep, return on the first match
 		} else {
 			dst.SelectSelectorStep = nil
@@ -161,6 +180,9 @@ func (dst *SelectorStep) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "sort" {
 		// try to unmarshal JSON data into SortSelectorStep
 		err = json.Unmarshal(data, &dst.SortSelectorStep)
+		if err == nil {
+			err = validator.Validate(dst.SortSelectorStep)
+		}
 		if err == nil {
 			return nil // data stored in dst.SortSelectorStep, return on the first match
 		} else {

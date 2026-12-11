@@ -8,15 +8,15 @@ Name | Type | Description | Notes
 **Type** | **string** | A block discriminator of type &#x60;checkAttribute&#x60;. | 
 **Tags** | Pointer to **[]string** | Semantic labels attached to this block. | [optional] [readonly] 
 **Operator** | **string** | The location membership operator applied to the attribute. | 
-**Attribute** | **interface{}** | The attribute path identifier (e.g. \&quot;$Session.Total\&quot;). | 
-**Value** | **interface{}** | The comparison value for scalar operators. | 
+**Attribute** | **interface{}** | The attribute path identifier (e.g. \&quot;$Session.Total\&quot;), or a &#x60;MaskedTime&#x60; object for a day-of-week check. | 
+**Value** | **interface{}** | The comparison value for scalar operators. To compare only some parts of a time, use a &#x60;MaskedTime&#x60; object with &#x60;equals&#x60; or &#x60;not(equals)&#x60;, or a list of them with &#x60;oneOf&#x60; or &#x60;not(oneOf)&#x60;. With &#x60;equals&#x60; or &#x60;not(equals)&#x60;, an RFC3339 timestamp matches on the date only. | 
 **Min** | **interface{}** | The minimum value allowed for the &#x60;between&#x60; operator. | 
 **Max** | **interface{}** | The maximum value allowed for the &#x60;between&#x60; operator. | 
-**Start** | **interface{}** | The start value for the &#x60;within&#x60; operator. | 
-**End** | **interface{}** | The end value for the &#x60;within&#x60; operator. | 
-**StartInclusive** | Pointer to **bool** | When &#x60;true&#x60;, the &#x60;start&#x60; value is included in the range for the &#x60;within&#x60; operator. | [optional] 
-**EndInclusive** | Pointer to **bool** | When &#x60;true&#x60;, the &#x60;end&#x60; value is included in the range for the &#x60;within&#x60; operator. | [optional] 
-**TimezoneInsensitive** | Pointer to **bool** | Indicates whether the &#x60;within&#x60; operator ignores time zones and compares the wall-clock time only. When &#x60;false&#x60;, time zones are taken into account. | [optional] 
+**Start** | [**CheckAttributeBlockBase1Start**](CheckAttributeBlockBase1Start.md) |  | 
+**End** | [**CheckAttributeBlockBase1End**](CheckAttributeBlockBase1End.md) |  | 
+**StartInclusive** | Pointer to **bool** | Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;start&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value. | [optional] 
+**EndInclusive** | Pointer to **bool** | Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;end&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value. | [optional] 
+**TimezoneInsensitive** | Pointer to **bool** | Whether to compare times without converting them to the time zone of the Application. Applies to &#x60;equals&#x60; and &#x60;not(equals)&#x60; with a &#x60;MaskedTime&#x60; object (default &#x60;false&#x60;) or an RFC3339 timestamp (default &#x60;true&#x60;). &#x60;oneOf&#x60; and &#x60;not(oneOf)&#x60; with a list of &#x60;MaskedTime&#x60; objects ignore this property and do not convert time zones. Must be &#x60;false&#x60; or omitted for &#x60;within&#x60; and &#x60;not(within)&#x60;. | [optional] 
 **Values** | [**LocationCheckAttributeBlock1Values**](LocationCheckAttributeBlock1Values.md) |  | 
 **Count** | **interface{}** | The count threshold for &#x60;containsAtLeast&#x60; and &#x60;containsExactly&#x60; operators. | 
 **OnFailure** | Pointer to [**[]Block**](Block.md) | Promotion blocks evaluated when this block fails or returns false. | [optional] 
@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 
 ### NewCheckAttributeBlock
 
-`func NewCheckAttributeBlock(type_ string, operator string, attribute interface{}, value interface{}, min interface{}, max interface{}, start interface{}, end interface{}, values LocationCheckAttributeBlock1Values, count interface{}, ) *CheckAttributeBlock`
+`func NewCheckAttributeBlock(type_ string, operator string, attribute interface{}, value interface{}, min interface{}, max interface{}, start CheckAttributeBlockBase1Start, end CheckAttributeBlockBase1End, values LocationCheckAttributeBlock1Values, count interface{}, ) *CheckAttributeBlock`
 
 NewCheckAttributeBlock instantiates a new CheckAttributeBlock object
 This constructor will assign default values to properties that have it defined,
@@ -252,64 +252,44 @@ SetMax sets Max field to given value.
 UnsetMax ensures that no value is present for Max, not even an explicit nil
 ### GetStart
 
-`func (o *CheckAttributeBlock) GetStart() interface{}`
+`func (o *CheckAttributeBlock) GetStart() CheckAttributeBlockBase1Start`
 
 GetStart returns the Start field if non-nil, zero value otherwise.
 
 ### GetStartOk
 
-`func (o *CheckAttributeBlock) GetStartOk() (*interface{}, bool)`
+`func (o *CheckAttributeBlock) GetStartOk() (*CheckAttributeBlockBase1Start, bool)`
 
 GetStartOk returns a tuple with the Start field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStart
 
-`func (o *CheckAttributeBlock) SetStart(v interface{})`
+`func (o *CheckAttributeBlock) SetStart(v CheckAttributeBlockBase1Start)`
 
 SetStart sets Start field to given value.
 
 
-### SetStartNil
-
-`func (o *CheckAttributeBlock) SetStartNil(b bool)`
-
- SetStartNil sets the value for Start to be an explicit nil
-
-### UnsetStart
-`func (o *CheckAttributeBlock) UnsetStart()`
-
-UnsetStart ensures that no value is present for Start, not even an explicit nil
 ### GetEnd
 
-`func (o *CheckAttributeBlock) GetEnd() interface{}`
+`func (o *CheckAttributeBlock) GetEnd() CheckAttributeBlockBase1End`
 
 GetEnd returns the End field if non-nil, zero value otherwise.
 
 ### GetEndOk
 
-`func (o *CheckAttributeBlock) GetEndOk() (*interface{}, bool)`
+`func (o *CheckAttributeBlock) GetEndOk() (*CheckAttributeBlockBase1End, bool)`
 
 GetEndOk returns a tuple with the End field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEnd
 
-`func (o *CheckAttributeBlock) SetEnd(v interface{})`
+`func (o *CheckAttributeBlock) SetEnd(v CheckAttributeBlockBase1End)`
 
 SetEnd sets End field to given value.
 
 
-### SetEndNil
-
-`func (o *CheckAttributeBlock) SetEndNil(b bool)`
-
- SetEndNil sets the value for End to be an explicit nil
-
-### UnsetEnd
-`func (o *CheckAttributeBlock) UnsetEnd()`
-
-UnsetEnd ensures that no value is present for End, not even an explicit nil
 ### GetStartInclusive
 
 `func (o *CheckAttributeBlock) GetStartInclusive() bool`

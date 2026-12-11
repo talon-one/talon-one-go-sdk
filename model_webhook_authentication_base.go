@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // WebhookAuthenticationBase - Definition of all the properties that are needed to create or update a webhook authentication. The `type` field selects the concrete authentication variant.
@@ -50,6 +51,9 @@ func (dst *WebhookAuthenticationBase) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into WebhookAuthenticationBaseBasic
 		err = json.Unmarshal(data, &dst.WebhookAuthenticationBaseBasic)
 		if err == nil {
+			err = validator.Validate(dst.WebhookAuthenticationBaseBasic)
+		}
+		if err == nil {
 			return nil // data stored in dst.WebhookAuthenticationBaseBasic, return on the first match
 		} else {
 			dst.WebhookAuthenticationBaseBasic = nil
@@ -61,6 +65,9 @@ func (dst *WebhookAuthenticationBase) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "custom" {
 		// try to unmarshal JSON data into WebhookAuthenticationBaseCustom
 		err = json.Unmarshal(data, &dst.WebhookAuthenticationBaseCustom)
+		if err == nil {
+			err = validator.Validate(dst.WebhookAuthenticationBaseCustom)
+		}
 		if err == nil {
 			return nil // data stored in dst.WebhookAuthenticationBaseCustom, return on the first match
 		} else {

@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // AwardLoyaltyPointsTarget - Identifies the scope over which loyalty points are awarded. The `type` field selects the target variant.
@@ -74,6 +75,9 @@ func (dst *AwardLoyaltyPointsTarget) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into AwardLoyaltyPointsAllItemsTarget
 		err = json.Unmarshal(data, &dst.AwardLoyaltyPointsAllItemsTarget)
 		if err == nil {
+			err = validator.Validate(dst.AwardLoyaltyPointsAllItemsTarget)
+		}
+		if err == nil {
 			return nil // data stored in dst.AwardLoyaltyPointsAllItemsTarget, return on the first match
 		} else {
 			dst.AwardLoyaltyPointsAllItemsTarget = nil
@@ -85,6 +89,9 @@ func (dst *AwardLoyaltyPointsTarget) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "bundle" {
 		// try to unmarshal JSON data into AwardLoyaltyPointsBundleTarget
 		err = json.Unmarshal(data, &dst.AwardLoyaltyPointsBundleTarget)
+		if err == nil {
+			err = validator.Validate(dst.AwardLoyaltyPointsBundleTarget)
+		}
 		if err == nil {
 			return nil // data stored in dst.AwardLoyaltyPointsBundleTarget, return on the first match
 		} else {
@@ -98,6 +105,9 @@ func (dst *AwardLoyaltyPointsTarget) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into AwardLoyaltyPointsCartTarget
 		err = json.Unmarshal(data, &dst.AwardLoyaltyPointsCartTarget)
 		if err == nil {
+			err = validator.Validate(dst.AwardLoyaltyPointsCartTarget)
+		}
+		if err == nil {
 			return nil // data stored in dst.AwardLoyaltyPointsCartTarget, return on the first match
 		} else {
 			dst.AwardLoyaltyPointsCartTarget = nil
@@ -110,6 +120,9 @@ func (dst *AwardLoyaltyPointsTarget) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into AwardLoyaltyPointsGlobalFilterTarget
 		err = json.Unmarshal(data, &dst.AwardLoyaltyPointsGlobalFilterTarget)
 		if err == nil {
+			err = validator.Validate(dst.AwardLoyaltyPointsGlobalFilterTarget)
+		}
+		if err == nil {
 			return nil // data stored in dst.AwardLoyaltyPointsGlobalFilterTarget, return on the first match
 		} else {
 			dst.AwardLoyaltyPointsGlobalFilterTarget = nil
@@ -121,6 +134,9 @@ func (dst *AwardLoyaltyPointsTarget) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "selector" {
 		// try to unmarshal JSON data into AwardLoyaltyPointsSelectorTarget
 		err = json.Unmarshal(data, &dst.AwardLoyaltyPointsSelectorTarget)
+		if err == nil {
+			err = validator.Validate(dst.AwardLoyaltyPointsSelectorTarget)
+		}
 		if err == nil {
 			return nil // data stored in dst.AwardLoyaltyPointsSelectorTarget, return on the first match
 		} else {

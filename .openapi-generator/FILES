@@ -117,7 +117,6 @@ docs/AwardGiveawayEffectProps.md
 docs/AwardItemBlock.md
 docs/AwardLoyaltyPointsAllItemsTarget.md
 docs/AwardLoyaltyPointsBlock.md
-docs/AwardLoyaltyPointsBlock1Program.md
 docs/AwardLoyaltyPointsBlock1Value.md
 docs/AwardLoyaltyPointsBundleTarget.md
 docs/AwardLoyaltyPointsCartTarget.md
@@ -222,12 +221,14 @@ docs/ChangeProfilePassword.md
 docs/CheckAchievementBlock.md
 docs/CheckAttributeBlock.md
 docs/CheckAttributeBlockBase.md
+docs/CheckAttributeBlockBase1End.md
+docs/CheckAttributeBlockBase1Start.md
 docs/CheckAudienceBlock.md
 docs/CheckBudgetBlock.md
 docs/CheckCouponBlock.md
 docs/CheckEventBlock.md
+docs/CheckEventBlockBase.md
 docs/CheckLoyaltyBalanceBlock.md
-docs/CheckLoyaltyBalanceBlock1Program.md
 docs/CheckLoyaltyCardBlock.md
 docs/CheckReferralBlock.md
 docs/CheckTierBlock.md
@@ -236,6 +237,7 @@ docs/Collection.md
 docs/CollectionItem.md
 docs/CollectionWithoutPayload.md
 docs/ConfirmRisksRequest.md
+docs/ConnectedToSessionCheckEventBlock.md
 docs/Coupon.md
 docs/CouponCodeExpiringNotification.md
 docs/CouponCodeExpiringNotificationData.md
@@ -396,6 +398,7 @@ docs/ExperimentSegmentInsightVariant.md
 docs/ExperimentSegmentInsights.md
 docs/ExperimentVariant.md
 docs/ExperimentVariantAllocation.md
+docs/ExperimentVariantConfidence.md
 docs/ExperimentVariantResult.md
 docs/ExperimentVariantResultConfidence.md
 docs/ExperimentVerdict.md
@@ -564,6 +567,8 @@ docs/ListCampaignStoreBudgetsStore.md
 docs/ListCatalogItems200Response.md
 docs/ListCheckAttributeBlock.md
 docs/ListExperiments200Response.md
+docs/ListExportJobLogs.md
+docs/ListExportJobs.md
 docs/ListGiveawaysPool200Response.md
 docs/ListStores200Response.md
 docs/ListWithCountCheckAttributeBlock.md
@@ -608,6 +613,7 @@ docs/LoyaltyPointsPendingToActiveNotification.md
 docs/LoyaltyPointsPendingToActiveNotificationPolicy.md
 docs/LoyaltyProgram.md
 docs/LoyaltyProgramBalance.md
+docs/LoyaltyProgramBlockReference.md
 docs/LoyaltyProgramEntity.md
 docs/LoyaltyProgramLedgers.md
 docs/LoyaltyProgramTransaction.md
@@ -629,6 +635,7 @@ docs/ManagementAPI.md
 docs/ManagementKey.md
 docs/ManagerConfig.md
 docs/MapSelectorStep.md
+docs/MaskedTime.md
 docs/MessageLogEntries.md
 docs/MessageLogEntry.md
 docs/MessageLogRequest.md
@@ -724,6 +731,7 @@ docs/NewWebhook.md
 docs/Notification.md
 docs/NotificationActivation.md
 docs/NotificationListItem.md
+docs/OfTypeCheckEventBlock.md
 docs/OktaEvent.md
 docs/OktaEventPayload.md
 docs/OktaEventPayloadData.md
@@ -778,7 +786,6 @@ docs/ProfileAudiencesChanges.md
 docs/ProjectedTier.md
 docs/PromoteExperiment.md
 docs/RedeemLoyaltyPointsBlock.md
-docs/RedeemLoyaltyPointsBlock1Program.md
 docs/RedeemLoyaltyPointsBlock1Value.md
 docs/RedeemReferralEffectProps.md
 docs/RedeemableCoupon.md
@@ -978,10 +985,8 @@ docs/UpdateExportJob.md
 docs/UpdateLoyaltyCard.md
 docs/UpdateLoyaltyCardRequest.md
 docs/UpdateLoyaltyPointsExpiryBlock.md
-docs/UpdateLoyaltyPointsExpiryBlock1Program.md
 docs/UpdateLoyaltyProgram.md
 docs/UpdateLoyaltyProgramMembershipBlock.md
-docs/UpdateLoyaltyProgramMembershipBlock1Program.md
 docs/UpdateLoyaltyProgramTier.md
 docs/UpdatePicklist.md
 docs/UpdatePriceType.md
@@ -1013,6 +1018,8 @@ docs/WebhookBlockReference.md
 docs/WebhookWithOutgoingIntegrationDetails.md
 docs/WillAwardGiveawayEffectProps.md
 docs/WithinCheckAttributeBlock.md
+docs/WithinCheckAttributeBlock1End.md
+docs/WithinCheckAttributeBlock1Start.md
 git_push.sh
 go.mod
 go.sum
@@ -1113,7 +1120,6 @@ model_award_giveaway_effect_props.go
 model_award_item_block.go
 model_award_loyalty_points_all_items_target.go
 model_award_loyalty_points_block.go
-model_award_loyalty_points_block_1_program.go
 model_award_loyalty_points_block_1_value.go
 model_award_loyalty_points_bundle_target.go
 model_award_loyalty_points_cart_target.go
@@ -1218,12 +1224,14 @@ model_change_profile_password.go
 model_check_achievement_block.go
 model_check_attribute_block.go
 model_check_attribute_block_base.go
+model_check_attribute_block_base_1_end.go
+model_check_attribute_block_base_1_start.go
 model_check_audience_block.go
 model_check_budget_block.go
 model_check_coupon_block.go
 model_check_event_block.go
+model_check_event_block_base.go
 model_check_loyalty_balance_block.go
-model_check_loyalty_balance_block_1_program.go
 model_check_loyalty_card_block.go
 model_check_referral_block.go
 model_check_tier_block.go
@@ -1232,6 +1240,7 @@ model_collection.go
 model_collection_item.go
 model_collection_without_payload.go
 model_confirm_risks_request.go
+model_connected_to_session_check_event_block.go
 model_coupon.go
 model_coupon_code_expiring_notification.go
 model_coupon_code_expiring_notification_data.go
@@ -1392,6 +1401,7 @@ model_experiment_segment_insight_variant.go
 model_experiment_segment_insights.go
 model_experiment_variant.go
 model_experiment_variant_allocation.go
+model_experiment_variant_confidence.go
 model_experiment_variant_result.go
 model_experiment_variant_result_confidence.go
 model_experiment_verdict.go
@@ -1559,6 +1569,8 @@ model_list_campaign_store_budgets_store.go
 model_list_catalog_items_200_response.go
 model_list_check_attribute_block.go
 model_list_experiments_200_response.go
+model_list_export_job_logs.go
+model_list_export_jobs.go
 model_list_giveaways_pool_200_response.go
 model_list_stores_200_response.go
 model_list_with_count_check_attribute_block.go
@@ -1603,6 +1615,7 @@ model_loyalty_points_pending_to_active_notification.go
 model_loyalty_points_pending_to_active_notification_policy.go
 model_loyalty_program.go
 model_loyalty_program_balance.go
+model_loyalty_program_block_reference.go
 model_loyalty_program_entity.go
 model_loyalty_program_ledgers.go
 model_loyalty_program_transaction.go
@@ -1611,6 +1624,7 @@ model_loyalty_tier.go
 model_management_key.go
 model_manager_config.go
 model_map_selector_step.go
+model_masked_time.go
 model_mcp_complete_o_auth_session.go
 model_mcp_key.go
 model_mcpo_auth_client.go
@@ -1718,6 +1732,7 @@ model_new_webhook.go
 model_notification.go
 model_notification_activation.go
 model_notification_list_item.go
+model_of_type_check_event_block.go
 model_okta_event.go
 model_okta_event_payload.go
 model_okta_event_payload_data.go
@@ -1772,7 +1787,6 @@ model_profile_audiences_changes.go
 model_projected_tier.go
 model_promote_experiment.go
 model_redeem_loyalty_points_block.go
-model_redeem_loyalty_points_block_1_program.go
 model_redeem_loyalty_points_block_1_value.go
 model_redeem_referral_effect_props.go
 model_redeemable_coupon.go
@@ -1972,10 +1986,8 @@ model_update_export_job.go
 model_update_loyalty_card.go
 model_update_loyalty_card_request.go
 model_update_loyalty_points_expiry_block.go
-model_update_loyalty_points_expiry_block_1_program.go
 model_update_loyalty_program.go
 model_update_loyalty_program_membership_block.go
-model_update_loyalty_program_membership_block_1_program.go
 model_update_loyalty_program_tier.go
 model_update_picklist.go
 model_update_price_type.go
@@ -2007,6 +2019,8 @@ model_webhook_block_reference.go
 model_webhook_with_outgoing_integration_details.go
 model_will_award_giveaway_effect_props.go
 model_within_check_attribute_block.go
+model_within_check_attribute_block_1_end.go
+model_within_check_attribute_block_1_start.go
 patches/condition.patch
 patches/condition.sed
 patches/effects.patch

@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the UpdateLoyaltyProgramMembershipBlock type satisfies the MappedNullable interface at compile time
@@ -27,8 +28,9 @@ type UpdateLoyaltyProgramMembershipBlock struct {
 	// Semantic labels attached to this block.
 	Tags []string `json:"tags,omitempty"`
 	// The action to perform. `join` adds the customer to the loyalty program.
-	Operator string                                      `json:"operator"`
-	Program  UpdateLoyaltyProgramMembershipBlock1Program `json:"program"`
+	Operator string `json:"operator"`
+	// The loyalty program the customer joins.
+	Program LoyaltyProgramBlockReference `json:"program"`
 	// The date and time the customer joins the program. Cannot be in the future. Accepts one of: - An absolute timestamp in RFC 3339 format (e.g. `2026-01-15T10:00:00Z`). - A reference to a value, such as `{{$Now}}` or an attribute. - A relative time: an object with a `baseline` time, a `duration`, and an `operator`   that is `laterBy` or `earlierBy`. - A rounded time: an object with a `baseline` time, a `unit` (such as `day`, `hour` or   `month`), and a `direction` that is `start` or `end`. The baseline must be a relative   time whose duration uses the same unit.  See the examples for each form.
 	JoinDate             interface{} `json:"joinDate"`
 	AdditionalProperties map[string]interface{}
@@ -36,11 +38,33 @@ type UpdateLoyaltyProgramMembershipBlock struct {
 
 type _UpdateLoyaltyProgramMembershipBlock UpdateLoyaltyProgramMembershipBlock
 
+func (o *UpdateLoyaltyProgramMembershipBlock) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Operator json.RawMessage `json:"operator"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Operator; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "operator")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "join" {
+			return fmt.Errorf("invalid value %q for property %s", value, "operator")
+		}
+	}
+	return nil
+}
+
 // NewUpdateLoyaltyProgramMembershipBlock instantiates a new UpdateLoyaltyProgramMembershipBlock object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func BuildUpdateLoyaltyProgramMembershipBlock(type_ string, operator string, program UpdateLoyaltyProgramMembershipBlock1Program, joinDate interface{}) *UpdateLoyaltyProgramMembershipBlock {
+func BuildUpdateLoyaltyProgramMembershipBlock(type_ string, operator string, program LoyaltyProgramBlockReference, joinDate interface{}) *UpdateLoyaltyProgramMembershipBlock {
 	this := UpdateLoyaltyProgramMembershipBlock{}
 	this.Type = type_
 	this.Operator = operator
@@ -170,9 +194,9 @@ func (o *UpdateLoyaltyProgramMembershipBlock) SetOperator(v string) {
 }
 
 // GetProgram returns the Program field value
-func (o *UpdateLoyaltyProgramMembershipBlock) GetProgram() UpdateLoyaltyProgramMembershipBlock1Program {
+func (o *UpdateLoyaltyProgramMembershipBlock) GetProgram() LoyaltyProgramBlockReference {
 	if o == nil {
-		var ret UpdateLoyaltyProgramMembershipBlock1Program
+		var ret LoyaltyProgramBlockReference
 		return ret
 	}
 
@@ -181,7 +205,7 @@ func (o *UpdateLoyaltyProgramMembershipBlock) GetProgram() UpdateLoyaltyProgramM
 
 // GetProgramOk returns a tuple with the Program field value
 // and a boolean to check if the value has been set.
-func (o *UpdateLoyaltyProgramMembershipBlock) GetProgramOk() (*UpdateLoyaltyProgramMembershipBlock1Program, bool) {
+func (o *UpdateLoyaltyProgramMembershipBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -189,7 +213,7 @@ func (o *UpdateLoyaltyProgramMembershipBlock) GetProgramOk() (*UpdateLoyaltyProg
 }
 
 // SetProgram sets field value
-func (o *UpdateLoyaltyProgramMembershipBlock) SetProgram(v UpdateLoyaltyProgramMembershipBlock1Program) {
+func (o *UpdateLoyaltyProgramMembershipBlock) SetProgram(v LoyaltyProgramBlockReference) {
 	o.Program = v
 }
 
@@ -250,6 +274,9 @@ func (o UpdateLoyaltyProgramMembershipBlock) ToMap() (map[string]interface{}, er
 }
 
 func (o *UpdateLoyaltyProgramMembershipBlock) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -268,8 +295,19 @@ func (o *UpdateLoyaltyProgramMembershipBlock) UnmarshalJSON(data []byte) (err er
 		return err
 	}
 
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
 	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}

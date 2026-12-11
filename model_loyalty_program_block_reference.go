@@ -15,11 +15,11 @@ import (
 	"fmt"
 )
 
-// checks if the UpdateLoyaltyProgramMembershipBlock1Program type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &UpdateLoyaltyProgramMembershipBlock1Program{}
+// checks if the LoyaltyProgramBlockReference type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &LoyaltyProgramBlockReference{}
 
-// UpdateLoyaltyProgramMembershipBlock1Program The loyalty program the customer joins.
-type UpdateLoyaltyProgramMembershipBlock1Program struct {
+// LoyaltyProgramBlockReference struct for LoyaltyProgramBlockReference
+type LoyaltyProgramBlockReference struct {
 	// The ID of the loyalty program.
 	Id int64 `json:"id"`
 	// The internal name of the loyalty program.
@@ -29,28 +29,28 @@ type UpdateLoyaltyProgramMembershipBlock1Program struct {
 	AdditionalProperties map[string]interface{}
 }
 
-type _UpdateLoyaltyProgramMembershipBlock1Program UpdateLoyaltyProgramMembershipBlock1Program
+type _LoyaltyProgramBlockReference LoyaltyProgramBlockReference
 
-// NewUpdateLoyaltyProgramMembershipBlock1Program instantiates a new UpdateLoyaltyProgramMembershipBlock1Program object
+// NewLoyaltyProgramBlockReference instantiates a new LoyaltyProgramBlockReference object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func BuildUpdateLoyaltyProgramMembershipBlock1Program(id int64) *UpdateLoyaltyProgramMembershipBlock1Program {
-	this := UpdateLoyaltyProgramMembershipBlock1Program{}
+func BuildLoyaltyProgramBlockReference(id int64) *LoyaltyProgramBlockReference {
+	this := LoyaltyProgramBlockReference{}
 	this.Id = id
 	return &this
 }
 
-// NewUpdateLoyaltyProgramMembershipBlock1ProgramWithDefaults instantiates a new UpdateLoyaltyProgramMembershipBlock1Program object
+// NewLoyaltyProgramBlockReferenceWithDefaults instantiates a new LoyaltyProgramBlockReference object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewUpdateLoyaltyProgramMembershipBlock1ProgramWithDefaults() *UpdateLoyaltyProgramMembershipBlock1Program {
-	this := UpdateLoyaltyProgramMembershipBlock1Program{}
+func NewLoyaltyProgramBlockReferenceWithDefaults() *LoyaltyProgramBlockReference {
+	this := LoyaltyProgramBlockReference{}
 	return &this
 }
 
 // GetId returns the Id field value
-func (o *UpdateLoyaltyProgramMembershipBlock1Program) GetId() int64 {
+func (o *LoyaltyProgramBlockReference) GetId() int64 {
 	if o == nil {
 		var ret int64
 		return ret
@@ -61,7 +61,7 @@ func (o *UpdateLoyaltyProgramMembershipBlock1Program) GetId() int64 {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *UpdateLoyaltyProgramMembershipBlock1Program) GetIdOk() (*int64, bool) {
+func (o *LoyaltyProgramBlockReference) GetIdOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -69,12 +69,12 @@ func (o *UpdateLoyaltyProgramMembershipBlock1Program) GetIdOk() (*int64, bool) {
 }
 
 // SetId sets field value
-func (o *UpdateLoyaltyProgramMembershipBlock1Program) SetId(v int64) {
+func (o *LoyaltyProgramBlockReference) SetId(v int64) {
 	o.Id = v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
-func (o *UpdateLoyaltyProgramMembershipBlock1Program) GetName() string {
+func (o *LoyaltyProgramBlockReference) GetName() string {
 	if o == nil || IsNil(o.Name) {
 		var ret string
 		return ret
@@ -84,7 +84,7 @@ func (o *UpdateLoyaltyProgramMembershipBlock1Program) GetName() string {
 
 // GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *UpdateLoyaltyProgramMembershipBlock1Program) GetNameOk() (*string, bool) {
+func (o *LoyaltyProgramBlockReference) GetNameOk() (*string, bool) {
 	if o == nil || IsNil(o.Name) {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *UpdateLoyaltyProgramMembershipBlock1Program) GetNameOk() (*string, bool
 }
 
 // HasName returns a boolean if a field has been set.
-func (o *UpdateLoyaltyProgramMembershipBlock1Program) HasName() bool {
+func (o *LoyaltyProgramBlockReference) HasName() bool {
 	if o != nil && !IsNil(o.Name) {
 		return true
 	}
@@ -101,12 +101,12 @@ func (o *UpdateLoyaltyProgramMembershipBlock1Program) HasName() bool {
 }
 
 // SetName gets a reference to the given string and assigns it to the Name field.
-func (o *UpdateLoyaltyProgramMembershipBlock1Program) SetName(v string) {
+func (o *LoyaltyProgramBlockReference) SetName(v string) {
 	o.Name = &v
 }
 
 // GetTitle returns the Title field value if set, zero value otherwise.
-func (o *UpdateLoyaltyProgramMembershipBlock1Program) GetTitle() string {
+func (o *LoyaltyProgramBlockReference) GetTitle() string {
 	if o == nil || IsNil(o.Title) {
 		var ret string
 		return ret
@@ -116,7 +116,7 @@ func (o *UpdateLoyaltyProgramMembershipBlock1Program) GetTitle() string {
 
 // GetTitleOk returns a tuple with the Title field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *UpdateLoyaltyProgramMembershipBlock1Program) GetTitleOk() (*string, bool) {
+func (o *LoyaltyProgramBlockReference) GetTitleOk() (*string, bool) {
 	if o == nil || IsNil(o.Title) {
 		return nil, false
 	}
@@ -124,7 +124,7 @@ func (o *UpdateLoyaltyProgramMembershipBlock1Program) GetTitleOk() (*string, boo
 }
 
 // HasTitle returns a boolean if a field has been set.
-func (o *UpdateLoyaltyProgramMembershipBlock1Program) HasTitle() bool {
+func (o *LoyaltyProgramBlockReference) HasTitle() bool {
 	if o != nil && !IsNil(o.Title) {
 		return true
 	}
@@ -133,11 +133,11 @@ func (o *UpdateLoyaltyProgramMembershipBlock1Program) HasTitle() bool {
 }
 
 // SetTitle gets a reference to the given string and assigns it to the Title field.
-func (o *UpdateLoyaltyProgramMembershipBlock1Program) SetTitle(v string) {
+func (o *LoyaltyProgramBlockReference) SetTitle(v string) {
 	o.Title = &v
 }
 
-func (o UpdateLoyaltyProgramMembershipBlock1Program) MarshalJSON() ([]byte, error) {
+func (o LoyaltyProgramBlockReference) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -145,7 +145,7 @@ func (o UpdateLoyaltyProgramMembershipBlock1Program) MarshalJSON() ([]byte, erro
 	return json.Marshal(toSerialize)
 }
 
-func (o UpdateLoyaltyProgramMembershipBlock1Program) ToMap() (map[string]interface{}, error) {
+func (o LoyaltyProgramBlockReference) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	if !IsNil(o.Name) {
@@ -162,7 +162,7 @@ func (o UpdateLoyaltyProgramMembershipBlock1Program) ToMap() (map[string]interfa
 	return toSerialize, nil
 }
 
-func (o *UpdateLoyaltyProgramMembershipBlock1Program) UnmarshalJSON(data []byte) (err error) {
+func (o *LoyaltyProgramBlockReference) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -184,15 +184,15 @@ func (o *UpdateLoyaltyProgramMembershipBlock1Program) UnmarshalJSON(data []byte)
 		}
 	}
 
-	varUpdateLoyaltyProgramMembershipBlock1Program := _UpdateLoyaltyProgramMembershipBlock1Program{}
+	varLoyaltyProgramBlockReference := _LoyaltyProgramBlockReference{}
 
-	err = json.Unmarshal(data, &varUpdateLoyaltyProgramMembershipBlock1Program)
+	err = json.Unmarshal(data, &varLoyaltyProgramBlockReference)
 
 	if err != nil {
 		return err
 	}
 
-	*o = UpdateLoyaltyProgramMembershipBlock1Program(varUpdateLoyaltyProgramMembershipBlock1Program)
+	*o = LoyaltyProgramBlockReference(varLoyaltyProgramBlockReference)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -206,38 +206,38 @@ func (o *UpdateLoyaltyProgramMembershipBlock1Program) UnmarshalJSON(data []byte)
 	return err
 }
 
-type NullableUpdateLoyaltyProgramMembershipBlock1Program struct {
-	value *UpdateLoyaltyProgramMembershipBlock1Program
+type NullableLoyaltyProgramBlockReference struct {
+	value *LoyaltyProgramBlockReference
 	isSet bool
 }
 
-func (v NullableUpdateLoyaltyProgramMembershipBlock1Program) Get() *UpdateLoyaltyProgramMembershipBlock1Program {
+func (v NullableLoyaltyProgramBlockReference) Get() *LoyaltyProgramBlockReference {
 	return v.value
 }
 
-func (v *NullableUpdateLoyaltyProgramMembershipBlock1Program) Set(val *UpdateLoyaltyProgramMembershipBlock1Program) {
+func (v *NullableLoyaltyProgramBlockReference) Set(val *LoyaltyProgramBlockReference) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableUpdateLoyaltyProgramMembershipBlock1Program) IsSet() bool {
+func (v NullableLoyaltyProgramBlockReference) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableUpdateLoyaltyProgramMembershipBlock1Program) Unset() {
+func (v *NullableLoyaltyProgramBlockReference) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func BuildNullableUpdateLoyaltyProgramMembershipBlock1Program(val *UpdateLoyaltyProgramMembershipBlock1Program) *NullableUpdateLoyaltyProgramMembershipBlock1Program {
-	return &NullableUpdateLoyaltyProgramMembershipBlock1Program{value: val, isSet: true}
+func BuildNullableLoyaltyProgramBlockReference(val *LoyaltyProgramBlockReference) *NullableLoyaltyProgramBlockReference {
+	return &NullableLoyaltyProgramBlockReference{value: val, isSet: true}
 }
 
-func (v NullableUpdateLoyaltyProgramMembershipBlock1Program) MarshalJSON() ([]byte, error) {
+func (v NullableLoyaltyProgramBlockReference) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableUpdateLoyaltyProgramMembershipBlock1Program) UnmarshalJSON(src []byte) error {
+func (v *NullableLoyaltyProgramBlockReference) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -15,17 +15,19 @@ import (
 	"fmt"
 )
 
-// ExportJobLogResult Result of an export job run.
+// ExportJobLogResult Result of an export job run. A run that has not finished yet has the result `running`.
 type ExportJobLogResult string
 
 // List of ExportJobLogResult
 const (
-	SUCCESS ExportJobLogResult = "success"
-	FAILED  ExportJobLogResult = "failed"
+	EXPORTJOBLOGRESULT_RUNNING ExportJobLogResult = "running"
+	EXPORTJOBLOGRESULT_SUCCESS ExportJobLogResult = "success"
+	EXPORTJOBLOGRESULT_FAILED  ExportJobLogResult = "failed"
 )
 
 // All allowed values of ExportJobLogResult enum
 var AllowedExportJobLogResultEnumValues = []ExportJobLogResult{
+	"running",
 	"success",
 	"failed",
 }
