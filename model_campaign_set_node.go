@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // CampaignSetNode - struct for CampaignSetNode
@@ -50,6 +51,9 @@ func (dst *CampaignSetNode) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into CampaignSetLeafNode
 		err = json.Unmarshal(data, &dst.CampaignSetLeafNode)
 		if err == nil {
+			err = validator.Validate(dst.CampaignSetLeafNode)
+		}
+		if err == nil {
 			return nil // data stored in dst.CampaignSetLeafNode, return on the first match
 		} else {
 			dst.CampaignSetLeafNode = nil
@@ -61,6 +65,9 @@ func (dst *CampaignSetNode) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "SET" {
 		// try to unmarshal JSON data into CampaignSetBranchNode
 		err = json.Unmarshal(data, &dst.CampaignSetBranchNode)
+		if err == nil {
+			err = validator.Validate(dst.CampaignSetBranchNode)
+		}
 		if err == nil {
 			return nil // data stored in dst.CampaignSetBranchNode, return on the first match
 		} else {

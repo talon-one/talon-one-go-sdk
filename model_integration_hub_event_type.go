@@ -20,12 +20,12 @@ type IntegrationHubEventType string
 
 // List of IntegrationHubEventType
 const (
-	LOYALTY_POINTS_CHANGED IntegrationHubEventType = "LoyaltyPointsChanged"
-	LOYALTY_TIER_DOWNGRADE IntegrationHubEventType = "LoyaltyTierDowngrade"
-	LOYALTY_TIER_UPGRADE   IntegrationHubEventType = "LoyaltyTierUpgrade"
-	COUPON_CREATED         IntegrationHubEventType = "CouponCreated"
-	COUPON_UPDATED         IntegrationHubEventType = "CouponUpdated"
-	COUPON_DELETED         IntegrationHubEventType = "CouponDeleted"
+	INTEGRATIONHUBEVENTTYPE_LOYALTY_POINTS_CHANGED IntegrationHubEventType = "LoyaltyPointsChanged"
+	INTEGRATIONHUBEVENTTYPE_LOYALTY_TIER_DOWNGRADE IntegrationHubEventType = "LoyaltyTierDowngrade"
+	INTEGRATIONHUBEVENTTYPE_LOYALTY_TIER_UPGRADE   IntegrationHubEventType = "LoyaltyTierUpgrade"
+	INTEGRATIONHUBEVENTTYPE_COUPON_CREATED         IntegrationHubEventType = "CouponCreated"
+	INTEGRATIONHUBEVENTTYPE_COUPON_UPDATED         IntegrationHubEventType = "CouponUpdated"
+	INTEGRATIONHUBEVENTTYPE_COUPON_DELETED         IntegrationHubEventType = "CouponDeleted"
 )
 
 // All allowed values of IntegrationHubEventType enum

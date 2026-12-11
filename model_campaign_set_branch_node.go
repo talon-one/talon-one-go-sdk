@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the CampaignSetBranchNode type satisfies the MappedNullable interface at compile time
@@ -42,6 +43,67 @@ type CampaignSetBranchNode struct {
 }
 
 type _CampaignSetBranchNode CampaignSetBranchNode
+
+func (o *CampaignSetBranchNode) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Type            json.RawMessage `json:"type"`
+		Operator        json.RawMessage `json:"operator"`
+		EvaluationMode  json.RawMessage `json:"evaluationMode"`
+		EvaluationScope json.RawMessage `json:"evaluationScope"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Type; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "type")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "SET" {
+			return fmt.Errorf("invalid value %q for property %s", value, "type")
+		}
+	}
+	if raw := fields.Operator; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "operator")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "ALL" && value != "FIRST" {
+			return fmt.Errorf("invalid value %q for property %s", value, "operator")
+		}
+	}
+	if raw := fields.EvaluationMode; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "evaluationMode")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "stackable" && value != "listOrder" && value != "lowestDiscount" && value != "highestDiscount" {
+			return fmt.Errorf("invalid value %q for property %s", value, "evaluationMode")
+		}
+	}
+	if raw := fields.EvaluationScope; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "evaluationScope")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "cartItem" && value != "session" {
+			return fmt.Errorf("invalid value %q for property %s", value, "evaluationScope")
+		}
+	}
+	return nil
+}
 
 // NewCampaignSetBranchNode instantiates a new CampaignSetBranchNode object
 // This constructor will assign default values to properties that have it defined,
@@ -322,6 +384,9 @@ func (o CampaignSetBranchNode) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *CampaignSetBranchNode) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -344,8 +409,19 @@ func (o *CampaignSetBranchNode) UnmarshalJSON(data []byte) (err error) {
 		return err
 	}
 
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
 	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}

@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // Effect - struct for Effect
@@ -402,6 +403,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectAcceptCoupon
 		err = json.Unmarshal(data, &dst.EffectAcceptCoupon)
 		if err == nil {
+			err = validator.Validate(dst.EffectAcceptCoupon)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectAcceptCoupon, return on the first match
 		} else {
 			dst.EffectAcceptCoupon = nil
@@ -413,6 +417,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "acceptReferral" {
 		// try to unmarshal JSON data into EffectAcceptReferral
 		err = json.Unmarshal(data, &dst.EffectAcceptReferral)
+		if err == nil {
+			err = validator.Validate(dst.EffectAcceptReferral)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectAcceptReferral, return on the first match
 		} else {
@@ -426,6 +433,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectAddFreeItem
 		err = json.Unmarshal(data, &dst.EffectAddFreeItem)
 		if err == nil {
+			err = validator.Validate(dst.EffectAddFreeItem)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectAddFreeItem, return on the first match
 		} else {
 			dst.EffectAddFreeItem = nil
@@ -437,6 +447,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "addLoyaltyPoints" {
 		// try to unmarshal JSON data into EffectAddLoyaltyPoints
 		err = json.Unmarshal(data, &dst.EffectAddLoyaltyPoints)
+		if err == nil {
+			err = validator.Validate(dst.EffectAddLoyaltyPoints)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectAddLoyaltyPoints, return on the first match
 		} else {
@@ -450,6 +463,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectAddNegativeLoyaltyPoints
 		err = json.Unmarshal(data, &dst.EffectAddNegativeLoyaltyPoints)
 		if err == nil {
+			err = validator.Validate(dst.EffectAddNegativeLoyaltyPoints)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectAddNegativeLoyaltyPoints, return on the first match
 		} else {
 			dst.EffectAddNegativeLoyaltyPoints = nil
@@ -461,6 +477,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "addToAudience" {
 		// try to unmarshal JSON data into EffectAddToAudience
 		err = json.Unmarshal(data, &dst.EffectAddToAudience)
+		if err == nil {
+			err = validator.Validate(dst.EffectAddToAudience)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectAddToAudience, return on the first match
 		} else {
@@ -474,6 +493,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectAwardGiveaway
 		err = json.Unmarshal(data, &dst.EffectAwardGiveaway)
 		if err == nil {
+			err = validator.Validate(dst.EffectAwardGiveaway)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectAwardGiveaway, return on the first match
 		} else {
 			dst.EffectAwardGiveaway = nil
@@ -485,6 +507,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "boostLoyaltyTier" {
 		// try to unmarshal JSON data into EffectBoostLoyaltyTier
 		err = json.Unmarshal(data, &dst.EffectBoostLoyaltyTier)
+		if err == nil {
+			err = validator.Validate(dst.EffectBoostLoyaltyTier)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectBoostLoyaltyTier, return on the first match
 		} else {
@@ -498,6 +523,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectCallApi
 		err = json.Unmarshal(data, &dst.EffectCallApi)
 		if err == nil {
+			err = validator.Validate(dst.EffectCallApi)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectCallApi, return on the first match
 		} else {
 			dst.EffectCallApi = nil
@@ -509,6 +537,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "changeLoyaltyTierLevel" {
 		// try to unmarshal JSON data into EffectChangeLoyaltyTierLevel
 		err = json.Unmarshal(data, &dst.EffectChangeLoyaltyTierLevel)
+		if err == nil {
+			err = validator.Validate(dst.EffectChangeLoyaltyTierLevel)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectChangeLoyaltyTierLevel, return on the first match
 		} else {
@@ -522,6 +553,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectCouponCreated
 		err = json.Unmarshal(data, &dst.EffectCouponCreated)
 		if err == nil {
+			err = validator.Validate(dst.EffectCouponCreated)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectCouponCreated, return on the first match
 		} else {
 			dst.EffectCouponCreated = nil
@@ -533,6 +567,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "customEffect" {
 		// try to unmarshal JSON data into EffectCustomEffect
 		err = json.Unmarshal(data, &dst.EffectCustomEffect)
+		if err == nil {
+			err = validator.Validate(dst.EffectCustomEffect)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectCustomEffect, return on the first match
 		} else {
@@ -546,6 +583,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectDeductLoyaltyPoints
 		err = json.Unmarshal(data, &dst.EffectDeductLoyaltyPoints)
 		if err == nil {
+			err = validator.Validate(dst.EffectDeductLoyaltyPoints)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectDeductLoyaltyPoints, return on the first match
 		} else {
 			dst.EffectDeductLoyaltyPoints = nil
@@ -557,6 +597,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "error" {
 		// try to unmarshal JSON data into EffectError
 		err = json.Unmarshal(data, &dst.EffectError)
+		if err == nil {
+			err = validator.Validate(dst.EffectError)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectError, return on the first match
 		} else {
@@ -570,6 +613,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectExtendLoyaltyPointsExpiryDate
 		err = json.Unmarshal(data, &dst.EffectExtendLoyaltyPointsExpiryDate)
 		if err == nil {
+			err = validator.Validate(dst.EffectExtendLoyaltyPointsExpiryDate)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectExtendLoyaltyPointsExpiryDate, return on the first match
 		} else {
 			dst.EffectExtendLoyaltyPointsExpiryDate = nil
@@ -581,6 +627,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "increaseAchievementProgress" {
 		// try to unmarshal JSON data into EffectIncreaseAchievementProgress
 		err = json.Unmarshal(data, &dst.EffectIncreaseAchievementProgress)
+		if err == nil {
+			err = validator.Validate(dst.EffectIncreaseAchievementProgress)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectIncreaseAchievementProgress, return on the first match
 		} else {
@@ -594,6 +643,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectIncreaseAchievementProgressPerItem
 		err = json.Unmarshal(data, &dst.EffectIncreaseAchievementProgressPerItem)
 		if err == nil {
+			err = validator.Validate(dst.EffectIncreaseAchievementProgressPerItem)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectIncreaseAchievementProgressPerItem, return on the first match
 		} else {
 			dst.EffectIncreaseAchievementProgressPerItem = nil
@@ -605,6 +657,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "joinLoyaltyProgram" {
 		// try to unmarshal JSON data into EffectJoinLoyaltyProgram
 		err = json.Unmarshal(data, &dst.EffectJoinLoyaltyProgram)
+		if err == nil {
+			err = validator.Validate(dst.EffectJoinLoyaltyProgram)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectJoinLoyaltyProgram, return on the first match
 		} else {
@@ -618,6 +673,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectOffsetNegativeLoyaltyPoints
 		err = json.Unmarshal(data, &dst.EffectOffsetNegativeLoyaltyPoints)
 		if err == nil {
+			err = validator.Validate(dst.EffectOffsetNegativeLoyaltyPoints)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectOffsetNegativeLoyaltyPoints, return on the first match
 		} else {
 			dst.EffectOffsetNegativeLoyaltyPoints = nil
@@ -629,6 +687,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "redeemReferral" {
 		// try to unmarshal JSON data into EffectRedeemReferral
 		err = json.Unmarshal(data, &dst.EffectRedeemReferral)
+		if err == nil {
+			err = validator.Validate(dst.EffectRedeemReferral)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectRedeemReferral, return on the first match
 		} else {
@@ -642,6 +703,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectReferralCreated
 		err = json.Unmarshal(data, &dst.EffectReferralCreated)
 		if err == nil {
+			err = validator.Validate(dst.EffectReferralCreated)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectReferralCreated, return on the first match
 		} else {
 			dst.EffectReferralCreated = nil
@@ -653,6 +717,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "rejectCoupon" {
 		// try to unmarshal JSON data into EffectRejectCoupon
 		err = json.Unmarshal(data, &dst.EffectRejectCoupon)
+		if err == nil {
+			err = validator.Validate(dst.EffectRejectCoupon)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectRejectCoupon, return on the first match
 		} else {
@@ -666,6 +733,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectRejectReferral
 		err = json.Unmarshal(data, &dst.EffectRejectReferral)
 		if err == nil {
+			err = validator.Validate(dst.EffectRejectReferral)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectRejectReferral, return on the first match
 		} else {
 			dst.EffectRejectReferral = nil
@@ -677,6 +747,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "removeFromAudience" {
 		// try to unmarshal JSON data into EffectRemoveFromAudience
 		err = json.Unmarshal(data, &dst.EffectRemoveFromAudience)
+		if err == nil {
+			err = validator.Validate(dst.EffectRemoveFromAudience)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectRemoveFromAudience, return on the first match
 		} else {
@@ -690,6 +763,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectReserveCoupon
 		err = json.Unmarshal(data, &dst.EffectReserveCoupon)
 		if err == nil {
+			err = validator.Validate(dst.EffectReserveCoupon)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectReserveCoupon, return on the first match
 		} else {
 			dst.EffectReserveCoupon = nil
@@ -701,6 +777,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "rollbackAddedLoyaltyPoints" {
 		// try to unmarshal JSON data into EffectRollbackAddedLoyaltyPoints
 		err = json.Unmarshal(data, &dst.EffectRollbackAddedLoyaltyPoints)
+		if err == nil {
+			err = validator.Validate(dst.EffectRollbackAddedLoyaltyPoints)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectRollbackAddedLoyaltyPoints, return on the first match
 		} else {
@@ -714,6 +793,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectRollbackCoupon
 		err = json.Unmarshal(data, &dst.EffectRollbackCoupon)
 		if err == nil {
+			err = validator.Validate(dst.EffectRollbackCoupon)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectRollbackCoupon, return on the first match
 		} else {
 			dst.EffectRollbackCoupon = nil
@@ -725,6 +807,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "rollbackDeductedLoyaltyPoints" {
 		// try to unmarshal JSON data into EffectRollbackDeductedLoyaltyPoints
 		err = json.Unmarshal(data, &dst.EffectRollbackDeductedLoyaltyPoints)
+		if err == nil {
+			err = validator.Validate(dst.EffectRollbackDeductedLoyaltyPoints)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectRollbackDeductedLoyaltyPoints, return on the first match
 		} else {
@@ -738,6 +823,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectRollbackDiscount
 		err = json.Unmarshal(data, &dst.EffectRollbackDiscount)
 		if err == nil {
+			err = validator.Validate(dst.EffectRollbackDiscount)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectRollbackDiscount, return on the first match
 		} else {
 			dst.EffectRollbackDiscount = nil
@@ -749,6 +837,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "rollbackIncreasedAchievementProgress" {
 		// try to unmarshal JSON data into EffectRollbackIncreasedAchievementProgress
 		err = json.Unmarshal(data, &dst.EffectRollbackIncreasedAchievementProgress)
+		if err == nil {
+			err = validator.Validate(dst.EffectRollbackIncreasedAchievementProgress)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectRollbackIncreasedAchievementProgress, return on the first match
 		} else {
@@ -762,6 +853,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectRollbackIncreasedAchievementProgressPerItem
 		err = json.Unmarshal(data, &dst.EffectRollbackIncreasedAchievementProgressPerItem)
 		if err == nil {
+			err = validator.Validate(dst.EffectRollbackIncreasedAchievementProgressPerItem)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectRollbackIncreasedAchievementProgressPerItem, return on the first match
 		} else {
 			dst.EffectRollbackIncreasedAchievementProgressPerItem = nil
@@ -773,6 +867,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "rollbackReferral" {
 		// try to unmarshal JSON data into EffectRollbackReferral
 		err = json.Unmarshal(data, &dst.EffectRollbackReferral)
+		if err == nil {
+			err = validator.Validate(dst.EffectRollbackReferral)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectRollbackReferral, return on the first match
 		} else {
@@ -786,6 +883,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectRollbackTierBoost
 		err = json.Unmarshal(data, &dst.EffectRollbackTierBoost)
 		if err == nil {
+			err = validator.Validate(dst.EffectRollbackTierBoost)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectRollbackTierBoost, return on the first match
 		} else {
 			dst.EffectRollbackTierBoost = nil
@@ -797,6 +897,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "rollbackUseReward" {
 		// try to unmarshal JSON data into EffectRollbackUseReward
 		err = json.Unmarshal(data, &dst.EffectRollbackUseReward)
+		if err == nil {
+			err = validator.Validate(dst.EffectRollbackUseReward)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectRollbackUseReward, return on the first match
 		} else {
@@ -810,6 +913,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectSet
 		err = json.Unmarshal(data, &dst.EffectSet)
 		if err == nil {
+			err = validator.Validate(dst.EffectSet)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectSet, return on the first match
 		} else {
 			dst.EffectSet = nil
@@ -821,6 +927,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "setDiscount" {
 		// try to unmarshal JSON data into EffectSetDiscount
 		err = json.Unmarshal(data, &dst.EffectSetDiscount)
+		if err == nil {
+			err = validator.Validate(dst.EffectSetDiscount)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectSetDiscount, return on the first match
 		} else {
@@ -834,6 +943,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectSetDiscountPerAdditionalCost
 		err = json.Unmarshal(data, &dst.EffectSetDiscountPerAdditionalCost)
 		if err == nil {
+			err = validator.Validate(dst.EffectSetDiscountPerAdditionalCost)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectSetDiscountPerAdditionalCost, return on the first match
 		} else {
 			dst.EffectSetDiscountPerAdditionalCost = nil
@@ -845,6 +957,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "setDiscountPerAdditionalCostPerItem" {
 		// try to unmarshal JSON data into EffectSetDiscountPerAdditionalCostPerItem
 		err = json.Unmarshal(data, &dst.EffectSetDiscountPerAdditionalCostPerItem)
+		if err == nil {
+			err = validator.Validate(dst.EffectSetDiscountPerAdditionalCostPerItem)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectSetDiscountPerAdditionalCostPerItem, return on the first match
 		} else {
@@ -858,6 +973,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectSetDiscountPerItem
 		err = json.Unmarshal(data, &dst.EffectSetDiscountPerItem)
 		if err == nil {
+			err = validator.Validate(dst.EffectSetDiscountPerItem)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectSetDiscountPerItem, return on the first match
 		} else {
 			dst.EffectSetDiscountPerItem = nil
@@ -869,6 +987,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "setLoyaltyPointsExpiryDate" {
 		// try to unmarshal JSON data into EffectSetLoyaltyPointsExpiryDate
 		err = json.Unmarshal(data, &dst.EffectSetLoyaltyPointsExpiryDate)
+		if err == nil {
+			err = validator.Validate(dst.EffectSetLoyaltyPointsExpiryDate)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectSetLoyaltyPointsExpiryDate, return on the first match
 		} else {
@@ -882,6 +1003,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectShowBundleMetadata
 		err = json.Unmarshal(data, &dst.EffectShowBundleMetadata)
 		if err == nil {
+			err = validator.Validate(dst.EffectShowBundleMetadata)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectShowBundleMetadata, return on the first match
 		} else {
 			dst.EffectShowBundleMetadata = nil
@@ -893,6 +1017,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "showNotification" {
 		// try to unmarshal JSON data into EffectShowNotification
 		err = json.Unmarshal(data, &dst.EffectShowNotification)
+		if err == nil {
+			err = validator.Validate(dst.EffectShowNotification)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectShowNotification, return on the first match
 		} else {
@@ -906,6 +1033,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectStartAchievementProgress
 		err = json.Unmarshal(data, &dst.EffectStartAchievementProgress)
 		if err == nil {
+			err = validator.Validate(dst.EffectStartAchievementProgress)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectStartAchievementProgress, return on the first match
 		} else {
 			dst.EffectStartAchievementProgress = nil
@@ -917,6 +1047,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "unlockReward" {
 		// try to unmarshal JSON data into EffectUnlockReward
 		err = json.Unmarshal(data, &dst.EffectUnlockReward)
+		if err == nil {
+			err = validator.Validate(dst.EffectUnlockReward)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectUnlockReward, return on the first match
 		} else {
@@ -930,6 +1063,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into EffectUseReward
 		err = json.Unmarshal(data, &dst.EffectUseReward)
 		if err == nil {
+			err = validator.Validate(dst.EffectUseReward)
+		}
+		if err == nil {
 			return nil // data stored in dst.EffectUseReward, return on the first match
 		} else {
 			dst.EffectUseReward = nil
@@ -941,6 +1077,9 @@ func (dst *Effect) UnmarshalJSON(data []byte) error {
 	if jsonDict["effectType"] == "willAwardGiveaway" {
 		// try to unmarshal JSON data into EffectWillAwardGiveaway
 		err = json.Unmarshal(data, &dst.EffectWillAwardGiveaway)
+		if err == nil {
+			err = validator.Validate(dst.EffectWillAwardGiveaway)
+		}
 		if err == nil {
 			return nil // data stored in dst.EffectWillAwardGiveaway, return on the first match
 		} else {

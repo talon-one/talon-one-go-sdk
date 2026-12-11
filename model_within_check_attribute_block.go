@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the WithinCheckAttributeBlock type satisfies the MappedNullable interface at compile time
@@ -28,25 +29,23 @@ type WithinCheckAttributeBlock struct {
 	Tags []string `json:"tags,omitempty"`
 	// The range comparison operator. Must be `within` or `not(within)`.
 	Operator string `json:"operator"`
-	// The attribute path identifier (e.g. \"$Session.Total\").
+	// The attribute path identifier (e.g. \"$Session.Total\"), or a `MaskedTime` object for a day-of-week check.
 	Attribute interface{} `json:"attribute"`
-	// The comparison value for scalar operators.
+	// The comparison value for scalar operators. To compare only some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`, or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`, an RFC3339 timestamp matches on the date only.
 	Value interface{} `json:"value,omitempty"`
 	// The minimum value allowed for the `between` operator.
 	Min interface{} `json:"min,omitempty"`
 	// The maximum value allowed for the `between` operator.
-	Max interface{} `json:"max,omitempty"`
-	// The start value for the `within` operator.
-	Start interface{} `json:"start"`
-	// The end value for the `within` operator.
-	End interface{} `json:"end"`
-	// When `true`, the `start` value is included in the range for the `within` operator.
+	Max   interface{}                     `json:"max,omitempty"`
+	Start WithinCheckAttributeBlock1Start `json:"start"`
+	End   WithinCheckAttributeBlock1End   `json:"end"`
+	// Whether the range for `within` and `not(within)` includes `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
 	StartInclusive *bool `json:"startInclusive,omitempty"`
-	// When `true`, the `end` value is included in the range for the `within` operator.
+	// Whether the range for `within` and `not(within)` includes `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
 	EndInclusive *bool `json:"endInclusive,omitempty"`
-	// Indicates whether the `within` operator ignores time zones and compares the wall-clock time only. When `false`, time zones are taken into account.
+	// Only `false` is valid for `within` and `not(within)`. Omitting it has the same effect.
 	TimezoneInsensitive *bool `json:"timezoneInsensitive,omitempty"`
-	// The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute.
+	// The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime` objects with the same components.
 	Values interface{} `json:"values,omitempty"`
 	// The count threshold for `containsAtLeast` and `containsExactly` operators.
 	Count interface{} `json:"count,omitempty"`
@@ -57,11 +56,46 @@ type WithinCheckAttributeBlock struct {
 
 type _WithinCheckAttributeBlock WithinCheckAttributeBlock
 
+func (o *WithinCheckAttributeBlock) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Type     json.RawMessage `json:"type"`
+		Operator json.RawMessage `json:"operator"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Type; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "type")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "checkAttribute" {
+			return fmt.Errorf("invalid value %q for property %s", value, "type")
+		}
+	}
+	if raw := fields.Operator; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "operator")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "within" && value != "not(within)" {
+			return fmt.Errorf("invalid value %q for property %s", value, "operator")
+		}
+	}
+	return nil
+}
+
 // NewWithinCheckAttributeBlock instantiates a new WithinCheckAttributeBlock object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func BuildWithinCheckAttributeBlock(type_ string, operator string, attribute interface{}, start interface{}, end interface{}) *WithinCheckAttributeBlock {
+func BuildWithinCheckAttributeBlock(type_ string, operator string, attribute interface{}, start WithinCheckAttributeBlock1Start, end WithinCheckAttributeBlock1End) *WithinCheckAttributeBlock {
 	this := WithinCheckAttributeBlock{}
 	this.Type = type_
 	this.Operator = operator
@@ -317,10 +351,9 @@ func (o *WithinCheckAttributeBlock) SetMax(v interface{}) {
 }
 
 // GetStart returns the Start field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *WithinCheckAttributeBlock) GetStart() interface{} {
+func (o *WithinCheckAttributeBlock) GetStart() WithinCheckAttributeBlock1Start {
 	if o == nil {
-		var ret interface{}
+		var ret WithinCheckAttributeBlock1Start
 		return ret
 	}
 
@@ -329,24 +362,22 @@ func (o *WithinCheckAttributeBlock) GetStart() interface{} {
 
 // GetStartOk returns a tuple with the Start field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WithinCheckAttributeBlock) GetStartOk() (*interface{}, bool) {
-	if o == nil || IsNil(o.Start) {
+func (o *WithinCheckAttributeBlock) GetStartOk() (*WithinCheckAttributeBlock1Start, bool) {
+	if o == nil {
 		return nil, false
 	}
 	return &o.Start, true
 }
 
 // SetStart sets field value
-func (o *WithinCheckAttributeBlock) SetStart(v interface{}) {
+func (o *WithinCheckAttributeBlock) SetStart(v WithinCheckAttributeBlock1Start) {
 	o.Start = v
 }
 
 // GetEnd returns the End field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *WithinCheckAttributeBlock) GetEnd() interface{} {
+func (o *WithinCheckAttributeBlock) GetEnd() WithinCheckAttributeBlock1End {
 	if o == nil {
-		var ret interface{}
+		var ret WithinCheckAttributeBlock1End
 		return ret
 	}
 
@@ -355,16 +386,15 @@ func (o *WithinCheckAttributeBlock) GetEnd() interface{} {
 
 // GetEndOk returns a tuple with the End field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WithinCheckAttributeBlock) GetEndOk() (*interface{}, bool) {
-	if o == nil || IsNil(o.End) {
+func (o *WithinCheckAttributeBlock) GetEndOk() (*WithinCheckAttributeBlock1End, bool) {
+	if o == nil {
 		return nil, false
 	}
 	return &o.End, true
 }
 
 // SetEnd sets field value
-func (o *WithinCheckAttributeBlock) SetEnd(v interface{}) {
+func (o *WithinCheckAttributeBlock) SetEnd(v WithinCheckAttributeBlock1End) {
 	o.End = v
 }
 
@@ -592,12 +622,8 @@ func (o WithinCheckAttributeBlock) ToMap() (map[string]interface{}, error) {
 	if o.Max != nil {
 		toSerialize["max"] = o.Max
 	}
-	if o.Start != nil {
-		toSerialize["start"] = o.Start
-	}
-	if o.End != nil {
-		toSerialize["end"] = o.End
-	}
+	toSerialize["start"] = o.Start
+	toSerialize["end"] = o.End
 	if !IsNil(o.StartInclusive) {
 		toSerialize["startInclusive"] = o.StartInclusive
 	}
@@ -625,6 +651,9 @@ func (o WithinCheckAttributeBlock) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *WithinCheckAttributeBlock) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -644,8 +673,19 @@ func (o *WithinCheckAttributeBlock) UnmarshalJSON(data []byte) (err error) {
 		return err
 	}
 
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
 	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}

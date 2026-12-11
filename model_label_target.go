@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // LabelTarget - struct for LabelTarget
@@ -50,6 +51,9 @@ func (dst *LabelTarget) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into LabelTargetAudience
 		err = json.Unmarshal(data, &dst.LabelTargetAudience)
 		if err == nil {
+			err = validator.Validate(dst.LabelTargetAudience)
+		}
+		if err == nil {
 			return nil // data stored in dst.LabelTargetAudience, return on the first match
 		} else {
 			dst.LabelTargetAudience = nil
@@ -61,6 +65,9 @@ func (dst *LabelTarget) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "NONE" {
 		// try to unmarshal JSON data into LabelTargetNone
 		err = json.Unmarshal(data, &dst.LabelTargetNone)
+		if err == nil {
+			err = validator.Validate(dst.LabelTargetNone)
+		}
 		if err == nil {
 			return nil // data stored in dst.LabelTargetNone, return on the first match
 		} else {

@@ -8,16 +8,16 @@ Name | Type | Description | Notes
 **Type** | **string** | A block discriminator of type &#x60;checkAttribute&#x60;. | 
 **Tags** | Pointer to **[]string** | Semantic labels attached to this block. | [optional] [readonly] 
 **Operator** | **string** | The range comparison operator. Must be &#x60;within&#x60; or &#x60;not(within)&#x60;. | 
-**Attribute** | **interface{}** | The attribute path identifier (e.g. \&quot;$Session.Total\&quot;). | 
-**Value** | Pointer to **interface{}** | The comparison value for scalar operators. | [optional] 
+**Attribute** | **interface{}** | The attribute path identifier (e.g. \&quot;$Session.Total\&quot;), or a &#x60;MaskedTime&#x60; object for a day-of-week check. | 
+**Value** | Pointer to **interface{}** | The comparison value for scalar operators. To compare only some parts of a time, use a &#x60;MaskedTime&#x60; object with &#x60;equals&#x60; or &#x60;not(equals)&#x60;, or a list of them with &#x60;oneOf&#x60; or &#x60;not(oneOf)&#x60;. With &#x60;equals&#x60; or &#x60;not(equals)&#x60;, an RFC3339 timestamp matches on the date only. | [optional] 
 **Min** | Pointer to **interface{}** | The minimum value allowed for the &#x60;between&#x60; operator. | [optional] 
 **Max** | Pointer to **interface{}** | The maximum value allowed for the &#x60;between&#x60; operator. | [optional] 
-**Start** | **interface{}** | The start value for the &#x60;within&#x60; operator. | 
-**End** | **interface{}** | The end value for the &#x60;within&#x60; operator. | 
-**StartInclusive** | Pointer to **bool** | When &#x60;true&#x60;, the &#x60;start&#x60; value is included in the range for the &#x60;within&#x60; operator. | [optional] 
-**EndInclusive** | Pointer to **bool** | When &#x60;true&#x60;, the &#x60;end&#x60; value is included in the range for the &#x60;within&#x60; operator. | [optional] 
-**TimezoneInsensitive** | Pointer to **bool** | Indicates whether the &#x60;within&#x60; operator ignores time zones and compares the wall-clock time only. When &#x60;false&#x60;, time zones are taken into account. | [optional] 
-**Values** | Pointer to **interface{}** | The set of values to match against for list operators. For location operators (&#x60;in&#x60;, &#x60;not(in)&#x60;), an array of objects with a &#x60;geometry&#x60; (see &#x60;GeoJSONGeometry&#x60;) and an optional &#x60;name&#x60;, or a string reference to a list attribute. | [optional] 
+**Start** | [**WithinCheckAttributeBlock1Start**](WithinCheckAttributeBlock1Start.md) |  | 
+**End** | [**WithinCheckAttributeBlock1End**](WithinCheckAttributeBlock1End.md) |  | 
+**StartInclusive** | Pointer to **bool** | Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;start&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value. | [optional] 
+**EndInclusive** | Pointer to **bool** | Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;end&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value. | [optional] 
+**TimezoneInsensitive** | Pointer to **bool** | Only &#x60;false&#x60; is valid for &#x60;within&#x60; and &#x60;not(within)&#x60;. Omitting it has the same effect. | [optional] 
+**Values** | Pointer to **interface{}** | The set of values to match against for list operators. For location operators (&#x60;in&#x60;, &#x60;not(in)&#x60;), an array of objects with a &#x60;geometry&#x60; (see &#x60;GeoJSONGeometry&#x60;) and an optional &#x60;name&#x60;, or a string reference to a list attribute. For &#x60;oneOf&#x60; and &#x60;not(oneOf)&#x60;, a list of &#x60;MaskedTime&#x60; objects with the same components. | [optional] 
 **Count** | Pointer to **interface{}** | The count threshold for &#x60;containsAtLeast&#x60; and &#x60;containsExactly&#x60; operators. | [optional] 
 **OnFailure** | Pointer to [**[]Block**](Block.md) | Promotion blocks evaluated when this block fails or returns false. | [optional] 
 
@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 
 ### NewWithinCheckAttributeBlock
 
-`func NewWithinCheckAttributeBlock(type_ string, operator string, attribute interface{}, start interface{}, end interface{}, ) *WithinCheckAttributeBlock`
+`func NewWithinCheckAttributeBlock(type_ string, operator string, attribute interface{}, start WithinCheckAttributeBlock1Start, end WithinCheckAttributeBlock1End, ) *WithinCheckAttributeBlock`
 
 NewWithinCheckAttributeBlock instantiates a new WithinCheckAttributeBlock object
 This constructor will assign default values to properties that have it defined,
@@ -267,64 +267,44 @@ HasMax returns a boolean if a field has been set.
 UnsetMax ensures that no value is present for Max, not even an explicit nil
 ### GetStart
 
-`func (o *WithinCheckAttributeBlock) GetStart() interface{}`
+`func (o *WithinCheckAttributeBlock) GetStart() WithinCheckAttributeBlock1Start`
 
 GetStart returns the Start field if non-nil, zero value otherwise.
 
 ### GetStartOk
 
-`func (o *WithinCheckAttributeBlock) GetStartOk() (*interface{}, bool)`
+`func (o *WithinCheckAttributeBlock) GetStartOk() (*WithinCheckAttributeBlock1Start, bool)`
 
 GetStartOk returns a tuple with the Start field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStart
 
-`func (o *WithinCheckAttributeBlock) SetStart(v interface{})`
+`func (o *WithinCheckAttributeBlock) SetStart(v WithinCheckAttributeBlock1Start)`
 
 SetStart sets Start field to given value.
 
 
-### SetStartNil
-
-`func (o *WithinCheckAttributeBlock) SetStartNil(b bool)`
-
- SetStartNil sets the value for Start to be an explicit nil
-
-### UnsetStart
-`func (o *WithinCheckAttributeBlock) UnsetStart()`
-
-UnsetStart ensures that no value is present for Start, not even an explicit nil
 ### GetEnd
 
-`func (o *WithinCheckAttributeBlock) GetEnd() interface{}`
+`func (o *WithinCheckAttributeBlock) GetEnd() WithinCheckAttributeBlock1End`
 
 GetEnd returns the End field if non-nil, zero value otherwise.
 
 ### GetEndOk
 
-`func (o *WithinCheckAttributeBlock) GetEndOk() (*interface{}, bool)`
+`func (o *WithinCheckAttributeBlock) GetEndOk() (*WithinCheckAttributeBlock1End, bool)`
 
 GetEndOk returns a tuple with the End field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEnd
 
-`func (o *WithinCheckAttributeBlock) SetEnd(v interface{})`
+`func (o *WithinCheckAttributeBlock) SetEnd(v WithinCheckAttributeBlock1End)`
 
 SetEnd sets End field to given value.
 
 
-### SetEndNil
-
-`func (o *WithinCheckAttributeBlock) SetEndNil(b bool)`
-
- SetEndNil sets the value for End to be an explicit nil
-
-### UnsetEnd
-`func (o *WithinCheckAttributeBlock) UnsetEnd()`
-
-UnsetEnd ensures that no value is present for End, not even an explicit nil
 ### GetStartInclusive
 
 `func (o *WithinCheckAttributeBlock) GetStartInclusive() bool`

@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // CheckAttributeBlock - struct for CheckAttributeBlock
@@ -90,6 +91,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
 			dst.ScalarCheckAttributeBlock = nil
@@ -101,6 +105,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "before" {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
@@ -114,6 +121,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into BetweenCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.BetweenCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.BetweenCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.BetweenCheckAttributeBlock, return on the first match
 		} else {
 			dst.BetweenCheckAttributeBlock = nil
@@ -125,6 +135,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "contains" {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
@@ -138,6 +151,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ListCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ListCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.ListCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ListCheckAttributeBlock, return on the first match
 		} else {
 			dst.ListCheckAttributeBlock = nil
@@ -149,6 +165,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "containsAtLeast" {
 		// try to unmarshal JSON data into ListWithCountCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ListWithCountCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.ListWithCountCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.ListWithCountCheckAttributeBlock, return on the first match
 		} else {
@@ -162,6 +181,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ListWithCountCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ListWithCountCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.ListWithCountCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ListWithCountCheckAttributeBlock, return on the first match
 		} else {
 			dst.ListWithCountCheckAttributeBlock = nil
@@ -173,6 +195,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "containsNoneOf" {
 		// try to unmarshal JSON data into ListCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ListCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.ListCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.ListCheckAttributeBlock, return on the first match
 		} else {
@@ -186,6 +211,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ListCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ListCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.ListCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ListCheckAttributeBlock, return on the first match
 		} else {
 			dst.ListCheckAttributeBlock = nil
@@ -197,6 +225,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "empty" {
 		// try to unmarshal JSON data into UnaryCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.UnaryCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.UnaryCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.UnaryCheckAttributeBlock, return on the first match
 		} else {
@@ -210,6 +241,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
 			dst.ScalarCheckAttributeBlock = nil
@@ -221,6 +255,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "equals" {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
@@ -234,6 +271,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into UnaryCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.UnaryCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.UnaryCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.UnaryCheckAttributeBlock, return on the first match
 		} else {
 			dst.UnaryCheckAttributeBlock = nil
@@ -245,6 +285,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "greaterThan" {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
@@ -258,6 +301,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
 			dst.ScalarCheckAttributeBlock = nil
@@ -269,6 +315,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "in" {
 		// try to unmarshal JSON data into LocationCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.LocationCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.LocationCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.LocationCheckAttributeBlock, return on the first match
 		} else {
@@ -282,6 +331,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
 			dst.ScalarCheckAttributeBlock = nil
@@ -293,6 +345,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "isFalse" {
 		// try to unmarshal JSON data into UnaryCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.UnaryCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.UnaryCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.UnaryCheckAttributeBlock, return on the first match
 		} else {
@@ -306,6 +361,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into UnaryCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.UnaryCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.UnaryCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.UnaryCheckAttributeBlock, return on the first match
 		} else {
 			dst.UnaryCheckAttributeBlock = nil
@@ -317,6 +375,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "lessThan" {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
@@ -330,6 +391,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
 			dst.ScalarCheckAttributeBlock = nil
@@ -341,6 +405,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "matchesRegexp" {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
@@ -354,6 +421,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
 			dst.ScalarCheckAttributeBlock = nil
@@ -365,6 +435,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "not(empty)" {
 		// try to unmarshal JSON data into UnaryCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.UnaryCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.UnaryCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.UnaryCheckAttributeBlock, return on the first match
 		} else {
@@ -378,6 +451,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
 			dst.ScalarCheckAttributeBlock = nil
@@ -389,6 +465,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "not(exists)" {
 		// try to unmarshal JSON data into UnaryCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.UnaryCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.UnaryCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.UnaryCheckAttributeBlock, return on the first match
 		} else {
@@ -402,6 +481,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into LocationCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.LocationCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.LocationCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.LocationCheckAttributeBlock, return on the first match
 		} else {
 			dst.LocationCheckAttributeBlock = nil
@@ -413,6 +495,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "not(inCollection)" {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
@@ -426,6 +511,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
 			dst.ScalarCheckAttributeBlock = nil
@@ -437,6 +525,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "not(within)" {
 		// try to unmarshal JSON data into WithinCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.WithinCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.WithinCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.WithinCheckAttributeBlock, return on the first match
 		} else {
@@ -450,6 +541,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
 			dst.ScalarCheckAttributeBlock = nil
@@ -462,6 +556,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ScalarCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.ScalarCheckAttributeBlock)
 		if err == nil {
+			err = validator.Validate(dst.ScalarCheckAttributeBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ScalarCheckAttributeBlock, return on the first match
 		} else {
 			dst.ScalarCheckAttributeBlock = nil
@@ -473,6 +570,9 @@ func (dst *CheckAttributeBlock) UnmarshalJSON(data []byte) error {
 	if jsonDict["operator"] == "within" {
 		// try to unmarshal JSON data into WithinCheckAttributeBlock
 		err = json.Unmarshal(data, &dst.WithinCheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.WithinCheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.WithinCheckAttributeBlock, return on the first match
 		} else {

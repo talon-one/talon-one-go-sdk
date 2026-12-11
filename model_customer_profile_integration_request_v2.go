@@ -27,6 +27,8 @@ type CustomerProfileIntegrationRequestV2 struct {
 	ResponseContent []string `json:"responseContent,omitempty"`
 	// Audiences memberships changes for this profile.
 	AudiencesChanges *ProfileAudiencesChanges `json:"audiencesChanges,omitempty"`
+	// The identifier of the loyalty card linked to this customer profile. You  can provide only one loyalty card.  **Note**: This property is allowed only when the `runRuleEngine` query  parameter is `true`. Otherwise, the request fails with a `400` error.
+	LoyaltyCards []string `json:"loyaltyCards,omitempty"`
 	// The integration IDs of the unlocked rewards that can be used in this request.
 	RewardIntegrationIds []string `json:"rewardIntegrationIds,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -179,6 +181,38 @@ func (o *CustomerProfileIntegrationRequestV2) SetAudiencesChanges(v ProfileAudie
 	o.AudiencesChanges = &v
 }
 
+// GetLoyaltyCards returns the LoyaltyCards field value if set, zero value otherwise.
+func (o *CustomerProfileIntegrationRequestV2) GetLoyaltyCards() []string {
+	if o == nil || IsNil(o.LoyaltyCards) {
+		var ret []string
+		return ret
+	}
+	return o.LoyaltyCards
+}
+
+// GetLoyaltyCardsOk returns a tuple with the LoyaltyCards field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CustomerProfileIntegrationRequestV2) GetLoyaltyCardsOk() ([]string, bool) {
+	if o == nil || IsNil(o.LoyaltyCards) {
+		return nil, false
+	}
+	return o.LoyaltyCards, true
+}
+
+// HasLoyaltyCards returns a boolean if a field has been set.
+func (o *CustomerProfileIntegrationRequestV2) HasLoyaltyCards() bool {
+	if o != nil && !IsNil(o.LoyaltyCards) {
+		return true
+	}
+
+	return false
+}
+
+// SetLoyaltyCards gets a reference to the given []string and assigns it to the LoyaltyCards field.
+func (o *CustomerProfileIntegrationRequestV2) SetLoyaltyCards(v []string) {
+	o.LoyaltyCards = v
+}
+
 // GetRewardIntegrationIds returns the RewardIntegrationIds field value if set, zero value otherwise.
 func (o *CustomerProfileIntegrationRequestV2) GetRewardIntegrationIds() []string {
 	if o == nil || IsNil(o.RewardIntegrationIds) {
@@ -233,6 +267,9 @@ func (o CustomerProfileIntegrationRequestV2) ToMap() (map[string]interface{}, er
 	if !IsNil(o.AudiencesChanges) {
 		toSerialize["audiencesChanges"] = o.AudiencesChanges
 	}
+	if !IsNil(o.LoyaltyCards) {
+		toSerialize["loyaltyCards"] = o.LoyaltyCards
+	}
 	if !IsNil(o.RewardIntegrationIds) {
 		toSerialize["rewardIntegrationIds"] = o.RewardIntegrationIds
 	}
@@ -262,6 +299,7 @@ func (o *CustomerProfileIntegrationRequestV2) UnmarshalJSON(data []byte) (err er
 		delete(additionalProperties, "evaluableCampaignIds")
 		delete(additionalProperties, "responseContent")
 		delete(additionalProperties, "audiencesChanges")
+		delete(additionalProperties, "loyaltyCards")
 		delete(additionalProperties, "rewardIntegrationIds")
 		o.AdditionalProperties = additionalProperties
 	}

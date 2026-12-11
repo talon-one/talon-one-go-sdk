@@ -22,8 +22,12 @@ var _ MappedNullable = &ExperimentConfidenceTimelineDataPoint{}
 // ExperimentConfidenceTimelineDataPoint struct for ExperimentConfidenceTimelineDataPoint
 type ExperimentConfidenceTimelineDataPoint struct {
 	// The date-time this data point represents.
-	Date                 time.Time                         `json:"date"`
-	Confidence           ExperimentVariantResultConfidence `json:"confidence"`
+	Date time.Time `json:"date"`
+	// **Deprecated.** Use `variantConfidences` instead. Still returned for backwards compatibility, but only covers the baseline variant and the first test variant. Confidence for any other variants is not included.
+	// Deprecated
+	Confidence ExperimentVariantResultConfidence `json:"confidence"`
+	// Per-variant confidence relative to the baseline variant (`order: 0`), with one entry per test variant. Empty until there is sufficient data for all test variants.
+	VariantConfidences   []ExperimentVariantConfidence `json:"variantConfidences,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -73,6 +77,7 @@ func (o *ExperimentConfidenceTimelineDataPoint) SetDate(v time.Time) {
 }
 
 // GetConfidence returns the Confidence field value
+// Deprecated
 func (o *ExperimentConfidenceTimelineDataPoint) GetConfidence() ExperimentVariantResultConfidence {
 	if o == nil {
 		var ret ExperimentVariantResultConfidence
@@ -84,6 +89,7 @@ func (o *ExperimentConfidenceTimelineDataPoint) GetConfidence() ExperimentVarian
 
 // GetConfidenceOk returns a tuple with the Confidence field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *ExperimentConfidenceTimelineDataPoint) GetConfidenceOk() (*ExperimentVariantResultConfidence, bool) {
 	if o == nil {
 		return nil, false
@@ -92,8 +98,41 @@ func (o *ExperimentConfidenceTimelineDataPoint) GetConfidenceOk() (*ExperimentVa
 }
 
 // SetConfidence sets field value
+// Deprecated
 func (o *ExperimentConfidenceTimelineDataPoint) SetConfidence(v ExperimentVariantResultConfidence) {
 	o.Confidence = v
+}
+
+// GetVariantConfidences returns the VariantConfidences field value if set, zero value otherwise.
+func (o *ExperimentConfidenceTimelineDataPoint) GetVariantConfidences() []ExperimentVariantConfidence {
+	if o == nil || IsNil(o.VariantConfidences) {
+		var ret []ExperimentVariantConfidence
+		return ret
+	}
+	return o.VariantConfidences
+}
+
+// GetVariantConfidencesOk returns a tuple with the VariantConfidences field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExperimentConfidenceTimelineDataPoint) GetVariantConfidencesOk() ([]ExperimentVariantConfidence, bool) {
+	if o == nil || IsNil(o.VariantConfidences) {
+		return nil, false
+	}
+	return o.VariantConfidences, true
+}
+
+// HasVariantConfidences returns a boolean if a field has been set.
+func (o *ExperimentConfidenceTimelineDataPoint) HasVariantConfidences() bool {
+	if o != nil && !IsNil(o.VariantConfidences) {
+		return true
+	}
+
+	return false
+}
+
+// SetVariantConfidences gets a reference to the given []ExperimentVariantConfidence and assigns it to the VariantConfidences field.
+func (o *ExperimentConfidenceTimelineDataPoint) SetVariantConfidences(v []ExperimentVariantConfidence) {
+	o.VariantConfidences = v
 }
 
 func (o ExperimentConfidenceTimelineDataPoint) MarshalJSON() ([]byte, error) {
@@ -108,6 +147,9 @@ func (o ExperimentConfidenceTimelineDataPoint) ToMap() (map[string]interface{}, 
 	toSerialize := map[string]interface{}{}
 	toSerialize["date"] = o.Date
 	toSerialize["confidence"] = o.Confidence
+	if !IsNil(o.VariantConfidences) {
+		toSerialize["variantConfidences"] = o.VariantConfidences
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -154,6 +196,7 @@ func (o *ExperimentConfidenceTimelineDataPoint) UnmarshalJSON(data []byte) (err 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "date")
 		delete(additionalProperties, "confidence")
+		delete(additionalProperties, "variantConfidences")
 		o.AdditionalProperties = additionalProperties
 	}
 

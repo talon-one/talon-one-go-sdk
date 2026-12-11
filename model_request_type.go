@@ -20,10 +20,10 @@ type RequestType string
 
 // List of requestType
 const (
-	GIFT_CARD               RequestType = "gift_card"
-	PERSONAL_COUPON         RequestType = "personal_coupon"
-	LOYALTY_POINTS_ADDED    RequestType = "loyalty_points_added"
-	LOYALTY_POINTS_DEDUCTED RequestType = "loyalty_points_deducted"
+	REQUESTTYPE_GIFT_CARD               RequestType = "gift_card"
+	REQUESTTYPE_PERSONAL_COUPON         RequestType = "personal_coupon"
+	REQUESTTYPE_LOYALTY_POINTS_ADDED    RequestType = "loyalty_points_added"
+	REQUESTTYPE_LOYALTY_POINTS_DEDUCTED RequestType = "loyalty_points_deducted"
 )
 
 // All allowed values of RequestType enum

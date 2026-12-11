@@ -20,7 +20,9 @@ var _ MappedNullable = &ExperimentResults{}
 
 // ExperimentResults struct for ExperimentResults
 type ExperimentResults struct {
-	Variants             []ExperimentVariantResult         `json:"variants"`
+	Variants []ExperimentVariantResult `json:"variants"`
+	// **Deprecated.** Use the `confidence` property of each `ExperimentVariantResult` instead. Still returned for backwards compatibility, but only contains the confidence of the variant with `order: 1` relative to the baseline variant (`order: 0`). Confidence for any other variants is not included.
+	// Deprecated
 	Confidence           ExperimentVariantResultConfidence `json:"confidence"`
 	AdditionalProperties map[string]interface{}
 }
@@ -71,6 +73,7 @@ func (o *ExperimentResults) SetVariants(v []ExperimentVariantResult) {
 }
 
 // GetConfidence returns the Confidence field value
+// Deprecated
 func (o *ExperimentResults) GetConfidence() ExperimentVariantResultConfidence {
 	if o == nil {
 		var ret ExperimentVariantResultConfidence
@@ -82,6 +85,7 @@ func (o *ExperimentResults) GetConfidence() ExperimentVariantResultConfidence {
 
 // GetConfidenceOk returns a tuple with the Confidence field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *ExperimentResults) GetConfidenceOk() (*ExperimentVariantResultConfidence, bool) {
 	if o == nil {
 		return nil, false
@@ -90,6 +94,7 @@ func (o *ExperimentResults) GetConfidenceOk() (*ExperimentVariantResultConfidenc
 }
 
 // SetConfidence sets field value
+// Deprecated
 func (o *ExperimentResults) SetConfidence(v ExperimentVariantResultConfidence) {
 	o.Confidence = v
 }

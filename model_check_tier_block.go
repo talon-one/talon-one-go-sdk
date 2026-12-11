@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the CheckTierBlock type satisfies the MappedNullable interface at compile time
@@ -32,12 +33,36 @@ type CheckTierBlock struct {
 	Subledger string `json:"subledger"`
 	// The tier to check for.
 	Tier TierBlockReference `json:"tier"`
+	// The loyalty program to which the the tier belongs.
+	Program *LoyaltyProgramBlockReference `json:"program,omitempty"`
 	// Promotion blocks evaluated when this block fails or returns false.
 	OnFailure            []Block `json:"onFailure,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
 type _CheckTierBlock CheckTierBlock
+
+func (o *CheckTierBlock) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Operator json.RawMessage `json:"operator"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Operator; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "operator")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "member" && value != "not(member)" {
+			return fmt.Errorf("invalid value %q for property %s", value, "operator")
+		}
+	}
+	return nil
+}
 
 // NewCheckTierBlock instantiates a new CheckTierBlock object
 // This constructor will assign default values to properties that have it defined,
@@ -220,6 +245,38 @@ func (o *CheckTierBlock) SetTier(v TierBlockReference) {
 	o.Tier = v
 }
 
+// GetProgram returns the Program field value if set, zero value otherwise.
+func (o *CheckTierBlock) GetProgram() LoyaltyProgramBlockReference {
+	if o == nil || IsNil(o.Program) {
+		var ret LoyaltyProgramBlockReference
+		return ret
+	}
+	return *o.Program
+}
+
+// GetProgramOk returns a tuple with the Program field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CheckTierBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool) {
+	if o == nil || IsNil(o.Program) {
+		return nil, false
+	}
+	return o.Program, true
+}
+
+// HasProgram returns a boolean if a field has been set.
+func (o *CheckTierBlock) HasProgram() bool {
+	if o != nil && !IsNil(o.Program) {
+		return true
+	}
+
+	return false
+}
+
+// SetProgram gets a reference to the given LoyaltyProgramBlockReference and assigns it to the Program field.
+func (o *CheckTierBlock) SetProgram(v LoyaltyProgramBlockReference) {
+	o.Program = &v
+}
+
 // GetOnFailure returns the OnFailure field value if set, zero value otherwise.
 func (o *CheckTierBlock) GetOnFailure() []Block {
 	if o == nil || IsNil(o.OnFailure) {
@@ -272,6 +329,9 @@ func (o CheckTierBlock) ToMap() (map[string]interface{}, error) {
 	toSerialize["operator"] = o.Operator
 	toSerialize["subledger"] = o.Subledger
 	toSerialize["tier"] = o.Tier
+	if !IsNil(o.Program) {
+		toSerialize["program"] = o.Program
+	}
 	if !IsNil(o.OnFailure) {
 		toSerialize["onFailure"] = o.OnFailure
 	}
@@ -284,6 +344,9 @@ func (o CheckTierBlock) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *CheckTierBlock) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -302,8 +365,19 @@ func (o *CheckTierBlock) UnmarshalJSON(data []byte) (err error) {
 		return err
 	}
 
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
 	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}
@@ -327,6 +401,7 @@ func (o *CheckTierBlock) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "operator")
 		delete(additionalProperties, "subledger")
 		delete(additionalProperties, "tier")
+		delete(additionalProperties, "program")
 		delete(additionalProperties, "onFailure")
 		o.AdditionalProperties = additionalProperties
 	}

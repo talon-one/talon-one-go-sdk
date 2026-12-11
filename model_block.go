@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // Block - Describes a part of the logic of the rule.
@@ -258,6 +259,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into AwardDiscountBlock
 		err = json.Unmarshal(data, &dst.AwardDiscountBlock)
 		if err == nil {
+			err = validator.Validate(dst.AwardDiscountBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.AwardDiscountBlock, return on the first match
 		} else {
 			dst.AwardDiscountBlock = nil
@@ -269,6 +273,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "awardGiveaway" {
 		// try to unmarshal JSON data into AwardGiveawayBlock
 		err = json.Unmarshal(data, &dst.AwardGiveawayBlock)
+		if err == nil {
+			err = validator.Validate(dst.AwardGiveawayBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.AwardGiveawayBlock, return on the first match
 		} else {
@@ -282,6 +289,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into AwardItemBlock
 		err = json.Unmarshal(data, &dst.AwardItemBlock)
 		if err == nil {
+			err = validator.Validate(dst.AwardItemBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.AwardItemBlock, return on the first match
 		} else {
 			dst.AwardItemBlock = nil
@@ -293,6 +303,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "awardLoyaltyPoints" {
 		// try to unmarshal JSON data into AwardLoyaltyPointsBlock
 		err = json.Unmarshal(data, &dst.AwardLoyaltyPointsBlock)
+		if err == nil {
+			err = validator.Validate(dst.AwardLoyaltyPointsBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.AwardLoyaltyPointsBlock, return on the first match
 		} else {
@@ -306,6 +319,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into CheckAchievementBlock
 		err = json.Unmarshal(data, &dst.CheckAchievementBlock)
 		if err == nil {
+			err = validator.Validate(dst.CheckAchievementBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.CheckAchievementBlock, return on the first match
 		} else {
 			dst.CheckAchievementBlock = nil
@@ -317,6 +333,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "checkAttribute" {
 		// try to unmarshal JSON data into CheckAttributeBlock
 		err = json.Unmarshal(data, &dst.CheckAttributeBlock)
+		if err == nil {
+			err = validator.Validate(dst.CheckAttributeBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.CheckAttributeBlock, return on the first match
 		} else {
@@ -330,6 +349,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into CheckAudienceBlock
 		err = json.Unmarshal(data, &dst.CheckAudienceBlock)
 		if err == nil {
+			err = validator.Validate(dst.CheckAudienceBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.CheckAudienceBlock, return on the first match
 		} else {
 			dst.CheckAudienceBlock = nil
@@ -341,6 +363,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "checkBudget" {
 		// try to unmarshal JSON data into CheckBudgetBlock
 		err = json.Unmarshal(data, &dst.CheckBudgetBlock)
+		if err == nil {
+			err = validator.Validate(dst.CheckBudgetBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.CheckBudgetBlock, return on the first match
 		} else {
@@ -354,6 +379,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into CheckCouponBlock
 		err = json.Unmarshal(data, &dst.CheckCouponBlock)
 		if err == nil {
+			err = validator.Validate(dst.CheckCouponBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.CheckCouponBlock, return on the first match
 		} else {
 			dst.CheckCouponBlock = nil
@@ -365,6 +393,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "checkEvent" {
 		// try to unmarshal JSON data into CheckEventBlock
 		err = json.Unmarshal(data, &dst.CheckEventBlock)
+		if err == nil {
+			err = validator.Validate(dst.CheckEventBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.CheckEventBlock, return on the first match
 		} else {
@@ -378,6 +409,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into CheckLoyaltyBalanceBlock
 		err = json.Unmarshal(data, &dst.CheckLoyaltyBalanceBlock)
 		if err == nil {
+			err = validator.Validate(dst.CheckLoyaltyBalanceBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.CheckLoyaltyBalanceBlock, return on the first match
 		} else {
 			dst.CheckLoyaltyBalanceBlock = nil
@@ -389,6 +423,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "checkLoyaltyCard" {
 		// try to unmarshal JSON data into CheckLoyaltyCardBlock
 		err = json.Unmarshal(data, &dst.CheckLoyaltyCardBlock)
+		if err == nil {
+			err = validator.Validate(dst.CheckLoyaltyCardBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.CheckLoyaltyCardBlock, return on the first match
 		} else {
@@ -402,6 +439,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into CheckReferralBlock
 		err = json.Unmarshal(data, &dst.CheckReferralBlock)
 		if err == nil {
+			err = validator.Validate(dst.CheckReferralBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.CheckReferralBlock, return on the first match
 		} else {
 			dst.CheckReferralBlock = nil
@@ -413,6 +453,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "checkTier" {
 		// try to unmarshal JSON data into CheckTierBlock
 		err = json.Unmarshal(data, &dst.CheckTierBlock)
+		if err == nil {
+			err = validator.Validate(dst.CheckTierBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.CheckTierBlock, return on the first match
 		} else {
@@ -426,6 +469,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into CreateCouponBlock
 		err = json.Unmarshal(data, &dst.CreateCouponBlock)
 		if err == nil {
+			err = validator.Validate(dst.CreateCouponBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.CreateCouponBlock, return on the first match
 		} else {
 			dst.CreateCouponBlock = nil
@@ -437,6 +483,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "createReferral" {
 		// try to unmarshal JSON data into CreateReferralBlock
 		err = json.Unmarshal(data, &dst.CreateReferralBlock)
+		if err == nil {
+			err = validator.Validate(dst.CreateReferralBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.CreateReferralBlock, return on the first match
 		} else {
@@ -450,6 +499,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into GroupBlock
 		err = json.Unmarshal(data, &dst.GroupBlock)
 		if err == nil {
+			err = validator.Validate(dst.GroupBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.GroupBlock, return on the first match
 		} else {
 			dst.GroupBlock = nil
@@ -461,6 +513,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "passthrough" {
 		// try to unmarshal JSON data into PassthroughBlock
 		err = json.Unmarshal(data, &dst.PassthroughBlock)
+		if err == nil {
+			err = validator.Validate(dst.PassthroughBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.PassthroughBlock, return on the first match
 		} else {
@@ -474,6 +529,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into RedeemLoyaltyPointsBlock
 		err = json.Unmarshal(data, &dst.RedeemLoyaltyPointsBlock)
 		if err == nil {
+			err = validator.Validate(dst.RedeemLoyaltyPointsBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.RedeemLoyaltyPointsBlock, return on the first match
 		} else {
 			dst.RedeemLoyaltyPointsBlock = nil
@@ -485,6 +543,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "reserveCoupon" {
 		// try to unmarshal JSON data into ReserveCouponBlock
 		err = json.Unmarshal(data, &dst.ReserveCouponBlock)
+		if err == nil {
+			err = validator.Validate(dst.ReserveCouponBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.ReserveCouponBlock, return on the first match
 		} else {
@@ -498,6 +559,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into ShowNotificationBlock
 		err = json.Unmarshal(data, &dst.ShowNotificationBlock)
 		if err == nil {
+			err = validator.Validate(dst.ShowNotificationBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.ShowNotificationBlock, return on the first match
 		} else {
 			dst.ShowNotificationBlock = nil
@@ -509,6 +573,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "triggerCustomEffect" {
 		// try to unmarshal JSON data into TriggerCustomEffectBlock
 		err = json.Unmarshal(data, &dst.TriggerCustomEffectBlock)
+		if err == nil {
+			err = validator.Validate(dst.TriggerCustomEffectBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.TriggerCustomEffectBlock, return on the first match
 		} else {
@@ -522,6 +589,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into TriggerWebhookBlock
 		err = json.Unmarshal(data, &dst.TriggerWebhookBlock)
 		if err == nil {
+			err = validator.Validate(dst.TriggerWebhookBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.TriggerWebhookBlock, return on the first match
 		} else {
 			dst.TriggerWebhookBlock = nil
@@ -533,6 +603,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "updateAchievementProgress" {
 		// try to unmarshal JSON data into UpdateAchievementProgressBlock
 		err = json.Unmarshal(data, &dst.UpdateAchievementProgressBlock)
+		if err == nil {
+			err = validator.Validate(dst.UpdateAchievementProgressBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.UpdateAchievementProgressBlock, return on the first match
 		} else {
@@ -546,6 +619,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into UpdateAttributeValueBlock
 		err = json.Unmarshal(data, &dst.UpdateAttributeValueBlock)
 		if err == nil {
+			err = validator.Validate(dst.UpdateAttributeValueBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.UpdateAttributeValueBlock, return on the first match
 		} else {
 			dst.UpdateAttributeValueBlock = nil
@@ -557,6 +633,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "updateAudienceMembership" {
 		// try to unmarshal JSON data into UpdateAudienceMembershipBlock
 		err = json.Unmarshal(data, &dst.UpdateAudienceMembershipBlock)
+		if err == nil {
+			err = validator.Validate(dst.UpdateAudienceMembershipBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.UpdateAudienceMembershipBlock, return on the first match
 		} else {
@@ -570,6 +649,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into UpdateLoyaltyPointsExpiryBlock
 		err = json.Unmarshal(data, &dst.UpdateLoyaltyPointsExpiryBlock)
 		if err == nil {
+			err = validator.Validate(dst.UpdateLoyaltyPointsExpiryBlock)
+		}
+		if err == nil {
 			return nil // data stored in dst.UpdateLoyaltyPointsExpiryBlock, return on the first match
 		} else {
 			dst.UpdateLoyaltyPointsExpiryBlock = nil
@@ -581,6 +663,9 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "updateLoyaltyProgramMembership" {
 		// try to unmarshal JSON data into UpdateLoyaltyProgramMembershipBlock
 		err = json.Unmarshal(data, &dst.UpdateLoyaltyProgramMembershipBlock)
+		if err == nil {
+			err = validator.Validate(dst.UpdateLoyaltyProgramMembershipBlock)
+		}
 		if err == nil {
 			return nil // data stored in dst.UpdateLoyaltyProgramMembershipBlock, return on the first match
 		} else {

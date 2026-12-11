@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // CatalogAction - Definition of all the properties that are needed for a single catalog sync action. The `type` field selects the concrete action variant.
@@ -82,6 +83,9 @@ func (dst *CatalogAction) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into CatalogActionAdd
 		err = json.Unmarshal(data, &dst.CatalogActionAdd)
 		if err == nil {
+			err = validator.Validate(dst.CatalogActionAdd)
+		}
+		if err == nil {
 			return nil // data stored in dst.CatalogActionAdd, return on the first match
 		} else {
 			dst.CatalogActionAdd = nil
@@ -93,6 +97,9 @@ func (dst *CatalogAction) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "ADD_PRICE_ADJUSTMENT" {
 		// try to unmarshal JSON data into CatalogActionAddPriceAdjustment
 		err = json.Unmarshal(data, &dst.CatalogActionAddPriceAdjustment)
+		if err == nil {
+			err = validator.Validate(dst.CatalogActionAddPriceAdjustment)
+		}
 		if err == nil {
 			return nil // data stored in dst.CatalogActionAddPriceAdjustment, return on the first match
 		} else {
@@ -106,6 +113,9 @@ func (dst *CatalogAction) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into CatalogActionPatch
 		err = json.Unmarshal(data, &dst.CatalogActionPatch)
 		if err == nil {
+			err = validator.Validate(dst.CatalogActionPatch)
+		}
+		if err == nil {
 			return nil // data stored in dst.CatalogActionPatch, return on the first match
 		} else {
 			dst.CatalogActionPatch = nil
@@ -117,6 +127,9 @@ func (dst *CatalogAction) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "PATCH_MANY" {
 		// try to unmarshal JSON data into CatalogActionPatchMany
 		err = json.Unmarshal(data, &dst.CatalogActionPatchMany)
+		if err == nil {
+			err = validator.Validate(dst.CatalogActionPatchMany)
+		}
 		if err == nil {
 			return nil // data stored in dst.CatalogActionPatchMany, return on the first match
 		} else {
@@ -130,6 +143,9 @@ func (dst *CatalogAction) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into CatalogActionRemove
 		err = json.Unmarshal(data, &dst.CatalogActionRemove)
 		if err == nil {
+			err = validator.Validate(dst.CatalogActionRemove)
+		}
+		if err == nil {
 			return nil // data stored in dst.CatalogActionRemove, return on the first match
 		} else {
 			dst.CatalogActionRemove = nil
@@ -141,6 +157,9 @@ func (dst *CatalogAction) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "REMOVE_MANY" {
 		// try to unmarshal JSON data into CatalogActionRemoveMany
 		err = json.Unmarshal(data, &dst.CatalogActionRemoveMany)
+		if err == nil {
+			err = validator.Validate(dst.CatalogActionRemoveMany)
+		}
 		if err == nil {
 			return nil // data stored in dst.CatalogActionRemoveMany, return on the first match
 		} else {

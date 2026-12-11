@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // GeoJSONGeometry - A shape used to represent a geographical location. The `type` field determines the kind of shape.
@@ -66,6 +67,9 @@ func (dst *GeoJSONGeometry) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into GeoJSONGeometryCollection
 		err = json.Unmarshal(data, &dst.GeoJSONGeometryCollection)
 		if err == nil {
+			err = validator.Validate(dst.GeoJSONGeometryCollection)
+		}
+		if err == nil {
 			return nil // data stored in dst.GeoJSONGeometryCollection, return on the first match
 		} else {
 			dst.GeoJSONGeometryCollection = nil
@@ -77,6 +81,9 @@ func (dst *GeoJSONGeometry) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "MultiPolygon" {
 		// try to unmarshal JSON data into GeoJSONMultiPolygon
 		err = json.Unmarshal(data, &dst.GeoJSONMultiPolygon)
+		if err == nil {
+			err = validator.Validate(dst.GeoJSONMultiPolygon)
+		}
 		if err == nil {
 			return nil // data stored in dst.GeoJSONMultiPolygon, return on the first match
 		} else {
@@ -90,6 +97,9 @@ func (dst *GeoJSONGeometry) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into GeoJSONPoint
 		err = json.Unmarshal(data, &dst.GeoJSONPoint)
 		if err == nil {
+			err = validator.Validate(dst.GeoJSONPoint)
+		}
+		if err == nil {
 			return nil // data stored in dst.GeoJSONPoint, return on the first match
 		} else {
 			dst.GeoJSONPoint = nil
@@ -101,6 +111,9 @@ func (dst *GeoJSONGeometry) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "Polygon" {
 		// try to unmarshal JSON data into GeoJSONPolygon
 		err = json.Unmarshal(data, &dst.GeoJSONPolygon)
+		if err == nil {
+			err = validator.Validate(dst.GeoJSONPolygon)
+		}
 		if err == nil {
 			return nil // data stored in dst.GeoJSONPolygon, return on the first match
 		} else {

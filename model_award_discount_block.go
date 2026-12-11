@@ -30,14 +30,38 @@ type AwardDiscountBlock struct {
 	Name  string                   `json:"name"`
 	Value AwardDiscountBlock1Value `json:"value"`
 	// Whether to apply a partial discount when the requested value exceeds the configured budget.
-	Partial bool                `json:"partial"`
-	Target  AwardDiscountTarget `json:"target"`
+	Partial bool `json:"partial"`
+	// The scope the discount applies to. Determined by the `target`.   For a `cart` target, the discount applies to the whole session: - `item` applies to the cart items only. - `additionalCost` applies to the additional costs only. - `cart` applies to both cart items and additional costs.  For per-item targets (`allItems`, `selector`, `globalFilter`, and `bundle`), the discount applies to each matched item: - `item` applies to the item's price, excluding its additional costs. - `additionalCost` applies to the item's additional costs only. - `cart` applies to the item's price and its additional costs.   If omitted, the Application's default discount scope is used. Not supported for prorated targets or for the `additionalCost` target.
+	Scope  *string             `json:"scope,omitempty"`
+	Target AwardDiscountTarget `json:"target"`
 	// When set to `true`, the applied discount is excluded from the item's [price history](https://docs.talon.one/docs/dev/integration-guides/best-prior-price#price-history).
 	ExcludedFromPriceHistory *bool `json:"excludedFromPriceHistory,omitempty"`
 	AdditionalProperties     map[string]interface{}
 }
 
 type _AwardDiscountBlock AwardDiscountBlock
+
+func (o *AwardDiscountBlock) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Scope json.RawMessage `json:"scope,omitempty"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Scope; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "scope")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "item" && value != "cart" && value != "additionalCost" {
+			return fmt.Errorf("invalid value %q for property %s", value, "scope")
+		}
+	}
+	return nil
+}
 
 // NewAwardDiscountBlock instantiates a new AwardDiscountBlock object
 // This constructor will assign default values to properties that have it defined,
@@ -221,6 +245,38 @@ func (o *AwardDiscountBlock) SetPartial(v bool) {
 	o.Partial = v
 }
 
+// GetScope returns the Scope field value if set, zero value otherwise.
+func (o *AwardDiscountBlock) GetScope() string {
+	if o == nil || IsNil(o.Scope) {
+		var ret string
+		return ret
+	}
+	return *o.Scope
+}
+
+// GetScopeOk returns a tuple with the Scope field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwardDiscountBlock) GetScopeOk() (*string, bool) {
+	if o == nil || IsNil(o.Scope) {
+		return nil, false
+	}
+	return o.Scope, true
+}
+
+// HasScope returns a boolean if a field has been set.
+func (o *AwardDiscountBlock) HasScope() bool {
+	if o != nil && !IsNil(o.Scope) {
+		return true
+	}
+
+	return false
+}
+
+// SetScope gets a reference to the given string and assigns it to the Scope field.
+func (o *AwardDiscountBlock) SetScope(v string) {
+	o.Scope = &v
+}
+
 // GetTarget returns the Target field value
 func (o *AwardDiscountBlock) GetTarget() AwardDiscountTarget {
 	if o == nil {
@@ -297,6 +353,9 @@ func (o AwardDiscountBlock) ToMap() (map[string]interface{}, error) {
 	toSerialize["name"] = o.Name
 	toSerialize["value"] = o.Value
 	toSerialize["partial"] = o.Partial
+	if !IsNil(o.Scope) {
+		toSerialize["scope"] = o.Scope
+	}
 	toSerialize["target"] = o.Target
 	if !IsNil(o.ExcludedFromPriceHistory) {
 		toSerialize["excludedFromPriceHistory"] = o.ExcludedFromPriceHistory
@@ -310,6 +369,9 @@ func (o AwardDiscountBlock) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *AwardDiscountBlock) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -354,6 +416,7 @@ func (o *AwardDiscountBlock) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "value")
 		delete(additionalProperties, "partial")
+		delete(additionalProperties, "scope")
 		delete(additionalProperties, "target")
 		delete(additionalProperties, "excludedFromPriceHistory")
 		o.AdditionalProperties = additionalProperties

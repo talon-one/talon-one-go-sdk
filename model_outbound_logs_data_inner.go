@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // OutboundLogsDataInner - struct for OutboundLogsDataInner
@@ -50,6 +51,9 @@ func (dst *OutboundLogsDataInner) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into OutboundLogStreamErrorEntry
 		err = json.Unmarshal(data, &dst.OutboundLogStreamErrorEntry)
 		if err == nil {
+			err = validator.Validate(dst.OutboundLogStreamErrorEntry)
+		}
+		if err == nil {
 			return nil // data stored in dst.OutboundLogStreamErrorEntry, return on the first match
 		} else {
 			dst.OutboundLogStreamErrorEntry = nil
@@ -61,6 +65,9 @@ func (dst *OutboundLogsDataInner) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "log" {
 		// try to unmarshal JSON data into OutboundLogStreamLogEntry
 		err = json.Unmarshal(data, &dst.OutboundLogStreamLogEntry)
+		if err == nil {
+			err = validator.Validate(dst.OutboundLogStreamLogEntry)
+		}
 		if err == nil {
 			return nil // data stored in dst.OutboundLogStreamLogEntry, return on the first match
 		} else {

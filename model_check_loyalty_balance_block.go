@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the CheckLoyaltyBalanceBlock type satisfies the MappedNullable interface at compile time
@@ -27,8 +28,9 @@ type CheckLoyaltyBalanceBlock struct {
 	// Semantic labels attached to this block.
 	Tags []string `json:"tags,omitempty"`
 	// An indicator of how the block compares the balance to the value.
-	Operator string                           `json:"operator"`
-	Program  CheckLoyaltyBalanceBlock1Program `json:"program"`
+	Operator string `json:"operator"`
+	// The loyalty program whose ledger balance is checked.
+	Program LoyaltyProgramBlockReference `json:"program"`
 	// The name of the subledger to check the balance of. Can be empty if this block checks the loyalty program's main ledger balance instead of a subledger. A subledger can only be used when the loyalty program has subledgers enabled.
 	Subledger string `json:"subledger"`
 	// The type of balance to check:  - `current` is the sum of currently active points  - `pending` is the sum of pending points.  - `negative` is the sum of negative points. It cannot be used with a subledger.  - `tentativeCurrent` is the tentative points balance within the current open customer session.
@@ -42,11 +44,46 @@ type CheckLoyaltyBalanceBlock struct {
 
 type _CheckLoyaltyBalanceBlock CheckLoyaltyBalanceBlock
 
+func (o *CheckLoyaltyBalanceBlock) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Operator json.RawMessage `json:"operator"`
+		Balance  json.RawMessage `json:"balance"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Operator; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "operator")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "equals" && value != "not(equals)" && value != "lessThan" && value != "lessThanOrEqual" && value != "greaterThan" && value != "greaterThanOrEqual" {
+			return fmt.Errorf("invalid value %q for property %s", value, "operator")
+		}
+	}
+	if raw := fields.Balance; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "balance")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "current" && value != "pending" && value != "negative" && value != "tentativeCurrent" {
+			return fmt.Errorf("invalid value %q for property %s", value, "balance")
+		}
+	}
+	return nil
+}
+
 // NewCheckLoyaltyBalanceBlock instantiates a new CheckLoyaltyBalanceBlock object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func BuildCheckLoyaltyBalanceBlock(type_ string, operator string, program CheckLoyaltyBalanceBlock1Program, subledger string, balance string, value float32) *CheckLoyaltyBalanceBlock {
+func BuildCheckLoyaltyBalanceBlock(type_ string, operator string, program LoyaltyProgramBlockReference, subledger string, balance string, value float32) *CheckLoyaltyBalanceBlock {
 	this := CheckLoyaltyBalanceBlock{}
 	this.Type = type_
 	this.Operator = operator
@@ -178,9 +215,9 @@ func (o *CheckLoyaltyBalanceBlock) SetOperator(v string) {
 }
 
 // GetProgram returns the Program field value
-func (o *CheckLoyaltyBalanceBlock) GetProgram() CheckLoyaltyBalanceBlock1Program {
+func (o *CheckLoyaltyBalanceBlock) GetProgram() LoyaltyProgramBlockReference {
 	if o == nil {
-		var ret CheckLoyaltyBalanceBlock1Program
+		var ret LoyaltyProgramBlockReference
 		return ret
 	}
 
@@ -189,7 +226,7 @@ func (o *CheckLoyaltyBalanceBlock) GetProgram() CheckLoyaltyBalanceBlock1Program
 
 // GetProgramOk returns a tuple with the Program field value
 // and a boolean to check if the value has been set.
-func (o *CheckLoyaltyBalanceBlock) GetProgramOk() (*CheckLoyaltyBalanceBlock1Program, bool) {
+func (o *CheckLoyaltyBalanceBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -197,7 +234,7 @@ func (o *CheckLoyaltyBalanceBlock) GetProgramOk() (*CheckLoyaltyBalanceBlock1Pro
 }
 
 // SetProgram sets field value
-func (o *CheckLoyaltyBalanceBlock) SetProgram(v CheckLoyaltyBalanceBlock1Program) {
+func (o *CheckLoyaltyBalanceBlock) SetProgram(v LoyaltyProgramBlockReference) {
 	o.Program = v
 }
 
@@ -339,6 +376,9 @@ func (o CheckLoyaltyBalanceBlock) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *CheckLoyaltyBalanceBlock) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -359,8 +399,19 @@ func (o *CheckLoyaltyBalanceBlock) UnmarshalJSON(data []byte) (err error) {
 		return err
 	}
 
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
 	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}

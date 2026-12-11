@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // IntegrationHubPaginatedEventPayloadDataInner - struct for IntegrationHubPaginatedEventPayloadDataInner
@@ -66,6 +67,9 @@ func (dst *IntegrationHubPaginatedEventPayloadDataInner) UnmarshalJSON(data []by
 		// try to unmarshal JSON data into IntegrationHubEventPayloadCouponBasedNotifications
 		err = json.Unmarshal(data, &dst.IntegrationHubEventPayloadCouponBasedNotifications)
 		if err == nil {
+			err = validator.Validate(dst.IntegrationHubEventPayloadCouponBasedNotifications)
+		}
+		if err == nil {
 			return nil // data stored in dst.IntegrationHubEventPayloadCouponBasedNotifications, return on the first match
 		} else {
 			dst.IntegrationHubEventPayloadCouponBasedNotifications = nil
@@ -77,6 +81,9 @@ func (dst *IntegrationHubPaginatedEventPayloadDataInner) UnmarshalJSON(data []by
 	if jsonDict["EventType"] == "CouponDeleted" {
 		// try to unmarshal JSON data into IntegrationHubEventPayloadCouponBasedNotifications
 		err = json.Unmarshal(data, &dst.IntegrationHubEventPayloadCouponBasedNotifications)
+		if err == nil {
+			err = validator.Validate(dst.IntegrationHubEventPayloadCouponBasedNotifications)
+		}
 		if err == nil {
 			return nil // data stored in dst.IntegrationHubEventPayloadCouponBasedNotifications, return on the first match
 		} else {
@@ -90,6 +97,9 @@ func (dst *IntegrationHubPaginatedEventPayloadDataInner) UnmarshalJSON(data []by
 		// try to unmarshal JSON data into IntegrationHubEventPayloadCouponBasedNotifications
 		err = json.Unmarshal(data, &dst.IntegrationHubEventPayloadCouponBasedNotifications)
 		if err == nil {
+			err = validator.Validate(dst.IntegrationHubEventPayloadCouponBasedNotifications)
+		}
+		if err == nil {
 			return nil // data stored in dst.IntegrationHubEventPayloadCouponBasedNotifications, return on the first match
 		} else {
 			dst.IntegrationHubEventPayloadCouponBasedNotifications = nil
@@ -101,6 +111,9 @@ func (dst *IntegrationHubPaginatedEventPayloadDataInner) UnmarshalJSON(data []by
 	if jsonDict["EventType"] == "LoyaltyPointsChanged" {
 		// try to unmarshal JSON data into IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotification
 		err = json.Unmarshal(data, &dst.IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotification)
+		if err == nil {
+			err = validator.Validate(dst.IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotification)
+		}
 		if err == nil {
 			return nil // data stored in dst.IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotification, return on the first match
 		} else {
@@ -114,6 +127,9 @@ func (dst *IntegrationHubPaginatedEventPayloadDataInner) UnmarshalJSON(data []by
 		// try to unmarshal JSON data into IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotification
 		err = json.Unmarshal(data, &dst.IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotification)
 		if err == nil {
+			err = validator.Validate(dst.IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotification)
+		}
+		if err == nil {
 			return nil // data stored in dst.IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotification, return on the first match
 		} else {
 			dst.IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotification = nil
@@ -125,6 +141,9 @@ func (dst *IntegrationHubPaginatedEventPayloadDataInner) UnmarshalJSON(data []by
 	if jsonDict["EventType"] == "LoyaltyTierUpgrade" {
 		// try to unmarshal JSON data into IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification
 		err = json.Unmarshal(data, &dst.IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification)
+		if err == nil {
+			err = validator.Validate(dst.IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification)
+		}
 		if err == nil {
 			return nil // data stored in dst.IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification, return on the first match
 		} else {
