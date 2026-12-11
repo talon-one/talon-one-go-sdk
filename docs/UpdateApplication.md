@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **AttributesSettings** | Pointer to [**AttributesSettings**](AttributesSettings.md) |  | [optional] 
 **Sandbox** | Pointer to **bool** | Indicates if this is a live or sandbox Application. | [optional] 
 **EnablePartialDiscounts** | Pointer to **bool** | Indicates if this Application supports partial discounts. | [optional] 
+**EnablePartialDiscountsForCascadingDiscounts** | Pointer to **bool** | Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both &#x60;enablePartialDiscounts&#x60; and &#x60;enableCascadingDiscounts&#x60; are set to &#x60;true&#x60;.  | [optional] 
 **DefaultDiscountAdditionalCostPerItemScope** | Pointer to **string** | The default scope to apply &#x60;setDiscountPerItem&#x60; effects on if no scope was provided with the effect.  | [optional] 
 **DefaultEvaluationGroupId** | Pointer to **int64** | The ID of the default campaign evaluation group to which new campaigns will be added unless a different group is selected when creating the campaign. | [optional] 
 **DefaultCartItemFilterId** | Pointer to **int64** | The ID of the default Cart-Item-Filter for this application. | [optional] 
@@ -351,6 +352,31 @@ SetEnablePartialDiscounts sets EnablePartialDiscounts field to given value.
 `func (o *UpdateApplication) HasEnablePartialDiscounts() bool`
 
 HasEnablePartialDiscounts returns a boolean if a field has been set.
+
+### GetEnablePartialDiscountsForCascadingDiscounts
+
+`func (o *UpdateApplication) GetEnablePartialDiscountsForCascadingDiscounts() bool`
+
+GetEnablePartialDiscountsForCascadingDiscounts returns the EnablePartialDiscountsForCascadingDiscounts field if non-nil, zero value otherwise.
+
+### GetEnablePartialDiscountsForCascadingDiscountsOk
+
+`func (o *UpdateApplication) GetEnablePartialDiscountsForCascadingDiscountsOk() (*bool, bool)`
+
+GetEnablePartialDiscountsForCascadingDiscountsOk returns a tuple with the EnablePartialDiscountsForCascadingDiscounts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnablePartialDiscountsForCascadingDiscounts
+
+`func (o *UpdateApplication) SetEnablePartialDiscountsForCascadingDiscounts(v bool)`
+
+SetEnablePartialDiscountsForCascadingDiscounts sets EnablePartialDiscountsForCascadingDiscounts field to given value.
+
+### HasEnablePartialDiscountsForCascadingDiscounts
+
+`func (o *UpdateApplication) HasEnablePartialDiscountsForCascadingDiscounts() bool`
+
+HasEnablePartialDiscountsForCascadingDiscounts returns a boolean if a field has been set.
 
 ### GetDefaultDiscountAdditionalCostPerItemScope
 

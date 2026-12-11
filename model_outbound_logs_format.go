@@ -20,8 +20,8 @@ type OutboundLogsFormat string
 
 // List of OutboundLogsFormat
 const (
-	JSON   OutboundLogsFormat = "json"
-	NDJSON OutboundLogsFormat = "ndjson"
+	OUTBOUNDLOGSFORMAT_JSON   OutboundLogsFormat = "json"
+	OUTBOUNDLOGSFORMAT_NDJSON OutboundLogsFormat = "ndjson"
 )
 
 // All allowed values of OutboundLogsFormat enum

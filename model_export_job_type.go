@@ -20,9 +20,9 @@ type ExportJobType string
 
 // List of ExportJobType
 const (
-	ACTIVE_CUSTOMER_PROFILES ExportJobType = "active_customer_profiles"
-	LOYALTY_BALANCE          ExportJobType = "loyalty_balance"
-	LOYALTY_LEDGER_ENTRIES   ExportJobType = "loyalty_ledger_entries"
+	EXPORTJOBTYPE_ACTIVE_CUSTOMER_PROFILES ExportJobType = "active_customer_profiles"
+	EXPORTJOBTYPE_LOYALTY_BALANCE          ExportJobType = "loyalty_balance"
+	EXPORTJOBTYPE_LOYALTY_LEDGER_ENTRIES   ExportJobType = "loyalty_ledger_entries"
 )
 
 // All allowed values of ExportJobType enum

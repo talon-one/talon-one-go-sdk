@@ -20,9 +20,9 @@ type OutboundLogStreamEntryType string
 
 // List of OutboundLogStreamEntryType
 const (
-	LOG    OutboundLogStreamEntryType = "log"
-	ERROR  OutboundLogStreamEntryType = "error"
-	CURSOR OutboundLogStreamEntryType = "cursor"
+	OUTBOUNDLOGSTREAMENTRYTYPE_LOG    OutboundLogStreamEntryType = "log"
+	OUTBOUNDLOGSTREAMENTRYTYPE_ERROR  OutboundLogStreamEntryType = "error"
+	OUTBOUNDLOGSTREAMENTRYTYPE_CURSOR OutboundLogStreamEntryType = "cursor"
 )
 
 // All allowed values of OutboundLogStreamEntryType enum

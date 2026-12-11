@@ -40,7 +40,9 @@ type ExpiringCardPointsData struct {
 	// Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.
 	AwaitsActivation *bool `json:"AwaitsActivation,omitempty"`
 	// The duration for which the points remain active, relative to the activation date.  **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
-	ValidityDuration     *string `json:"ValidityDuration,omitempty"`
+	ValidityDuration *string `json:"ValidityDuration,omitempty"`
+	// The identifier of the points addition transaction in the loyalty ledger  that the expiring points come from. Each entry in `Data` refers to the  points of one addition transaction.  You can use this property to match the expiring points with deductions  in the loyalty ledger. This shows whether the points expired unused or  were redeemed before they expired.
+	TransactionUUID      *string `json:"TransactionUUID,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -334,6 +336,38 @@ func (o *ExpiringCardPointsData) SetValidityDuration(v string) {
 	o.ValidityDuration = &v
 }
 
+// GetTransactionUUID returns the TransactionUUID field value if set, zero value otherwise.
+func (o *ExpiringCardPointsData) GetTransactionUUID() string {
+	if o == nil || IsNil(o.TransactionUUID) {
+		var ret string
+		return ret
+	}
+	return *o.TransactionUUID
+}
+
+// GetTransactionUUIDOk returns a tuple with the TransactionUUID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExpiringCardPointsData) GetTransactionUUIDOk() (*string, bool) {
+	if o == nil || IsNil(o.TransactionUUID) {
+		return nil, false
+	}
+	return o.TransactionUUID, true
+}
+
+// HasTransactionUUID returns a boolean if a field has been set.
+func (o *ExpiringCardPointsData) HasTransactionUUID() bool {
+	if o != nil && !IsNil(o.TransactionUUID) {
+		return true
+	}
+
+	return false
+}
+
+// SetTransactionUUID gets a reference to the given string and assigns it to the TransactionUUID field.
+func (o *ExpiringCardPointsData) SetTransactionUUID(v string) {
+	o.TransactionUUID = &v
+}
+
 func (o ExpiringCardPointsData) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -359,6 +393,9 @@ func (o ExpiringCardPointsData) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ValidityDuration) {
 		toSerialize["ValidityDuration"] = o.ValidityDuration
+	}
+	if !IsNil(o.TransactionUUID) {
+		toSerialize["TransactionUUID"] = o.TransactionUUID
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -419,6 +456,7 @@ func (o *ExpiringCardPointsData) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "Created")
 		delete(additionalProperties, "AwaitsActivation")
 		delete(additionalProperties, "ValidityDuration")
+		delete(additionalProperties, "TransactionUUID")
 		o.AdditionalProperties = additionalProperties
 	}
 

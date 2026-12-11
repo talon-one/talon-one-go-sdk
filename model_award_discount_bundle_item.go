@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // AwardDiscountBundleItem - Selects which slot inside a bundle a discount applies to. The `type` field picks the selection mode.
@@ -50,6 +51,9 @@ func (dst *AwardDiscountBundleItem) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into AwardDiscountBundleItemByAttribute
 		err = json.Unmarshal(data, &dst.AwardDiscountBundleItemByAttribute)
 		if err == nil {
+			err = validator.Validate(dst.AwardDiscountBundleItemByAttribute)
+		}
+		if err == nil {
 			return nil // data stored in dst.AwardDiscountBundleItemByAttribute, return on the first match
 		} else {
 			dst.AwardDiscountBundleItemByAttribute = nil
@@ -61,6 +65,9 @@ func (dst *AwardDiscountBundleItem) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "byIndex" {
 		// try to unmarshal JSON data into AwardDiscountBundleItemByIndex
 		err = json.Unmarshal(data, &dst.AwardDiscountBundleItemByIndex)
+		if err == nil {
+			err = validator.Validate(dst.AwardDiscountBundleItemByIndex)
+		}
 		if err == nil {
 			return nil // data stored in dst.AwardDiscountBundleItemByIndex, return on the first match
 		} else {

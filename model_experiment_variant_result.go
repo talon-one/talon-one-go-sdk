@@ -25,17 +25,21 @@ type ExperimentVariantResult struct {
 	VariantName *string `json:"variantName,omitempty"`
 	// The weight of the variant.
 	VariantWeight *int64 `json:"variantWeight,omitempty"`
+	// The position of this variant in the experiment. The variant with `order: 0` is the baseline (primary) variant.
+	Order *int64 `json:"order,omitempty"`
 	// Calculated flag if the variant is the winner.
 	IsWinner *bool `json:"isWinner,omitempty"`
+	// The statistical confidence of this variant's performance relative to the baseline variant (`order: 0`). Absent for the baseline variant itself.
+	Confidence *ExperimentVariantResultConfidence `json:"confidence,omitempty"`
 	// The total, pre-discount value of all items purchased in a customer session.
 	TotalRevenue *float32 `json:"totalRevenue,omitempty"`
 	// The number of all closed sessions.
 	SessionsCount *float32 `json:"sessionsCount,omitempty"`
 	// The number of items from sessions divided by the number of sessions.
 	AvgItemsPerSession *float32 `json:"avgItemsPerSession,omitempty"`
-	// The average customer session value, calculated by dividing the revenue value by the number of sessions.
+	// The gross average order value (AOV), calculated by dividing the revenue value by the number of sessions.
 	AvgSessionValue *float32 `json:"avgSessionValue,omitempty"`
-	// The average customer session value, calculated by dividing the revenue value by the number of sessions.
+	// The net average order value (AOV), calculated by dividing the discounted revenue value by the number of sessions.
 	AvgDiscountedSessionValue *float32 `json:"avgDiscountedSessionValue,omitempty"`
 	// The total value of discounts given for cart items in sessions.
 	TotalDiscounts *float32 `json:"totalDiscounts,omitempty"`
@@ -159,6 +163,38 @@ func (o *ExperimentVariantResult) SetVariantWeight(v int64) {
 	o.VariantWeight = &v
 }
 
+// GetOrder returns the Order field value if set, zero value otherwise.
+func (o *ExperimentVariantResult) GetOrder() int64 {
+	if o == nil || IsNil(o.Order) {
+		var ret int64
+		return ret
+	}
+	return *o.Order
+}
+
+// GetOrderOk returns a tuple with the Order field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExperimentVariantResult) GetOrderOk() (*int64, bool) {
+	if o == nil || IsNil(o.Order) {
+		return nil, false
+	}
+	return o.Order, true
+}
+
+// HasOrder returns a boolean if a field has been set.
+func (o *ExperimentVariantResult) HasOrder() bool {
+	if o != nil && !IsNil(o.Order) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrder gets a reference to the given int64 and assigns it to the Order field.
+func (o *ExperimentVariantResult) SetOrder(v int64) {
+	o.Order = &v
+}
+
 // GetIsWinner returns the IsWinner field value if set, zero value otherwise.
 func (o *ExperimentVariantResult) GetIsWinner() bool {
 	if o == nil || IsNil(o.IsWinner) {
@@ -189,6 +225,38 @@ func (o *ExperimentVariantResult) HasIsWinner() bool {
 // SetIsWinner gets a reference to the given bool and assigns it to the IsWinner field.
 func (o *ExperimentVariantResult) SetIsWinner(v bool) {
 	o.IsWinner = &v
+}
+
+// GetConfidence returns the Confidence field value if set, zero value otherwise.
+func (o *ExperimentVariantResult) GetConfidence() ExperimentVariantResultConfidence {
+	if o == nil || IsNil(o.Confidence) {
+		var ret ExperimentVariantResultConfidence
+		return ret
+	}
+	return *o.Confidence
+}
+
+// GetConfidenceOk returns a tuple with the Confidence field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExperimentVariantResult) GetConfidenceOk() (*ExperimentVariantResultConfidence, bool) {
+	if o == nil || IsNil(o.Confidence) {
+		return nil, false
+	}
+	return o.Confidence, true
+}
+
+// HasConfidence returns a boolean if a field has been set.
+func (o *ExperimentVariantResult) HasConfidence() bool {
+	if o != nil && !IsNil(o.Confidence) {
+		return true
+	}
+
+	return false
+}
+
+// SetConfidence gets a reference to the given ExperimentVariantResultConfidence and assigns it to the Confidence field.
+func (o *ExperimentVariantResult) SetConfidence(v ExperimentVariantResultConfidence) {
+	o.Confidence = &v
 }
 
 // GetTotalRevenue returns the TotalRevenue field value if set, zero value otherwise.
@@ -434,8 +502,14 @@ func (o ExperimentVariantResult) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.VariantWeight) {
 		toSerialize["variantWeight"] = o.VariantWeight
 	}
+	if !IsNil(o.Order) {
+		toSerialize["order"] = o.Order
+	}
 	if !IsNil(o.IsWinner) {
 		toSerialize["isWinner"] = o.IsWinner
+	}
+	if !IsNil(o.Confidence) {
+		toSerialize["confidence"] = o.Confidence
 	}
 	if !IsNil(o.TotalRevenue) {
 		toSerialize["totalRevenue"] = o.TotalRevenue
@@ -483,7 +557,9 @@ func (o *ExperimentVariantResult) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "variantId")
 		delete(additionalProperties, "variantName")
 		delete(additionalProperties, "variantWeight")
+		delete(additionalProperties, "order")
 		delete(additionalProperties, "isWinner")
+		delete(additionalProperties, "confidence")
 		delete(additionalProperties, "totalRevenue")
 		delete(additionalProperties, "sessionsCount")
 		delete(additionalProperties, "avgItemsPerSession")

@@ -45,6 +45,8 @@ type UpdateApplication struct {
 	Sandbox *bool `json:"sandbox,omitempty"`
 	// Indicates if this Application supports partial discounts.
 	EnablePartialDiscounts *bool `json:"enablePartialDiscounts,omitempty"`
+	// Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both `enablePartialDiscounts` and `enableCascadingDiscounts` are set to `true`.
+	EnablePartialDiscountsForCascadingDiscounts *bool `json:"enablePartialDiscountsForCascadingDiscounts,omitempty"`
 	// The default scope to apply `setDiscountPerItem` effects on if no scope was provided with the effect.
 	DefaultDiscountAdditionalCostPerItemScope *string `json:"defaultDiscountAdditionalCostPerItemScope,omitempty"`
 	// The ID of the default campaign evaluation group to which new campaigns will be added unless a different group is selected when creating the campaign.
@@ -471,6 +473,38 @@ func (o *UpdateApplication) SetEnablePartialDiscounts(v bool) {
 	o.EnablePartialDiscounts = &v
 }
 
+// GetEnablePartialDiscountsForCascadingDiscounts returns the EnablePartialDiscountsForCascadingDiscounts field value if set, zero value otherwise.
+func (o *UpdateApplication) GetEnablePartialDiscountsForCascadingDiscounts() bool {
+	if o == nil || IsNil(o.EnablePartialDiscountsForCascadingDiscounts) {
+		var ret bool
+		return ret
+	}
+	return *o.EnablePartialDiscountsForCascadingDiscounts
+}
+
+// GetEnablePartialDiscountsForCascadingDiscountsOk returns a tuple with the EnablePartialDiscountsForCascadingDiscounts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateApplication) GetEnablePartialDiscountsForCascadingDiscountsOk() (*bool, bool) {
+	if o == nil || IsNil(o.EnablePartialDiscountsForCascadingDiscounts) {
+		return nil, false
+	}
+	return o.EnablePartialDiscountsForCascadingDiscounts, true
+}
+
+// HasEnablePartialDiscountsForCascadingDiscounts returns a boolean if a field has been set.
+func (o *UpdateApplication) HasEnablePartialDiscountsForCascadingDiscounts() bool {
+	if o != nil && !IsNil(o.EnablePartialDiscountsForCascadingDiscounts) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnablePartialDiscountsForCascadingDiscounts gets a reference to the given bool and assigns it to the EnablePartialDiscountsForCascadingDiscounts field.
+func (o *UpdateApplication) SetEnablePartialDiscountsForCascadingDiscounts(v bool) {
+	o.EnablePartialDiscountsForCascadingDiscounts = &v
+}
+
 // GetDefaultDiscountAdditionalCostPerItemScope returns the DefaultDiscountAdditionalCostPerItemScope field value if set, zero value otherwise.
 func (o *UpdateApplication) GetDefaultDiscountAdditionalCostPerItemScope() string {
 	if o == nil || IsNil(o.DefaultDiscountAdditionalCostPerItemScope) {
@@ -674,6 +708,9 @@ func (o UpdateApplication) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EnablePartialDiscounts) {
 		toSerialize["enablePartialDiscounts"] = o.EnablePartialDiscounts
 	}
+	if !IsNil(o.EnablePartialDiscountsForCascadingDiscounts) {
+		toSerialize["enablePartialDiscountsForCascadingDiscounts"] = o.EnablePartialDiscountsForCascadingDiscounts
+	}
 	if !IsNil(o.DefaultDiscountAdditionalCostPerItemScope) {
 		toSerialize["defaultDiscountAdditionalCostPerItemScope"] = o.DefaultDiscountAdditionalCostPerItemScope
 	}
@@ -747,6 +784,7 @@ func (o *UpdateApplication) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "attributesSettings")
 		delete(additionalProperties, "sandbox")
 		delete(additionalProperties, "enablePartialDiscounts")
+		delete(additionalProperties, "enablePartialDiscountsForCascadingDiscounts")
 		delete(additionalProperties, "defaultDiscountAdditionalCostPerItemScope")
 		delete(additionalProperties, "defaultEvaluationGroupId")
 		delete(additionalProperties, "defaultCartItemFilterId")

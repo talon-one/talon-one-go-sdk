@@ -20,10 +20,10 @@ type RequestStatus string
 
 // List of requestStatus
 const (
-	PENDING_APPROVAL RequestStatus = "pending_approval"
-	APPROVED         RequestStatus = "approved"
-	REJECTED         RequestStatus = "rejected"
-	EXPIRED          RequestStatus = "expired"
+	REQUESTSTATUS_PENDING_APPROVAL RequestStatus = "pending_approval"
+	REQUESTSTATUS_APPROVED         RequestStatus = "approved"
+	REQUESTSTATUS_REJECTED         RequestStatus = "rejected"
+	REQUESTSTATUS_EXPIRED          RequestStatus = "expired"
 )
 
 // All allowed values of RequestStatus enum

@@ -11,10 +11,9 @@ Name | Type | Description | Notes
 **Timezone** | Pointer to **string** | A string containing an IANA timezone descriptor. | [optional] [default to "UTC"]
 **Enabled** | Pointer to **bool** | Whether the export job is enabled. | [optional] [default to false]
 **AllowConcurrentRuns** | Pointer to **bool** | Whether to allow concurrent runs of the job. | [optional] [default to false]
-**OverrideFilename** | Pointer to **string** | Filename that replaces the generated export filename, without extension. | [optional] 
 **Id** | **int64** | The internal ID of this entity. | 
 **AccountId** | **int64** | The ID of the account that owns this entity. | 
-**Status** | [**ExportJobStatus**](ExportJobStatus.md) |  | [default to IDLE]
+**Status** | [**ExportJobStatus**](ExportJobStatus.md) |  | [default to EXPORTJOBSTATUS_IDLE]
 **Created** | **time.Time** | The time this entity was created. | 
 **Modified** | Pointer to **time.Time** | The time this entity was modified. | [optional] 
 
@@ -191,31 +190,6 @@ SetAllowConcurrentRuns sets AllowConcurrentRuns field to given value.
 `func (o *ExportJob) HasAllowConcurrentRuns() bool`
 
 HasAllowConcurrentRuns returns a boolean if a field has been set.
-
-### GetOverrideFilename
-
-`func (o *ExportJob) GetOverrideFilename() string`
-
-GetOverrideFilename returns the OverrideFilename field if non-nil, zero value otherwise.
-
-### GetOverrideFilenameOk
-
-`func (o *ExportJob) GetOverrideFilenameOk() (*string, bool)`
-
-GetOverrideFilenameOk returns a tuple with the OverrideFilename field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetOverrideFilename
-
-`func (o *ExportJob) SetOverrideFilename(v string)`
-
-SetOverrideFilename sets OverrideFilename field to given value.
-
-### HasOverrideFilename
-
-`func (o *ExportJob) HasOverrideFilename() bool`
-
-HasOverrideFilename returns a boolean if a field has been set.
 
 ### GetId
 

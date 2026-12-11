@@ -2792,13 +2792,16 @@ GetCustomerSession Get customer session
 
 Get the details of the given customer session.
 
-You can get the same data via other endpoints that also apply changes, which can help you save requests and increase performance. See:
+You can get the same data via other endpoints that also apply changes, which
+can help you save requests and increase performance. See:
 
-- [Update customer session](#tag/Customer-sessions/operation/updateCustomerSessionV2)
-- [Update customer profile](#tag/Customer-profiles/operation/updateCustomerProfileV2)
+- [Update customer
+session](#tag/Customer-sessions/operation/updateCustomerSessionV2)
+- [Update customer
+profile](#tag/Customer-profiles/operation/updateCustomerProfileV2)
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint. **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+	@param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.  **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
 	@return ApiGetCustomerSessionRequest
 */
 func (a *IntegrationAPIService) GetCustomerSession(ctx context.Context, customerSessionId string) ApiGetCustomerSessionRequest {
@@ -5763,7 +5766,7 @@ To see an example of a rollback, see the
 > [!note] To make request processing idempotent for this endpoint, include the `Idempotency-Key` header with an idempotency key in requests. Learn more about [idempotency](https://docs.talon.one/integration-api#description/idempotency).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
+	@param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
 	@return ApiReopenCustomerSessionRequest
 */
 func (a *IntegrationAPIService) ReopenCustomerSession(ctx context.Context, customerSessionId string) ApiReopenCustomerSessionRequest {
@@ -5943,7 +5946,7 @@ This endpoint automatically changes the session state from `closed` to
 > [!note] To make request processing idempotent for this endpoint, include the `Idempotency-Key` header with an idempotency key in requests. Learn more about [idempotency](https://docs.talon.one/integration-api#description/idempotency).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
+	@param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
 	@return ApiReturnCartItemsRequest
 */
 func (a *IntegrationAPIService) ReturnCartItems(ctx context.Context, customerSessionId string) ApiReturnCartItemsRequest {
@@ -7137,7 +7140,8 @@ func (r ApiUpdateAudienceCustomersAttributesRequest) Execute() (*http.Response, 
 /*
 UpdateAudienceCustomersAttributes Update profile attributes for all customers in audience
 
-Update the specified profile attributes to the provided values for all customers in the specified audience.
+Update the specified profile attributes to the provided values for all
+customers in the specified audience.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param audienceId The ID of the audience.
@@ -7276,9 +7280,11 @@ func (r ApiUpdateAudienceV2Request) Execute() (*Audience, *http.Response, error)
 /*
 UpdateAudienceV2 Update audience name
 
-Update the name of the given audience created by a third-party integration. Sending a request to this endpoint does **not** trigger the Rule Engine.
+Update the name of the given audience created by a third-party integration.
+Sending a request to this endpoint does **not** trigger the Rule Engine.
 
-To update the audience's members, use the [Update customer profile](#tag/Customer-profiles/operation/updateCustomerProfileV2) endpoint.
+To update the audience's members, use the [Update customer
+profile](#tag/Customer-profiles/operation/updateCustomerProfileV2) endpoint.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param audienceId The ID of the audience.
@@ -7624,7 +7630,7 @@ You can use this endpoint to:
 > [!note] To make request processing idempotent for this endpoint, include the `Idempotency-Key` header with an idempotency key in requests. Learn more about [idempotency](https://docs.talon.one/integration-api#description/idempotency).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param integrationId The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier. **Note**: It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+	@param integrationId The integration identifier for this customer profile. Must be:  - Unique within the deployment.  - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.   Once set, you cannot update this identifier.  **Note**: It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
 	@return ApiUpdateCustomerProfileV2Request
 */
 func (a *IntegrationAPIService) UpdateCustomerProfileV2(ctx context.Context, integrationId string) ApiUpdateCustomerProfileV2Request {
@@ -8052,7 +8058,7 @@ For more information, see:
 > [!note] To make request processing idempotent for this endpoint, include the `Idempotency-Key` header with an idempotency key in requests. Learn more about [idempotency](https://docs.talon.one/integration-api#description/idempotency).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint. **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+	@param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.  **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
 	@return ApiUpdateCustomerSessionV2Request
 */
 func (a *IntegrationAPIService) UpdateCustomerSessionV2(ctx context.Context, customerSessionId string) ApiUpdateCustomerSessionV2Request {

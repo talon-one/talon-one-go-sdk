@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // AwardDiscountAdditionalCostTargetTarget - A subset of cart items whose additional cost the discount applies to. Cannot be another `additionalCost` target.
@@ -66,6 +67,9 @@ func (dst *AwardDiscountAdditionalCostTargetTarget) UnmarshalJSON(data []byte) e
 		// try to unmarshal JSON data into AwardDiscountAllItemsTarget
 		err = json.Unmarshal(data, &dst.AwardDiscountAllItemsTarget)
 		if err == nil {
+			err = validator.Validate(dst.AwardDiscountAllItemsTarget)
+		}
+		if err == nil {
 			return nil // data stored in dst.AwardDiscountAllItemsTarget, return on the first match
 		} else {
 			dst.AwardDiscountAllItemsTarget = nil
@@ -77,6 +81,9 @@ func (dst *AwardDiscountAdditionalCostTargetTarget) UnmarshalJSON(data []byte) e
 	if jsonDict["type"] == "cart" {
 		// try to unmarshal JSON data into AwardDiscountCartTarget
 		err = json.Unmarshal(data, &dst.AwardDiscountCartTarget)
+		if err == nil {
+			err = validator.Validate(dst.AwardDiscountCartTarget)
+		}
 		if err == nil {
 			return nil // data stored in dst.AwardDiscountCartTarget, return on the first match
 		} else {
@@ -90,6 +97,9 @@ func (dst *AwardDiscountAdditionalCostTargetTarget) UnmarshalJSON(data []byte) e
 		// try to unmarshal JSON data into AwardDiscountGlobalFilterTarget
 		err = json.Unmarshal(data, &dst.AwardDiscountGlobalFilterTarget)
 		if err == nil {
+			err = validator.Validate(dst.AwardDiscountGlobalFilterTarget)
+		}
+		if err == nil {
 			return nil // data stored in dst.AwardDiscountGlobalFilterTarget, return on the first match
 		} else {
 			dst.AwardDiscountGlobalFilterTarget = nil
@@ -101,6 +111,9 @@ func (dst *AwardDiscountAdditionalCostTargetTarget) UnmarshalJSON(data []byte) e
 	if jsonDict["type"] == "selector" {
 		// try to unmarshal JSON data into AwardDiscountSelectorTarget
 		err = json.Unmarshal(data, &dst.AwardDiscountSelectorTarget)
+		if err == nil {
+			err = validator.Validate(dst.AwardDiscountSelectorTarget)
+		}
 		if err == nil {
 			return nil // data stored in dst.AwardDiscountSelectorTarget, return on the first match
 		} else {

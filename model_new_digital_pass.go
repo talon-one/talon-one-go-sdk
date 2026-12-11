@@ -26,7 +26,7 @@ type NewDigitalPass struct {
 	PassTemplateId string `json:"passTemplateId"`
 	// The integration ID of the customer profile the pass is issued for.
 	ProfileIntegrationId string `json:"profileIntegrationId"`
-	// The identifier of the loyalty card the pass is issued for.  **Note**: Only applicable for card-based loyalty programs.
+	// The identifier of the loyalty card the pass is issued for.   **Note**: Required for card-based loyalty programs. The card must be active   and [linked to a customer profile](https://docs.talon.one/integration-api#tag/Loyalty-cards/operation/linkLoyaltyCardToProfile).
 	LoyaltyCardId *string `json:"loyaltyCardId,omitempty"`
 	// The wallet platform the pass is generated for. Possible values:  - `apple`: The digital pass is generated for Apple Wallet. - `google`: The digital pass is generated for Google Wallet.
 	Platform string `json:"platform"`

@@ -11,7 +11,6 @@ Name | Type | Description | Notes
 **Timezone** | Pointer to **string** | A string containing an IANA timezone descriptor. | [optional] [default to "UTC"]
 **Enabled** | Pointer to **bool** | Whether the export job is enabled. | [optional] [default to false]
 **AllowConcurrentRuns** | Pointer to **bool** | Whether to allow concurrent runs of the job. | [optional] [default to false]
-**OverrideFilename** | Pointer to **string** | Filename that replaces the generated export filename, without extension. | [optional] 
 
 ## Methods
 
@@ -186,31 +185,6 @@ SetAllowConcurrentRuns sets AllowConcurrentRuns field to given value.
 `func (o *NewExportJob) HasAllowConcurrentRuns() bool`
 
 HasAllowConcurrentRuns returns a boolean if a field has been set.
-
-### GetOverrideFilename
-
-`func (o *NewExportJob) GetOverrideFilename() string`
-
-GetOverrideFilename returns the OverrideFilename field if non-nil, zero value otherwise.
-
-### GetOverrideFilenameOk
-
-`func (o *NewExportJob) GetOverrideFilenameOk() (*string, bool)`
-
-GetOverrideFilenameOk returns a tuple with the OverrideFilename field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetOverrideFilename
-
-`func (o *NewExportJob) SetOverrideFilename(v string)`
-
-SetOverrideFilename sets OverrideFilename field to given value.
-
-### HasOverrideFilename
-
-`func (o *NewExportJob) HasOverrideFilename() bool`
-
-HasOverrideFilename returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

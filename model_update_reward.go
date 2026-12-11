@@ -25,7 +25,7 @@ type UpdateReward struct {
 	Name string `json:"name"`
 	// A description of the reward.
 	Description *string `json:"description,omitempty"`
-	// The status of the reward.
+	// The status of the reward.  **Note:** The status can be set to `active` only when the [reward rule](https://docs.talon.one/docs/product/rewards/overview#reward-rule) has at least one effect.
 	Status string `json:"status"`
 	// An optional rule that manages who can see this reward. If not specified, the reward is visible to all customers.  **Note:** Only the `condition` field is evaluated within this rule. The `effects` field must be an empty array, and `bindings` are not supported.
 	EligibilityConditions *Rule `json:"eligibilityConditions,omitempty"`

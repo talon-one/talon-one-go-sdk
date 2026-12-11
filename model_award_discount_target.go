@@ -13,6 +13,7 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
 // AwardDiscountTarget - Identifies the scope a discount applies to. The `type` field selects the concrete target variant.
@@ -82,6 +83,9 @@ func (dst *AwardDiscountTarget) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into AwardDiscountAdditionalCostTarget
 		err = json.Unmarshal(data, &dst.AwardDiscountAdditionalCostTarget)
 		if err == nil {
+			err = validator.Validate(dst.AwardDiscountAdditionalCostTarget)
+		}
+		if err == nil {
 			return nil // data stored in dst.AwardDiscountAdditionalCostTarget, return on the first match
 		} else {
 			dst.AwardDiscountAdditionalCostTarget = nil
@@ -93,6 +97,9 @@ func (dst *AwardDiscountTarget) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "allItems" {
 		// try to unmarshal JSON data into AwardDiscountAllItemsTarget
 		err = json.Unmarshal(data, &dst.AwardDiscountAllItemsTarget)
+		if err == nil {
+			err = validator.Validate(dst.AwardDiscountAllItemsTarget)
+		}
 		if err == nil {
 			return nil // data stored in dst.AwardDiscountAllItemsTarget, return on the first match
 		} else {
@@ -106,6 +113,9 @@ func (dst *AwardDiscountTarget) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into AwardDiscountBundleTarget
 		err = json.Unmarshal(data, &dst.AwardDiscountBundleTarget)
 		if err == nil {
+			err = validator.Validate(dst.AwardDiscountBundleTarget)
+		}
+		if err == nil {
 			return nil // data stored in dst.AwardDiscountBundleTarget, return on the first match
 		} else {
 			dst.AwardDiscountBundleTarget = nil
@@ -117,6 +127,9 @@ func (dst *AwardDiscountTarget) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "cart" {
 		// try to unmarshal JSON data into AwardDiscountCartTarget
 		err = json.Unmarshal(data, &dst.AwardDiscountCartTarget)
+		if err == nil {
+			err = validator.Validate(dst.AwardDiscountCartTarget)
+		}
 		if err == nil {
 			return nil // data stored in dst.AwardDiscountCartTarget, return on the first match
 		} else {
@@ -130,6 +143,9 @@ func (dst *AwardDiscountTarget) UnmarshalJSON(data []byte) error {
 		// try to unmarshal JSON data into AwardDiscountGlobalFilterTarget
 		err = json.Unmarshal(data, &dst.AwardDiscountGlobalFilterTarget)
 		if err == nil {
+			err = validator.Validate(dst.AwardDiscountGlobalFilterTarget)
+		}
+		if err == nil {
 			return nil // data stored in dst.AwardDiscountGlobalFilterTarget, return on the first match
 		} else {
 			dst.AwardDiscountGlobalFilterTarget = nil
@@ -141,6 +157,9 @@ func (dst *AwardDiscountTarget) UnmarshalJSON(data []byte) error {
 	if jsonDict["type"] == "selector" {
 		// try to unmarshal JSON data into AwardDiscountSelectorTarget
 		err = json.Unmarshal(data, &dst.AwardDiscountSelectorTarget)
+		if err == nil {
+			err = validator.Validate(dst.AwardDiscountSelectorTarget)
+		}
 		if err == nil {
 			return nil // data stored in dst.AwardDiscountSelectorTarget, return on the first match
 		} else {

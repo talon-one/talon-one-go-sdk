@@ -32,9 +32,7 @@ type NewExportJob struct {
 	// Whether the export job is enabled.
 	Enabled *bool `json:"enabled,omitempty"`
 	// Whether to allow concurrent runs of the job.
-	AllowConcurrentRuns *bool `json:"allowConcurrentRuns,omitempty"`
-	// Filename that replaces the generated export filename, without extension.
-	OverrideFilename     *string `json:"overrideFilename,omitempty" validate:"regexp=^/?[A-Za-z0-9_-][A-Za-z0-9._/-]*$"`
+	AllowConcurrentRuns  *bool `json:"allowConcurrentRuns,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -265,38 +263,6 @@ func (o *NewExportJob) SetAllowConcurrentRuns(v bool) {
 	o.AllowConcurrentRuns = &v
 }
 
-// GetOverrideFilename returns the OverrideFilename field value if set, zero value otherwise.
-func (o *NewExportJob) GetOverrideFilename() string {
-	if o == nil || IsNil(o.OverrideFilename) {
-		var ret string
-		return ret
-	}
-	return *o.OverrideFilename
-}
-
-// GetOverrideFilenameOk returns a tuple with the OverrideFilename field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *NewExportJob) GetOverrideFilenameOk() (*string, bool) {
-	if o == nil || IsNil(o.OverrideFilename) {
-		return nil, false
-	}
-	return o.OverrideFilename, true
-}
-
-// HasOverrideFilename returns a boolean if a field has been set.
-func (o *NewExportJob) HasOverrideFilename() bool {
-	if o != nil && !IsNil(o.OverrideFilename) {
-		return true
-	}
-
-	return false
-}
-
-// SetOverrideFilename gets a reference to the given string and assigns it to the OverrideFilename field.
-func (o *NewExportJob) SetOverrideFilename(v string) {
-	o.OverrideFilename = &v
-}
-
 func (o NewExportJob) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -319,9 +285,6 @@ func (o NewExportJob) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AllowConcurrentRuns) {
 		toSerialize["allowConcurrentRuns"] = o.AllowConcurrentRuns
-	}
-	if !IsNil(o.OverrideFilename) {
-		toSerialize["overrideFilename"] = o.OverrideFilename
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -376,7 +339,6 @@ func (o *NewExportJob) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "timezone")
 		delete(additionalProperties, "enabled")
 		delete(additionalProperties, "allowConcurrentRuns")
-		delete(additionalProperties, "overrideFilename")
 		o.AdditionalProperties = additionalProperties
 	}
 
