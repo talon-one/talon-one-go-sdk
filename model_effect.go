@@ -18,6 +18,8 @@ import (
 
 // Effect - struct for Effect
 type Effect struct {
+	// The fields that all `oneOf` schemas share, independently of the actual instance.
+	EffectEntity
 	EffectAcceptCoupon                                *EffectAcceptCoupon
 	EffectAcceptReferral                              *EffectAcceptReferral
 	EffectAddFreeItem                                 *EffectAddFreeItem
@@ -69,6 +71,7 @@ type Effect struct {
 // EffectAcceptCouponAsEffect is a convenience function that returns EffectAcceptCoupon wrapped in Effect
 func EffectAcceptCouponAsEffect(v *EffectAcceptCoupon) Effect {
 	return Effect{
+		EffectEntity:       sharedEffectFields(v),
 		EffectAcceptCoupon: v,
 	}
 }
@@ -76,6 +79,7 @@ func EffectAcceptCouponAsEffect(v *EffectAcceptCoupon) Effect {
 // EffectAcceptReferralAsEffect is a convenience function that returns EffectAcceptReferral wrapped in Effect
 func EffectAcceptReferralAsEffect(v *EffectAcceptReferral) Effect {
 	return Effect{
+		EffectEntity:         sharedEffectFields(v),
 		EffectAcceptReferral: v,
 	}
 }
@@ -83,6 +87,7 @@ func EffectAcceptReferralAsEffect(v *EffectAcceptReferral) Effect {
 // EffectAddFreeItemAsEffect is a convenience function that returns EffectAddFreeItem wrapped in Effect
 func EffectAddFreeItemAsEffect(v *EffectAddFreeItem) Effect {
 	return Effect{
+		EffectEntity:      sharedEffectFields(v),
 		EffectAddFreeItem: v,
 	}
 }
@@ -90,6 +95,7 @@ func EffectAddFreeItemAsEffect(v *EffectAddFreeItem) Effect {
 // EffectAddLoyaltyPointsAsEffect is a convenience function that returns EffectAddLoyaltyPoints wrapped in Effect
 func EffectAddLoyaltyPointsAsEffect(v *EffectAddLoyaltyPoints) Effect {
 	return Effect{
+		EffectEntity:           sharedEffectFields(v),
 		EffectAddLoyaltyPoints: v,
 	}
 }
@@ -97,6 +103,7 @@ func EffectAddLoyaltyPointsAsEffect(v *EffectAddLoyaltyPoints) Effect {
 // EffectAddNegativeLoyaltyPointsAsEffect is a convenience function that returns EffectAddNegativeLoyaltyPoints wrapped in Effect
 func EffectAddNegativeLoyaltyPointsAsEffect(v *EffectAddNegativeLoyaltyPoints) Effect {
 	return Effect{
+		EffectEntity:                   sharedEffectFields(v),
 		EffectAddNegativeLoyaltyPoints: v,
 	}
 }
@@ -104,6 +111,7 @@ func EffectAddNegativeLoyaltyPointsAsEffect(v *EffectAddNegativeLoyaltyPoints) E
 // EffectAddToAudienceAsEffect is a convenience function that returns EffectAddToAudience wrapped in Effect
 func EffectAddToAudienceAsEffect(v *EffectAddToAudience) Effect {
 	return Effect{
+		EffectEntity:        sharedEffectFields(v),
 		EffectAddToAudience: v,
 	}
 }
@@ -111,6 +119,7 @@ func EffectAddToAudienceAsEffect(v *EffectAddToAudience) Effect {
 // EffectAwardGiveawayAsEffect is a convenience function that returns EffectAwardGiveaway wrapped in Effect
 func EffectAwardGiveawayAsEffect(v *EffectAwardGiveaway) Effect {
 	return Effect{
+		EffectEntity:        sharedEffectFields(v),
 		EffectAwardGiveaway: v,
 	}
 }
@@ -118,6 +127,7 @@ func EffectAwardGiveawayAsEffect(v *EffectAwardGiveaway) Effect {
 // EffectBoostLoyaltyTierAsEffect is a convenience function that returns EffectBoostLoyaltyTier wrapped in Effect
 func EffectBoostLoyaltyTierAsEffect(v *EffectBoostLoyaltyTier) Effect {
 	return Effect{
+		EffectEntity:           sharedEffectFields(v),
 		EffectBoostLoyaltyTier: v,
 	}
 }
@@ -125,6 +135,7 @@ func EffectBoostLoyaltyTierAsEffect(v *EffectBoostLoyaltyTier) Effect {
 // EffectCallApiAsEffect is a convenience function that returns EffectCallApi wrapped in Effect
 func EffectCallApiAsEffect(v *EffectCallApi) Effect {
 	return Effect{
+		EffectEntity:  sharedEffectFields(v),
 		EffectCallApi: v,
 	}
 }
@@ -132,6 +143,7 @@ func EffectCallApiAsEffect(v *EffectCallApi) Effect {
 // EffectChangeLoyaltyTierLevelAsEffect is a convenience function that returns EffectChangeLoyaltyTierLevel wrapped in Effect
 func EffectChangeLoyaltyTierLevelAsEffect(v *EffectChangeLoyaltyTierLevel) Effect {
 	return Effect{
+		EffectEntity:                 sharedEffectFields(v),
 		EffectChangeLoyaltyTierLevel: v,
 	}
 }
@@ -139,6 +151,7 @@ func EffectChangeLoyaltyTierLevelAsEffect(v *EffectChangeLoyaltyTierLevel) Effec
 // EffectCouponCreatedAsEffect is a convenience function that returns EffectCouponCreated wrapped in Effect
 func EffectCouponCreatedAsEffect(v *EffectCouponCreated) Effect {
 	return Effect{
+		EffectEntity:        sharedEffectFields(v),
 		EffectCouponCreated: v,
 	}
 }
@@ -146,6 +159,7 @@ func EffectCouponCreatedAsEffect(v *EffectCouponCreated) Effect {
 // EffectCustomEffectAsEffect is a convenience function that returns EffectCustomEffect wrapped in Effect
 func EffectCustomEffectAsEffect(v *EffectCustomEffect) Effect {
 	return Effect{
+		EffectEntity:       sharedEffectFields(v),
 		EffectCustomEffect: v,
 	}
 }
@@ -153,6 +167,7 @@ func EffectCustomEffectAsEffect(v *EffectCustomEffect) Effect {
 // EffectDeductLoyaltyPointsAsEffect is a convenience function that returns EffectDeductLoyaltyPoints wrapped in Effect
 func EffectDeductLoyaltyPointsAsEffect(v *EffectDeductLoyaltyPoints) Effect {
 	return Effect{
+		EffectEntity:              sharedEffectFields(v),
 		EffectDeductLoyaltyPoints: v,
 	}
 }
@@ -160,13 +175,15 @@ func EffectDeductLoyaltyPointsAsEffect(v *EffectDeductLoyaltyPoints) Effect {
 // EffectErrorAsEffect is a convenience function that returns EffectError wrapped in Effect
 func EffectErrorAsEffect(v *EffectError) Effect {
 	return Effect{
-		EffectError: v,
+		EffectEntity: sharedEffectFields(v),
+		EffectError:  v,
 	}
 }
 
 // EffectExtendLoyaltyPointsExpiryDateAsEffect is a convenience function that returns EffectExtendLoyaltyPointsExpiryDate wrapped in Effect
 func EffectExtendLoyaltyPointsExpiryDateAsEffect(v *EffectExtendLoyaltyPointsExpiryDate) Effect {
 	return Effect{
+		EffectEntity:                        sharedEffectFields(v),
 		EffectExtendLoyaltyPointsExpiryDate: v,
 	}
 }
@@ -174,6 +191,7 @@ func EffectExtendLoyaltyPointsExpiryDateAsEffect(v *EffectExtendLoyaltyPointsExp
 // EffectIncreaseAchievementProgressAsEffect is a convenience function that returns EffectIncreaseAchievementProgress wrapped in Effect
 func EffectIncreaseAchievementProgressAsEffect(v *EffectIncreaseAchievementProgress) Effect {
 	return Effect{
+		EffectEntity:                      sharedEffectFields(v),
 		EffectIncreaseAchievementProgress: v,
 	}
 }
@@ -181,6 +199,7 @@ func EffectIncreaseAchievementProgressAsEffect(v *EffectIncreaseAchievementProgr
 // EffectIncreaseAchievementProgressPerItemAsEffect is a convenience function that returns EffectIncreaseAchievementProgressPerItem wrapped in Effect
 func EffectIncreaseAchievementProgressPerItemAsEffect(v *EffectIncreaseAchievementProgressPerItem) Effect {
 	return Effect{
+		EffectEntity:                             sharedEffectFields(v),
 		EffectIncreaseAchievementProgressPerItem: v,
 	}
 }
@@ -188,6 +207,7 @@ func EffectIncreaseAchievementProgressPerItemAsEffect(v *EffectIncreaseAchieveme
 // EffectJoinLoyaltyProgramAsEffect is a convenience function that returns EffectJoinLoyaltyProgram wrapped in Effect
 func EffectJoinLoyaltyProgramAsEffect(v *EffectJoinLoyaltyProgram) Effect {
 	return Effect{
+		EffectEntity:             sharedEffectFields(v),
 		EffectJoinLoyaltyProgram: v,
 	}
 }
@@ -195,6 +215,7 @@ func EffectJoinLoyaltyProgramAsEffect(v *EffectJoinLoyaltyProgram) Effect {
 // EffectOffsetNegativeLoyaltyPointsAsEffect is a convenience function that returns EffectOffsetNegativeLoyaltyPoints wrapped in Effect
 func EffectOffsetNegativeLoyaltyPointsAsEffect(v *EffectOffsetNegativeLoyaltyPoints) Effect {
 	return Effect{
+		EffectEntity:                      sharedEffectFields(v),
 		EffectOffsetNegativeLoyaltyPoints: v,
 	}
 }
@@ -202,6 +223,7 @@ func EffectOffsetNegativeLoyaltyPointsAsEffect(v *EffectOffsetNegativeLoyaltyPoi
 // EffectRedeemReferralAsEffect is a convenience function that returns EffectRedeemReferral wrapped in Effect
 func EffectRedeemReferralAsEffect(v *EffectRedeemReferral) Effect {
 	return Effect{
+		EffectEntity:         sharedEffectFields(v),
 		EffectRedeemReferral: v,
 	}
 }
@@ -209,6 +231,7 @@ func EffectRedeemReferralAsEffect(v *EffectRedeemReferral) Effect {
 // EffectReferralCreatedAsEffect is a convenience function that returns EffectReferralCreated wrapped in Effect
 func EffectReferralCreatedAsEffect(v *EffectReferralCreated) Effect {
 	return Effect{
+		EffectEntity:          sharedEffectFields(v),
 		EffectReferralCreated: v,
 	}
 }
@@ -216,6 +239,7 @@ func EffectReferralCreatedAsEffect(v *EffectReferralCreated) Effect {
 // EffectRejectCouponAsEffect is a convenience function that returns EffectRejectCoupon wrapped in Effect
 func EffectRejectCouponAsEffect(v *EffectRejectCoupon) Effect {
 	return Effect{
+		EffectEntity:       sharedEffectFields(v),
 		EffectRejectCoupon: v,
 	}
 }
@@ -223,6 +247,7 @@ func EffectRejectCouponAsEffect(v *EffectRejectCoupon) Effect {
 // EffectRejectReferralAsEffect is a convenience function that returns EffectRejectReferral wrapped in Effect
 func EffectRejectReferralAsEffect(v *EffectRejectReferral) Effect {
 	return Effect{
+		EffectEntity:         sharedEffectFields(v),
 		EffectRejectReferral: v,
 	}
 }
@@ -230,6 +255,7 @@ func EffectRejectReferralAsEffect(v *EffectRejectReferral) Effect {
 // EffectRemoveFromAudienceAsEffect is a convenience function that returns EffectRemoveFromAudience wrapped in Effect
 func EffectRemoveFromAudienceAsEffect(v *EffectRemoveFromAudience) Effect {
 	return Effect{
+		EffectEntity:             sharedEffectFields(v),
 		EffectRemoveFromAudience: v,
 	}
 }
@@ -237,6 +263,7 @@ func EffectRemoveFromAudienceAsEffect(v *EffectRemoveFromAudience) Effect {
 // EffectReserveCouponAsEffect is a convenience function that returns EffectReserveCoupon wrapped in Effect
 func EffectReserveCouponAsEffect(v *EffectReserveCoupon) Effect {
 	return Effect{
+		EffectEntity:        sharedEffectFields(v),
 		EffectReserveCoupon: v,
 	}
 }
@@ -244,6 +271,7 @@ func EffectReserveCouponAsEffect(v *EffectReserveCoupon) Effect {
 // EffectRollbackAddedLoyaltyPointsAsEffect is a convenience function that returns EffectRollbackAddedLoyaltyPoints wrapped in Effect
 func EffectRollbackAddedLoyaltyPointsAsEffect(v *EffectRollbackAddedLoyaltyPoints) Effect {
 	return Effect{
+		EffectEntity:                     sharedEffectFields(v),
 		EffectRollbackAddedLoyaltyPoints: v,
 	}
 }
@@ -251,6 +279,7 @@ func EffectRollbackAddedLoyaltyPointsAsEffect(v *EffectRollbackAddedLoyaltyPoint
 // EffectRollbackCouponAsEffect is a convenience function that returns EffectRollbackCoupon wrapped in Effect
 func EffectRollbackCouponAsEffect(v *EffectRollbackCoupon) Effect {
 	return Effect{
+		EffectEntity:         sharedEffectFields(v),
 		EffectRollbackCoupon: v,
 	}
 }
@@ -258,6 +287,7 @@ func EffectRollbackCouponAsEffect(v *EffectRollbackCoupon) Effect {
 // EffectRollbackDeductedLoyaltyPointsAsEffect is a convenience function that returns EffectRollbackDeductedLoyaltyPoints wrapped in Effect
 func EffectRollbackDeductedLoyaltyPointsAsEffect(v *EffectRollbackDeductedLoyaltyPoints) Effect {
 	return Effect{
+		EffectEntity:                        sharedEffectFields(v),
 		EffectRollbackDeductedLoyaltyPoints: v,
 	}
 }
@@ -265,6 +295,7 @@ func EffectRollbackDeductedLoyaltyPointsAsEffect(v *EffectRollbackDeductedLoyalt
 // EffectRollbackDiscountAsEffect is a convenience function that returns EffectRollbackDiscount wrapped in Effect
 func EffectRollbackDiscountAsEffect(v *EffectRollbackDiscount) Effect {
 	return Effect{
+		EffectEntity:           sharedEffectFields(v),
 		EffectRollbackDiscount: v,
 	}
 }
@@ -272,6 +303,7 @@ func EffectRollbackDiscountAsEffect(v *EffectRollbackDiscount) Effect {
 // EffectRollbackIncreasedAchievementProgressAsEffect is a convenience function that returns EffectRollbackIncreasedAchievementProgress wrapped in Effect
 func EffectRollbackIncreasedAchievementProgressAsEffect(v *EffectRollbackIncreasedAchievementProgress) Effect {
 	return Effect{
+		EffectEntity: sharedEffectFields(v),
 		EffectRollbackIncreasedAchievementProgress: v,
 	}
 }
@@ -279,6 +311,7 @@ func EffectRollbackIncreasedAchievementProgressAsEffect(v *EffectRollbackIncreas
 // EffectRollbackIncreasedAchievementProgressPerItemAsEffect is a convenience function that returns EffectRollbackIncreasedAchievementProgressPerItem wrapped in Effect
 func EffectRollbackIncreasedAchievementProgressPerItemAsEffect(v *EffectRollbackIncreasedAchievementProgressPerItem) Effect {
 	return Effect{
+		EffectEntity: sharedEffectFields(v),
 		EffectRollbackIncreasedAchievementProgressPerItem: v,
 	}
 }
@@ -286,6 +319,7 @@ func EffectRollbackIncreasedAchievementProgressPerItemAsEffect(v *EffectRollback
 // EffectRollbackReferralAsEffect is a convenience function that returns EffectRollbackReferral wrapped in Effect
 func EffectRollbackReferralAsEffect(v *EffectRollbackReferral) Effect {
 	return Effect{
+		EffectEntity:           sharedEffectFields(v),
 		EffectRollbackReferral: v,
 	}
 }
@@ -293,6 +327,7 @@ func EffectRollbackReferralAsEffect(v *EffectRollbackReferral) Effect {
 // EffectRollbackTierBoostAsEffect is a convenience function that returns EffectRollbackTierBoost wrapped in Effect
 func EffectRollbackTierBoostAsEffect(v *EffectRollbackTierBoost) Effect {
 	return Effect{
+		EffectEntity:            sharedEffectFields(v),
 		EffectRollbackTierBoost: v,
 	}
 }
@@ -300,6 +335,7 @@ func EffectRollbackTierBoostAsEffect(v *EffectRollbackTierBoost) Effect {
 // EffectRollbackUseRewardAsEffect is a convenience function that returns EffectRollbackUseReward wrapped in Effect
 func EffectRollbackUseRewardAsEffect(v *EffectRollbackUseReward) Effect {
 	return Effect{
+		EffectEntity:            sharedEffectFields(v),
 		EffectRollbackUseReward: v,
 	}
 }
@@ -307,13 +343,15 @@ func EffectRollbackUseRewardAsEffect(v *EffectRollbackUseReward) Effect {
 // EffectSetAsEffect is a convenience function that returns EffectSet wrapped in Effect
 func EffectSetAsEffect(v *EffectSet) Effect {
 	return Effect{
-		EffectSet: v,
+		EffectEntity: sharedEffectFields(v),
+		EffectSet:    v,
 	}
 }
 
 // EffectSetDiscountAsEffect is a convenience function that returns EffectSetDiscount wrapped in Effect
 func EffectSetDiscountAsEffect(v *EffectSetDiscount) Effect {
 	return Effect{
+		EffectEntity:      sharedEffectFields(v),
 		EffectSetDiscount: v,
 	}
 }
@@ -321,6 +359,7 @@ func EffectSetDiscountAsEffect(v *EffectSetDiscount) Effect {
 // EffectSetDiscountPerAdditionalCostAsEffect is a convenience function that returns EffectSetDiscountPerAdditionalCost wrapped in Effect
 func EffectSetDiscountPerAdditionalCostAsEffect(v *EffectSetDiscountPerAdditionalCost) Effect {
 	return Effect{
+		EffectEntity:                       sharedEffectFields(v),
 		EffectSetDiscountPerAdditionalCost: v,
 	}
 }
@@ -328,6 +367,7 @@ func EffectSetDiscountPerAdditionalCostAsEffect(v *EffectSetDiscountPerAdditiona
 // EffectSetDiscountPerAdditionalCostPerItemAsEffect is a convenience function that returns EffectSetDiscountPerAdditionalCostPerItem wrapped in Effect
 func EffectSetDiscountPerAdditionalCostPerItemAsEffect(v *EffectSetDiscountPerAdditionalCostPerItem) Effect {
 	return Effect{
+		EffectEntity: sharedEffectFields(v),
 		EffectSetDiscountPerAdditionalCostPerItem: v,
 	}
 }
@@ -335,6 +375,7 @@ func EffectSetDiscountPerAdditionalCostPerItemAsEffect(v *EffectSetDiscountPerAd
 // EffectSetDiscountPerItemAsEffect is a convenience function that returns EffectSetDiscountPerItem wrapped in Effect
 func EffectSetDiscountPerItemAsEffect(v *EffectSetDiscountPerItem) Effect {
 	return Effect{
+		EffectEntity:             sharedEffectFields(v),
 		EffectSetDiscountPerItem: v,
 	}
 }
@@ -342,6 +383,7 @@ func EffectSetDiscountPerItemAsEffect(v *EffectSetDiscountPerItem) Effect {
 // EffectSetLoyaltyPointsExpiryDateAsEffect is a convenience function that returns EffectSetLoyaltyPointsExpiryDate wrapped in Effect
 func EffectSetLoyaltyPointsExpiryDateAsEffect(v *EffectSetLoyaltyPointsExpiryDate) Effect {
 	return Effect{
+		EffectEntity:                     sharedEffectFields(v),
 		EffectSetLoyaltyPointsExpiryDate: v,
 	}
 }
@@ -349,6 +391,7 @@ func EffectSetLoyaltyPointsExpiryDateAsEffect(v *EffectSetLoyaltyPointsExpiryDat
 // EffectShowBundleMetadataAsEffect is a convenience function that returns EffectShowBundleMetadata wrapped in Effect
 func EffectShowBundleMetadataAsEffect(v *EffectShowBundleMetadata) Effect {
 	return Effect{
+		EffectEntity:             sharedEffectFields(v),
 		EffectShowBundleMetadata: v,
 	}
 }
@@ -356,6 +399,7 @@ func EffectShowBundleMetadataAsEffect(v *EffectShowBundleMetadata) Effect {
 // EffectShowNotificationAsEffect is a convenience function that returns EffectShowNotification wrapped in Effect
 func EffectShowNotificationAsEffect(v *EffectShowNotification) Effect {
 	return Effect{
+		EffectEntity:           sharedEffectFields(v),
 		EffectShowNotification: v,
 	}
 }
@@ -363,6 +407,7 @@ func EffectShowNotificationAsEffect(v *EffectShowNotification) Effect {
 // EffectStartAchievementProgressAsEffect is a convenience function that returns EffectStartAchievementProgress wrapped in Effect
 func EffectStartAchievementProgressAsEffect(v *EffectStartAchievementProgress) Effect {
 	return Effect{
+		EffectEntity:                   sharedEffectFields(v),
 		EffectStartAchievementProgress: v,
 	}
 }
@@ -370,6 +415,7 @@ func EffectStartAchievementProgressAsEffect(v *EffectStartAchievementProgress) E
 // EffectUnlockRewardAsEffect is a convenience function that returns EffectUnlockReward wrapped in Effect
 func EffectUnlockRewardAsEffect(v *EffectUnlockReward) Effect {
 	return Effect{
+		EffectEntity:       sharedEffectFields(v),
 		EffectUnlockReward: v,
 	}
 }
@@ -377,6 +423,7 @@ func EffectUnlockRewardAsEffect(v *EffectUnlockReward) Effect {
 // EffectUseRewardAsEffect is a convenience function that returns EffectUseReward wrapped in Effect
 func EffectUseRewardAsEffect(v *EffectUseReward) Effect {
 	return Effect{
+		EffectEntity:    sharedEffectFields(v),
 		EffectUseReward: v,
 	}
 }
@@ -384,13 +431,28 @@ func EffectUseRewardAsEffect(v *EffectUseReward) Effect {
 // EffectWillAwardGiveawayAsEffect is a convenience function that returns EffectWillAwardGiveaway wrapped in Effect
 func EffectWillAwardGiveawayAsEffect(v *EffectWillAwardGiveaway) Effect {
 	return Effect{
+		EffectEntity:            sharedEffectFields(v),
 		EffectWillAwardGiveaway: v,
 	}
+}
+
+// sharedEffectFields copies the fields that all Effect schemas share out of one of them.
+func sharedEffectFields(v interface{}) EffectEntity {
+	var shared EffectEntity
+	if data, err := json.Marshal(v); err == nil {
+		_ = json.Unmarshal(data, &shared)
+	}
+	return shared
 }
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *Effect) UnmarshalJSON(data []byte) error {
 	var err error
+	// the fields that all schemas share do not depend on which one matches
+	if err = json.Unmarshal(data, &dst.EffectEntity); err != nil {
+		return fmt.Errorf("failed to unmarshal the fields that all Effect schemas share: %s", err.Error())
+	}
+
 	// use discriminator value to speed up the lookup
 	var jsonDict map[string]interface{}
 	err = newStrictDecoder(data).Decode(&jsonDict)

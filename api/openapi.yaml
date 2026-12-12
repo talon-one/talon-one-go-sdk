@@ -16881,6 +16881,7 @@ components:
       - ruleIndex
       - ruleName
       - rulesetId
+      x-shared-by: Effect
     AcceptCouponEffectProps:
       description: |-
         This effect indicates that the coupon code supplied was valid.
@@ -16950,27 +16951,6 @@ components:
         title: acceptCoupon
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackCoupon"
-      example:
-        experimentId: 12
-        campaignId: 244
-        rulesetId: 73
-        ruleIndex: 2
-        ruleName: Give 20% discount
-        effectType: acceptCoupon
-        triggeredByCoupon: 4928
-        triggeredForCatalogItem: 786
-        conditionIndex: 786
-        evaluationGroupID: 3
-        evaluationGroupMode: stackable
-        campaignRevisionId: 1
-        campaignRevisionVersionId: 5
-        selectedPriceType: member
-        selectedPrice: 100
-        adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
-        rewardId: 7
-        rewardIntegrationId: reward-unlock-123
-        props:
-          value: COUP-XYZ789
     AcceptReferralEffectProps:
       description: |-
         This effect indicates that the referral code supplied is valid.
@@ -19574,6 +19554,25 @@ components:
           useReward: "#/components/schemas/EffectUseReward"
           willAwardGiveaway: "#/components/schemas/EffectWillAwardGiveaway"
         propertyName: effectType
+      example:
+        experimentId: 12
+        campaignId: 244
+        rulesetId: 73
+        ruleIndex: 2
+        ruleName: Give 20% discount
+        effectType: rejectCoupon
+        triggeredByCoupon: 4928
+        triggeredForCatalogItem: 786
+        conditionIndex: 786
+        evaluationGroupID: 3
+        evaluationGroupMode: stackable
+        campaignRevisionId: 1
+        campaignRevisionVersionId: 5
+        selectedPriceType: member
+        selectedPrice: 100
+        adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
+        rewardId: 7
+        rewardIntegrationId: reward-unlock-123
       oneOf:
       - $ref: "#/components/schemas/EffectAcceptCoupon"
       - $ref: "#/components/schemas/EffectAcceptReferral"
@@ -19621,6 +19620,129 @@ components:
       - $ref: "#/components/schemas/EffectUnlockReward"
       - $ref: "#/components/schemas/EffectUseReward"
       - $ref: "#/components/schemas/EffectWillAwardGiveaway"
+      properties:
+        experimentId:
+          description: The ID of the experiment that campaign belongs to.
+          example: 12
+          format: int64
+          type: integer
+          x-shared-field: true
+        campaignId:
+          description: The ID of the campaign that triggered this effect.
+          example: 244
+          format: int64
+          type: integer
+          x-shared-field: true
+        rulesetId:
+          description: The ID of the ruleset that was active in the campaign when
+            this effect was triggered.
+          example: 73
+          format: int64
+          type: integer
+          x-shared-field: true
+        ruleIndex:
+          description: The position of the rule that triggered this effect within
+            the ruleset.
+          example: 2
+          format: int64
+          type: integer
+          x-shared-field: true
+        ruleName:
+          description: The name of the rule that triggered this effect.
+          example: Give 20% discount
+          type: string
+          x-shared-field: true
+        effectType:
+          description: "See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
+          example: rejectCoupon
+          type: string
+          x-shared-field: true
+        triggeredByCoupon:
+          description: The ID of the coupon that was being evaluated when this effect
+            was triggered.
+          example: 4928
+          format: int64
+          type: integer
+          x-shared-field: true
+        triggeredForCatalogItem:
+          description: The ID of the catalog item that was being evaluated when this
+            effect was triggered.
+          example: 786
+          format: int64
+          type: integer
+          x-shared-field: true
+        conditionIndex:
+          description: The index of the condition that was triggered.
+          example: 786
+          format: int64
+          type: integer
+          x-shared-field: true
+        evaluationGroupID:
+          description: "The ID of the evaluation group. For more information, see\
+            \ [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
+          example: 3
+          format: int64
+          type: integer
+          x-shared-field: true
+        evaluationGroupMode:
+          description: "The evaluation mode of the evaluation group. For more information,\
+            \ see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
+          example: stackable
+          type: string
+          x-shared-field: true
+        campaignRevisionId:
+          description: The revision ID of the campaign that was used when triggering
+            the effect.
+          example: 1
+          format: int64
+          type: integer
+          x-shared-field: true
+        campaignRevisionVersionId:
+          description: The revision version ID of the campaign that was used when
+            triggering the effect.
+          example: 5
+          format: int64
+          type: integer
+          x-shared-field: true
+        selectedPriceType:
+          description: The selected price type for the SKU targeted by this effect.
+          example: member
+          type: string
+          x-shared-field: true
+        selectedPrice:
+          description: "The value of the selected price type to apply to the SKU targeted\
+            \ by this effect, before any discounts are applied."
+          example: 100
+          type: number
+          x-shared-field: true
+        adjustmentReferenceId:
+          description: The reference identifier of the selected price adjustment for
+            this SKU. This is only returned if the `selectedPrice` resulted from a
+            price adjustment.
+          example: 68851723-e6fa-488f-ace9-112581e6c19b
+          format: uuid
+          type: string
+          x-shared-field: true
+        rewardId:
+          description: The ID of the reward that was being evaluated when this effect
+            was triggered.
+          example: 7
+          format: int64
+          type: integer
+          x-shared-field: true
+        rewardIntegrationId:
+          description: The integration ID of the specific customer reward whose usage
+            produced this effect.
+          example: reward-unlock-123
+          type: string
+          x-shared-field: true
+      required:
+      - campaignId
+      - effectType
+      - ruleIndex
+      - ruleName
+      - rulesetId
+      x-shared-schema: EffectEntity
     IntegrationCustomerSessionResponse:
       example:
         customerSession:
@@ -19731,7 +19853,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -19744,14 +19866,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -19764,8 +19884,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
       properties:
         customerSession:
           $ref: "#/components/schemas/CustomerSessionV2"
@@ -23459,7 +23577,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -23472,14 +23590,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -23492,8 +23608,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -23799,7 +23913,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -23812,14 +23926,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -23832,8 +23944,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
       properties:
         effects:
           description: "The effects generated by the rules in your running campaigns.\
@@ -24589,7 +24699,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -24602,14 +24712,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -24622,8 +24730,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         createdCoupons:
         - id: 6
           created: 2020-06-10T09:05:27.993483Z
@@ -27063,7 +27169,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -27076,14 +27182,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -27096,8 +27200,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -40605,7 +40707,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -40618,14 +40720,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -40638,8 +40738,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -47940,7 +48038,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -47953,14 +48051,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -47973,8 +48069,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
       properties:
         customerProfile:
           allOf:
@@ -48582,7 +48676,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -48595,14 +48689,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -48615,8 +48707,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -56111,7 +56201,7 @@ components:
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56124,14 +56214,12 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           - experimentId: 12
             campaignId: 244
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56144,8 +56232,6 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           ruleFailureReasons:
           - campaignID: 1
             campaignName: campaignName
@@ -56209,7 +56295,7 @@ components:
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56222,14 +56308,12 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           - experimentId: 12
             campaignId: 244
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56242,8 +56326,6 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           ruleFailureReasons:
           - campaignID: 1
             campaignName: campaignName
