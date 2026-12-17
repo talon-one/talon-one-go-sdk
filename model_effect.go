@@ -18,6 +18,8 @@ import (
 
 // Effect - struct for Effect
 type Effect struct {
+	// The fields that all `oneOf` schemas share, independently of the actual instance.
+	EffectEntity
 	EffectAcceptCoupon                                *EffectAcceptCoupon
 	EffectAcceptReferral                              *EffectAcceptReferral
 	EffectAddFreeItem                                 *EffectAddFreeItem
@@ -69,6 +71,7 @@ type Effect struct {
 // EffectAcceptCouponAsEffect is a convenience function that returns EffectAcceptCoupon wrapped in Effect
 func EffectAcceptCouponAsEffect(v *EffectAcceptCoupon) Effect {
 	return Effect{
+		EffectEntity:       sharedEffectFields(v),
 		EffectAcceptCoupon: v,
 	}
 }
@@ -76,6 +79,7 @@ func EffectAcceptCouponAsEffect(v *EffectAcceptCoupon) Effect {
 // EffectAcceptReferralAsEffect is a convenience function that returns EffectAcceptReferral wrapped in Effect
 func EffectAcceptReferralAsEffect(v *EffectAcceptReferral) Effect {
 	return Effect{
+		EffectEntity:         sharedEffectFields(v),
 		EffectAcceptReferral: v,
 	}
 }
@@ -83,6 +87,7 @@ func EffectAcceptReferralAsEffect(v *EffectAcceptReferral) Effect {
 // EffectAddFreeItemAsEffect is a convenience function that returns EffectAddFreeItem wrapped in Effect
 func EffectAddFreeItemAsEffect(v *EffectAddFreeItem) Effect {
 	return Effect{
+		EffectEntity:      sharedEffectFields(v),
 		EffectAddFreeItem: v,
 	}
 }
@@ -90,6 +95,7 @@ func EffectAddFreeItemAsEffect(v *EffectAddFreeItem) Effect {
 // EffectAddLoyaltyPointsAsEffect is a convenience function that returns EffectAddLoyaltyPoints wrapped in Effect
 func EffectAddLoyaltyPointsAsEffect(v *EffectAddLoyaltyPoints) Effect {
 	return Effect{
+		EffectEntity:           sharedEffectFields(v),
 		EffectAddLoyaltyPoints: v,
 	}
 }
@@ -97,6 +103,7 @@ func EffectAddLoyaltyPointsAsEffect(v *EffectAddLoyaltyPoints) Effect {
 // EffectAddNegativeLoyaltyPointsAsEffect is a convenience function that returns EffectAddNegativeLoyaltyPoints wrapped in Effect
 func EffectAddNegativeLoyaltyPointsAsEffect(v *EffectAddNegativeLoyaltyPoints) Effect {
 	return Effect{
+		EffectEntity:                   sharedEffectFields(v),
 		EffectAddNegativeLoyaltyPoints: v,
 	}
 }
@@ -104,6 +111,7 @@ func EffectAddNegativeLoyaltyPointsAsEffect(v *EffectAddNegativeLoyaltyPoints) E
 // EffectAddToAudienceAsEffect is a convenience function that returns EffectAddToAudience wrapped in Effect
 func EffectAddToAudienceAsEffect(v *EffectAddToAudience) Effect {
 	return Effect{
+		EffectEntity:        sharedEffectFields(v),
 		EffectAddToAudience: v,
 	}
 }
@@ -111,6 +119,7 @@ func EffectAddToAudienceAsEffect(v *EffectAddToAudience) Effect {
 // EffectAwardGiveawayAsEffect is a convenience function that returns EffectAwardGiveaway wrapped in Effect
 func EffectAwardGiveawayAsEffect(v *EffectAwardGiveaway) Effect {
 	return Effect{
+		EffectEntity:        sharedEffectFields(v),
 		EffectAwardGiveaway: v,
 	}
 }
@@ -118,6 +127,7 @@ func EffectAwardGiveawayAsEffect(v *EffectAwardGiveaway) Effect {
 // EffectBoostLoyaltyTierAsEffect is a convenience function that returns EffectBoostLoyaltyTier wrapped in Effect
 func EffectBoostLoyaltyTierAsEffect(v *EffectBoostLoyaltyTier) Effect {
 	return Effect{
+		EffectEntity:           sharedEffectFields(v),
 		EffectBoostLoyaltyTier: v,
 	}
 }
@@ -125,6 +135,7 @@ func EffectBoostLoyaltyTierAsEffect(v *EffectBoostLoyaltyTier) Effect {
 // EffectCallApiAsEffect is a convenience function that returns EffectCallApi wrapped in Effect
 func EffectCallApiAsEffect(v *EffectCallApi) Effect {
 	return Effect{
+		EffectEntity:  sharedEffectFields(v),
 		EffectCallApi: v,
 	}
 }
@@ -132,6 +143,7 @@ func EffectCallApiAsEffect(v *EffectCallApi) Effect {
 // EffectChangeLoyaltyTierLevelAsEffect is a convenience function that returns EffectChangeLoyaltyTierLevel wrapped in Effect
 func EffectChangeLoyaltyTierLevelAsEffect(v *EffectChangeLoyaltyTierLevel) Effect {
 	return Effect{
+		EffectEntity:                 sharedEffectFields(v),
 		EffectChangeLoyaltyTierLevel: v,
 	}
 }
@@ -139,6 +151,7 @@ func EffectChangeLoyaltyTierLevelAsEffect(v *EffectChangeLoyaltyTierLevel) Effec
 // EffectCouponCreatedAsEffect is a convenience function that returns EffectCouponCreated wrapped in Effect
 func EffectCouponCreatedAsEffect(v *EffectCouponCreated) Effect {
 	return Effect{
+		EffectEntity:        sharedEffectFields(v),
 		EffectCouponCreated: v,
 	}
 }
@@ -146,6 +159,7 @@ func EffectCouponCreatedAsEffect(v *EffectCouponCreated) Effect {
 // EffectCustomEffectAsEffect is a convenience function that returns EffectCustomEffect wrapped in Effect
 func EffectCustomEffectAsEffect(v *EffectCustomEffect) Effect {
 	return Effect{
+		EffectEntity:       sharedEffectFields(v),
 		EffectCustomEffect: v,
 	}
 }
@@ -153,6 +167,7 @@ func EffectCustomEffectAsEffect(v *EffectCustomEffect) Effect {
 // EffectDeductLoyaltyPointsAsEffect is a convenience function that returns EffectDeductLoyaltyPoints wrapped in Effect
 func EffectDeductLoyaltyPointsAsEffect(v *EffectDeductLoyaltyPoints) Effect {
 	return Effect{
+		EffectEntity:              sharedEffectFields(v),
 		EffectDeductLoyaltyPoints: v,
 	}
 }
@@ -160,13 +175,15 @@ func EffectDeductLoyaltyPointsAsEffect(v *EffectDeductLoyaltyPoints) Effect {
 // EffectErrorAsEffect is a convenience function that returns EffectError wrapped in Effect
 func EffectErrorAsEffect(v *EffectError) Effect {
 	return Effect{
-		EffectError: v,
+		EffectEntity: sharedEffectFields(v),
+		EffectError:  v,
 	}
 }
 
 // EffectExtendLoyaltyPointsExpiryDateAsEffect is a convenience function that returns EffectExtendLoyaltyPointsExpiryDate wrapped in Effect
 func EffectExtendLoyaltyPointsExpiryDateAsEffect(v *EffectExtendLoyaltyPointsExpiryDate) Effect {
 	return Effect{
+		EffectEntity:                        sharedEffectFields(v),
 		EffectExtendLoyaltyPointsExpiryDate: v,
 	}
 }
@@ -174,6 +191,7 @@ func EffectExtendLoyaltyPointsExpiryDateAsEffect(v *EffectExtendLoyaltyPointsExp
 // EffectIncreaseAchievementProgressAsEffect is a convenience function that returns EffectIncreaseAchievementProgress wrapped in Effect
 func EffectIncreaseAchievementProgressAsEffect(v *EffectIncreaseAchievementProgress) Effect {
 	return Effect{
+		EffectEntity:                      sharedEffectFields(v),
 		EffectIncreaseAchievementProgress: v,
 	}
 }
@@ -181,6 +199,7 @@ func EffectIncreaseAchievementProgressAsEffect(v *EffectIncreaseAchievementProgr
 // EffectIncreaseAchievementProgressPerItemAsEffect is a convenience function that returns EffectIncreaseAchievementProgressPerItem wrapped in Effect
 func EffectIncreaseAchievementProgressPerItemAsEffect(v *EffectIncreaseAchievementProgressPerItem) Effect {
 	return Effect{
+		EffectEntity:                             sharedEffectFields(v),
 		EffectIncreaseAchievementProgressPerItem: v,
 	}
 }
@@ -188,6 +207,7 @@ func EffectIncreaseAchievementProgressPerItemAsEffect(v *EffectIncreaseAchieveme
 // EffectJoinLoyaltyProgramAsEffect is a convenience function that returns EffectJoinLoyaltyProgram wrapped in Effect
 func EffectJoinLoyaltyProgramAsEffect(v *EffectJoinLoyaltyProgram) Effect {
 	return Effect{
+		EffectEntity:             sharedEffectFields(v),
 		EffectJoinLoyaltyProgram: v,
 	}
 }
@@ -195,6 +215,7 @@ func EffectJoinLoyaltyProgramAsEffect(v *EffectJoinLoyaltyProgram) Effect {
 // EffectOffsetNegativeLoyaltyPointsAsEffect is a convenience function that returns EffectOffsetNegativeLoyaltyPoints wrapped in Effect
 func EffectOffsetNegativeLoyaltyPointsAsEffect(v *EffectOffsetNegativeLoyaltyPoints) Effect {
 	return Effect{
+		EffectEntity:                      sharedEffectFields(v),
 		EffectOffsetNegativeLoyaltyPoints: v,
 	}
 }
@@ -202,6 +223,7 @@ func EffectOffsetNegativeLoyaltyPointsAsEffect(v *EffectOffsetNegativeLoyaltyPoi
 // EffectRedeemReferralAsEffect is a convenience function that returns EffectRedeemReferral wrapped in Effect
 func EffectRedeemReferralAsEffect(v *EffectRedeemReferral) Effect {
 	return Effect{
+		EffectEntity:         sharedEffectFields(v),
 		EffectRedeemReferral: v,
 	}
 }
@@ -209,6 +231,7 @@ func EffectRedeemReferralAsEffect(v *EffectRedeemReferral) Effect {
 // EffectReferralCreatedAsEffect is a convenience function that returns EffectReferralCreated wrapped in Effect
 func EffectReferralCreatedAsEffect(v *EffectReferralCreated) Effect {
 	return Effect{
+		EffectEntity:          sharedEffectFields(v),
 		EffectReferralCreated: v,
 	}
 }
@@ -216,6 +239,7 @@ func EffectReferralCreatedAsEffect(v *EffectReferralCreated) Effect {
 // EffectRejectCouponAsEffect is a convenience function that returns EffectRejectCoupon wrapped in Effect
 func EffectRejectCouponAsEffect(v *EffectRejectCoupon) Effect {
 	return Effect{
+		EffectEntity:       sharedEffectFields(v),
 		EffectRejectCoupon: v,
 	}
 }
@@ -223,6 +247,7 @@ func EffectRejectCouponAsEffect(v *EffectRejectCoupon) Effect {
 // EffectRejectReferralAsEffect is a convenience function that returns EffectRejectReferral wrapped in Effect
 func EffectRejectReferralAsEffect(v *EffectRejectReferral) Effect {
 	return Effect{
+		EffectEntity:         sharedEffectFields(v),
 		EffectRejectReferral: v,
 	}
 }
@@ -230,6 +255,7 @@ func EffectRejectReferralAsEffect(v *EffectRejectReferral) Effect {
 // EffectRemoveFromAudienceAsEffect is a convenience function that returns EffectRemoveFromAudience wrapped in Effect
 func EffectRemoveFromAudienceAsEffect(v *EffectRemoveFromAudience) Effect {
 	return Effect{
+		EffectEntity:             sharedEffectFields(v),
 		EffectRemoveFromAudience: v,
 	}
 }
@@ -237,6 +263,7 @@ func EffectRemoveFromAudienceAsEffect(v *EffectRemoveFromAudience) Effect {
 // EffectReserveCouponAsEffect is a convenience function that returns EffectReserveCoupon wrapped in Effect
 func EffectReserveCouponAsEffect(v *EffectReserveCoupon) Effect {
 	return Effect{
+		EffectEntity:        sharedEffectFields(v),
 		EffectReserveCoupon: v,
 	}
 }
@@ -244,6 +271,7 @@ func EffectReserveCouponAsEffect(v *EffectReserveCoupon) Effect {
 // EffectRollbackAddedLoyaltyPointsAsEffect is a convenience function that returns EffectRollbackAddedLoyaltyPoints wrapped in Effect
 func EffectRollbackAddedLoyaltyPointsAsEffect(v *EffectRollbackAddedLoyaltyPoints) Effect {
 	return Effect{
+		EffectEntity:                     sharedEffectFields(v),
 		EffectRollbackAddedLoyaltyPoints: v,
 	}
 }
@@ -251,6 +279,7 @@ func EffectRollbackAddedLoyaltyPointsAsEffect(v *EffectRollbackAddedLoyaltyPoint
 // EffectRollbackCouponAsEffect is a convenience function that returns EffectRollbackCoupon wrapped in Effect
 func EffectRollbackCouponAsEffect(v *EffectRollbackCoupon) Effect {
 	return Effect{
+		EffectEntity:         sharedEffectFields(v),
 		EffectRollbackCoupon: v,
 	}
 }
@@ -258,6 +287,7 @@ func EffectRollbackCouponAsEffect(v *EffectRollbackCoupon) Effect {
 // EffectRollbackDeductedLoyaltyPointsAsEffect is a convenience function that returns EffectRollbackDeductedLoyaltyPoints wrapped in Effect
 func EffectRollbackDeductedLoyaltyPointsAsEffect(v *EffectRollbackDeductedLoyaltyPoints) Effect {
 	return Effect{
+		EffectEntity:                        sharedEffectFields(v),
 		EffectRollbackDeductedLoyaltyPoints: v,
 	}
 }
@@ -265,6 +295,7 @@ func EffectRollbackDeductedLoyaltyPointsAsEffect(v *EffectRollbackDeductedLoyalt
 // EffectRollbackDiscountAsEffect is a convenience function that returns EffectRollbackDiscount wrapped in Effect
 func EffectRollbackDiscountAsEffect(v *EffectRollbackDiscount) Effect {
 	return Effect{
+		EffectEntity:           sharedEffectFields(v),
 		EffectRollbackDiscount: v,
 	}
 }
@@ -272,6 +303,7 @@ func EffectRollbackDiscountAsEffect(v *EffectRollbackDiscount) Effect {
 // EffectRollbackIncreasedAchievementProgressAsEffect is a convenience function that returns EffectRollbackIncreasedAchievementProgress wrapped in Effect
 func EffectRollbackIncreasedAchievementProgressAsEffect(v *EffectRollbackIncreasedAchievementProgress) Effect {
 	return Effect{
+		EffectEntity: sharedEffectFields(v),
 		EffectRollbackIncreasedAchievementProgress: v,
 	}
 }
@@ -279,6 +311,7 @@ func EffectRollbackIncreasedAchievementProgressAsEffect(v *EffectRollbackIncreas
 // EffectRollbackIncreasedAchievementProgressPerItemAsEffect is a convenience function that returns EffectRollbackIncreasedAchievementProgressPerItem wrapped in Effect
 func EffectRollbackIncreasedAchievementProgressPerItemAsEffect(v *EffectRollbackIncreasedAchievementProgressPerItem) Effect {
 	return Effect{
+		EffectEntity: sharedEffectFields(v),
 		EffectRollbackIncreasedAchievementProgressPerItem: v,
 	}
 }
@@ -286,6 +319,7 @@ func EffectRollbackIncreasedAchievementProgressPerItemAsEffect(v *EffectRollback
 // EffectRollbackReferralAsEffect is a convenience function that returns EffectRollbackReferral wrapped in Effect
 func EffectRollbackReferralAsEffect(v *EffectRollbackReferral) Effect {
 	return Effect{
+		EffectEntity:           sharedEffectFields(v),
 		EffectRollbackReferral: v,
 	}
 }
@@ -293,6 +327,7 @@ func EffectRollbackReferralAsEffect(v *EffectRollbackReferral) Effect {
 // EffectRollbackTierBoostAsEffect is a convenience function that returns EffectRollbackTierBoost wrapped in Effect
 func EffectRollbackTierBoostAsEffect(v *EffectRollbackTierBoost) Effect {
 	return Effect{
+		EffectEntity:            sharedEffectFields(v),
 		EffectRollbackTierBoost: v,
 	}
 }
@@ -300,6 +335,7 @@ func EffectRollbackTierBoostAsEffect(v *EffectRollbackTierBoost) Effect {
 // EffectRollbackUseRewardAsEffect is a convenience function that returns EffectRollbackUseReward wrapped in Effect
 func EffectRollbackUseRewardAsEffect(v *EffectRollbackUseReward) Effect {
 	return Effect{
+		EffectEntity:            sharedEffectFields(v),
 		EffectRollbackUseReward: v,
 	}
 }
@@ -307,13 +343,15 @@ func EffectRollbackUseRewardAsEffect(v *EffectRollbackUseReward) Effect {
 // EffectSetAsEffect is a convenience function that returns EffectSet wrapped in Effect
 func EffectSetAsEffect(v *EffectSet) Effect {
 	return Effect{
-		EffectSet: v,
+		EffectEntity: sharedEffectFields(v),
+		EffectSet:    v,
 	}
 }
 
 // EffectSetDiscountAsEffect is a convenience function that returns EffectSetDiscount wrapped in Effect
 func EffectSetDiscountAsEffect(v *EffectSetDiscount) Effect {
 	return Effect{
+		EffectEntity:      sharedEffectFields(v),
 		EffectSetDiscount: v,
 	}
 }
@@ -321,6 +359,7 @@ func EffectSetDiscountAsEffect(v *EffectSetDiscount) Effect {
 // EffectSetDiscountPerAdditionalCostAsEffect is a convenience function that returns EffectSetDiscountPerAdditionalCost wrapped in Effect
 func EffectSetDiscountPerAdditionalCostAsEffect(v *EffectSetDiscountPerAdditionalCost) Effect {
 	return Effect{
+		EffectEntity:                       sharedEffectFields(v),
 		EffectSetDiscountPerAdditionalCost: v,
 	}
 }
@@ -328,6 +367,7 @@ func EffectSetDiscountPerAdditionalCostAsEffect(v *EffectSetDiscountPerAdditiona
 // EffectSetDiscountPerAdditionalCostPerItemAsEffect is a convenience function that returns EffectSetDiscountPerAdditionalCostPerItem wrapped in Effect
 func EffectSetDiscountPerAdditionalCostPerItemAsEffect(v *EffectSetDiscountPerAdditionalCostPerItem) Effect {
 	return Effect{
+		EffectEntity: sharedEffectFields(v),
 		EffectSetDiscountPerAdditionalCostPerItem: v,
 	}
 }
@@ -335,6 +375,7 @@ func EffectSetDiscountPerAdditionalCostPerItemAsEffect(v *EffectSetDiscountPerAd
 // EffectSetDiscountPerItemAsEffect is a convenience function that returns EffectSetDiscountPerItem wrapped in Effect
 func EffectSetDiscountPerItemAsEffect(v *EffectSetDiscountPerItem) Effect {
 	return Effect{
+		EffectEntity:             sharedEffectFields(v),
 		EffectSetDiscountPerItem: v,
 	}
 }
@@ -342,6 +383,7 @@ func EffectSetDiscountPerItemAsEffect(v *EffectSetDiscountPerItem) Effect {
 // EffectSetLoyaltyPointsExpiryDateAsEffect is a convenience function that returns EffectSetLoyaltyPointsExpiryDate wrapped in Effect
 func EffectSetLoyaltyPointsExpiryDateAsEffect(v *EffectSetLoyaltyPointsExpiryDate) Effect {
 	return Effect{
+		EffectEntity:                     sharedEffectFields(v),
 		EffectSetLoyaltyPointsExpiryDate: v,
 	}
 }
@@ -349,6 +391,7 @@ func EffectSetLoyaltyPointsExpiryDateAsEffect(v *EffectSetLoyaltyPointsExpiryDat
 // EffectShowBundleMetadataAsEffect is a convenience function that returns EffectShowBundleMetadata wrapped in Effect
 func EffectShowBundleMetadataAsEffect(v *EffectShowBundleMetadata) Effect {
 	return Effect{
+		EffectEntity:             sharedEffectFields(v),
 		EffectShowBundleMetadata: v,
 	}
 }
@@ -356,6 +399,7 @@ func EffectShowBundleMetadataAsEffect(v *EffectShowBundleMetadata) Effect {
 // EffectShowNotificationAsEffect is a convenience function that returns EffectShowNotification wrapped in Effect
 func EffectShowNotificationAsEffect(v *EffectShowNotification) Effect {
 	return Effect{
+		EffectEntity:           sharedEffectFields(v),
 		EffectShowNotification: v,
 	}
 }
@@ -363,6 +407,7 @@ func EffectShowNotificationAsEffect(v *EffectShowNotification) Effect {
 // EffectStartAchievementProgressAsEffect is a convenience function that returns EffectStartAchievementProgress wrapped in Effect
 func EffectStartAchievementProgressAsEffect(v *EffectStartAchievementProgress) Effect {
 	return Effect{
+		EffectEntity:                   sharedEffectFields(v),
 		EffectStartAchievementProgress: v,
 	}
 }
@@ -370,6 +415,7 @@ func EffectStartAchievementProgressAsEffect(v *EffectStartAchievementProgress) E
 // EffectUnlockRewardAsEffect is a convenience function that returns EffectUnlockReward wrapped in Effect
 func EffectUnlockRewardAsEffect(v *EffectUnlockReward) Effect {
 	return Effect{
+		EffectEntity:       sharedEffectFields(v),
 		EffectUnlockReward: v,
 	}
 }
@@ -377,6 +423,7 @@ func EffectUnlockRewardAsEffect(v *EffectUnlockReward) Effect {
 // EffectUseRewardAsEffect is a convenience function that returns EffectUseReward wrapped in Effect
 func EffectUseRewardAsEffect(v *EffectUseReward) Effect {
 	return Effect{
+		EffectEntity:    sharedEffectFields(v),
 		EffectUseReward: v,
 	}
 }
@@ -384,13 +431,9615 @@ func EffectUseRewardAsEffect(v *EffectUseReward) Effect {
 // EffectWillAwardGiveawayAsEffect is a convenience function that returns EffectWillAwardGiveaway wrapped in Effect
 func EffectWillAwardGiveawayAsEffect(v *EffectWillAwardGiveaway) Effect {
 	return Effect{
+		EffectEntity:            sharedEffectFields(v),
 		EffectWillAwardGiveaway: v,
+	}
+}
+
+// sharedEffectFields copies the fields that all Effect schemas share out of one of them.
+func sharedEffectFields(v interface{}) EffectEntity {
+	var shared EffectEntity
+	if data, err := json.Marshal(v); err == nil {
+		_ = json.Unmarshal(data, &shared)
+	}
+	return shared
+}
+
+// sharedFieldsFallback is read when none of the schemas is set, for example while the type of
+// the effect is unknown to this version.
+func (o *Effect) sharedFieldsFallback() *EffectEntity {
+	return &o.EffectEntity
+}
+
+// GetExperimentId returns ExperimentId of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetExperimentId() int64 {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetExperimentId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetExperimentId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetExperimentId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetExperimentId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetExperimentId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetExperimentId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetExperimentId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetExperimentId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetExperimentId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetExperimentId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetExperimentId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetExperimentId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetExperimentId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetExperimentId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetExperimentId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetExperimentId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetExperimentId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetExperimentId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetExperimentId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetExperimentId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetExperimentId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetExperimentId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetExperimentId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetExperimentId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetExperimentId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetExperimentId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetExperimentId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetExperimentId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetExperimentId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetExperimentId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetExperimentId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetExperimentId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetExperimentId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetExperimentId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetExperimentId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetExperimentId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetExperimentId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetExperimentId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetExperimentId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetExperimentId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetExperimentId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetExperimentId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetExperimentId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetExperimentId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetExperimentId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetExperimentId()
+	}
+	return o.sharedFieldsFallback().GetExperimentId()
+}
+
+// GetExperimentIdOk returns ExperimentId of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetExperimentIdOk() (*int64, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetExperimentIdOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetExperimentIdOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetExperimentIdOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetExperimentIdOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetExperimentIdOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetExperimentIdOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetExperimentIdOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetExperimentIdOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetExperimentIdOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetExperimentIdOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetExperimentIdOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetExperimentIdOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetExperimentIdOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetExperimentIdOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetExperimentIdOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetExperimentIdOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetExperimentIdOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetExperimentIdOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetExperimentIdOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetExperimentIdOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetExperimentIdOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetExperimentIdOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetExperimentIdOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetExperimentIdOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetExperimentIdOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetExperimentIdOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetExperimentIdOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetExperimentIdOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetExperimentIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetExperimentIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetExperimentIdOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetExperimentIdOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetExperimentIdOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetExperimentIdOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetExperimentIdOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetExperimentIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetExperimentIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetExperimentIdOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetExperimentIdOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetExperimentIdOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetExperimentIdOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetExperimentIdOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetExperimentIdOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetExperimentIdOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetExperimentIdOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetExperimentIdOk()
+	}
+	return o.sharedFieldsFallback().GetExperimentIdOk()
+}
+
+// HasExperimentId returns a boolean if ExperimentId of the actual instance has been set.
+func (o *Effect) HasExperimentId() bool {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.HasExperimentId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.HasExperimentId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.HasExperimentId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.HasExperimentId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.HasExperimentId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.HasExperimentId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.HasExperimentId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.HasExperimentId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.HasExperimentId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.HasExperimentId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.HasExperimentId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.HasExperimentId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.HasExperimentId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.HasExperimentId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.HasExperimentId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.HasExperimentId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.HasExperimentId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.HasExperimentId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.HasExperimentId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.HasExperimentId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.HasExperimentId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.HasExperimentId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.HasExperimentId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.HasExperimentId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.HasExperimentId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.HasExperimentId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.HasExperimentId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.HasExperimentId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.HasExperimentId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.HasExperimentId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.HasExperimentId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.HasExperimentId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.HasExperimentId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.HasExperimentId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.HasExperimentId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.HasExperimentId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.HasExperimentId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.HasExperimentId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.HasExperimentId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.HasExperimentId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.HasExperimentId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.HasExperimentId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.HasExperimentId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.HasExperimentId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.HasExperimentId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.HasExperimentId()
+	}
+	return o.sharedFieldsFallback().HasExperimentId()
+}
+
+// SetExperimentId sets ExperimentId on the actual instance and on the shared fields.
+func (o *Effect) SetExperimentId(v int64) {
+	o.sharedFieldsFallback().SetExperimentId(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetExperimentId(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetExperimentId(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetExperimentId(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetExperimentId(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetExperimentId(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetExperimentId(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetExperimentId(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetExperimentId(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetExperimentId(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetExperimentId(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetExperimentId(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetExperimentId(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetExperimentId(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetExperimentId(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetExperimentId(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetExperimentId(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetExperimentId(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetExperimentId(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetExperimentId(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetExperimentId(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetExperimentId(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetExperimentId(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetExperimentId(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetExperimentId(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetExperimentId(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetExperimentId(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetExperimentId(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetExperimentId(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetExperimentId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetExperimentId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetExperimentId(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetExperimentId(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetExperimentId(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetExperimentId(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetExperimentId(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetExperimentId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetExperimentId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetExperimentId(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetExperimentId(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetExperimentId(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetExperimentId(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetExperimentId(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetExperimentId(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetExperimentId(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetExperimentId(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetExperimentId(v)
+	}
+}
+
+// GetCampaignId returns CampaignId of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetCampaignId() int64 {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetCampaignId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetCampaignId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetCampaignId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetCampaignId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetCampaignId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetCampaignId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetCampaignId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetCampaignId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetCampaignId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetCampaignId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetCampaignId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetCampaignId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetCampaignId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetCampaignId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetCampaignId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetCampaignId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetCampaignId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetCampaignId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetCampaignId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetCampaignId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetCampaignId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetCampaignId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetCampaignId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetCampaignId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetCampaignId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetCampaignId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetCampaignId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetCampaignId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetCampaignId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetCampaignId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetCampaignId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetCampaignId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetCampaignId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetCampaignId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetCampaignId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetCampaignId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetCampaignId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetCampaignId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetCampaignId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetCampaignId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetCampaignId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetCampaignId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetCampaignId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetCampaignId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetCampaignId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetCampaignId()
+	}
+	return o.sharedFieldsFallback().GetCampaignId()
+}
+
+// GetCampaignIdOk returns CampaignId of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetCampaignIdOk() (*int64, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetCampaignIdOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetCampaignIdOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetCampaignIdOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetCampaignIdOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetCampaignIdOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetCampaignIdOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetCampaignIdOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetCampaignIdOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetCampaignIdOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetCampaignIdOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetCampaignIdOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetCampaignIdOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetCampaignIdOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetCampaignIdOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetCampaignIdOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetCampaignIdOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetCampaignIdOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetCampaignIdOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetCampaignIdOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetCampaignIdOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetCampaignIdOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetCampaignIdOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetCampaignIdOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetCampaignIdOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetCampaignIdOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetCampaignIdOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetCampaignIdOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetCampaignIdOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetCampaignIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetCampaignIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetCampaignIdOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetCampaignIdOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetCampaignIdOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetCampaignIdOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetCampaignIdOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetCampaignIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetCampaignIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetCampaignIdOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetCampaignIdOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetCampaignIdOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetCampaignIdOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetCampaignIdOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetCampaignIdOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetCampaignIdOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetCampaignIdOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetCampaignIdOk()
+	}
+	return o.sharedFieldsFallback().GetCampaignIdOk()
+}
+
+// SetCampaignId sets CampaignId on the actual instance and on the shared fields.
+func (o *Effect) SetCampaignId(v int64) {
+	o.sharedFieldsFallback().SetCampaignId(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetCampaignId(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetCampaignId(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetCampaignId(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetCampaignId(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetCampaignId(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetCampaignId(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetCampaignId(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetCampaignId(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetCampaignId(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetCampaignId(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetCampaignId(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetCampaignId(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetCampaignId(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetCampaignId(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetCampaignId(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetCampaignId(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetCampaignId(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetCampaignId(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetCampaignId(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetCampaignId(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetCampaignId(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetCampaignId(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetCampaignId(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetCampaignId(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetCampaignId(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetCampaignId(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetCampaignId(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetCampaignId(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetCampaignId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetCampaignId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetCampaignId(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetCampaignId(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetCampaignId(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetCampaignId(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetCampaignId(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetCampaignId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetCampaignId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetCampaignId(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetCampaignId(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetCampaignId(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetCampaignId(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetCampaignId(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetCampaignId(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetCampaignId(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetCampaignId(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetCampaignId(v)
+	}
+}
+
+// GetRulesetId returns RulesetId of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetRulesetId() int64 {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetRulesetId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetRulesetId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetRulesetId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetRulesetId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetRulesetId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetRulesetId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetRulesetId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetRulesetId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetRulesetId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetRulesetId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetRulesetId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetRulesetId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetRulesetId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetRulesetId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetRulesetId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetRulesetId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetRulesetId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetRulesetId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetRulesetId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetRulesetId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetRulesetId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetRulesetId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetRulesetId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetRulesetId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetRulesetId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetRulesetId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetRulesetId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetRulesetId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetRulesetId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetRulesetId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetRulesetId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetRulesetId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetRulesetId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetRulesetId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetRulesetId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetRulesetId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetRulesetId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetRulesetId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetRulesetId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetRulesetId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetRulesetId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetRulesetId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetRulesetId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetRulesetId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetRulesetId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetRulesetId()
+	}
+	return o.sharedFieldsFallback().GetRulesetId()
+}
+
+// GetRulesetIdOk returns RulesetId of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetRulesetIdOk() (*int64, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetRulesetIdOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetRulesetIdOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetRulesetIdOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetRulesetIdOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetRulesetIdOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetRulesetIdOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetRulesetIdOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetRulesetIdOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetRulesetIdOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetRulesetIdOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetRulesetIdOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetRulesetIdOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetRulesetIdOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetRulesetIdOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetRulesetIdOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetRulesetIdOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetRulesetIdOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetRulesetIdOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetRulesetIdOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetRulesetIdOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetRulesetIdOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetRulesetIdOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetRulesetIdOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetRulesetIdOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetRulesetIdOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetRulesetIdOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetRulesetIdOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetRulesetIdOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetRulesetIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetRulesetIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetRulesetIdOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetRulesetIdOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetRulesetIdOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetRulesetIdOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetRulesetIdOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetRulesetIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetRulesetIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetRulesetIdOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetRulesetIdOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetRulesetIdOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetRulesetIdOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetRulesetIdOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetRulesetIdOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetRulesetIdOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetRulesetIdOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetRulesetIdOk()
+	}
+	return o.sharedFieldsFallback().GetRulesetIdOk()
+}
+
+// SetRulesetId sets RulesetId on the actual instance and on the shared fields.
+func (o *Effect) SetRulesetId(v int64) {
+	o.sharedFieldsFallback().SetRulesetId(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetRulesetId(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetRulesetId(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetRulesetId(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetRulesetId(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetRulesetId(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetRulesetId(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetRulesetId(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetRulesetId(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetRulesetId(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetRulesetId(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetRulesetId(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetRulesetId(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetRulesetId(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetRulesetId(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetRulesetId(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetRulesetId(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetRulesetId(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetRulesetId(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetRulesetId(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetRulesetId(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetRulesetId(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetRulesetId(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetRulesetId(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetRulesetId(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetRulesetId(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetRulesetId(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetRulesetId(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetRulesetId(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetRulesetId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetRulesetId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetRulesetId(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetRulesetId(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetRulesetId(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetRulesetId(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetRulesetId(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetRulesetId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetRulesetId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetRulesetId(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetRulesetId(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetRulesetId(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetRulesetId(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetRulesetId(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetRulesetId(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetRulesetId(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetRulesetId(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetRulesetId(v)
+	}
+}
+
+// GetRuleIndex returns RuleIndex of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetRuleIndex() int64 {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetRuleIndex()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetRuleIndex()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetRuleIndex()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetRuleIndex()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetRuleIndex()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetRuleIndex()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetRuleIndex()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetRuleIndex()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetRuleIndex()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetRuleIndex()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetRuleIndex()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetRuleIndex()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetRuleIndex()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetRuleIndex()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetRuleIndex()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetRuleIndex()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetRuleIndex()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetRuleIndex()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetRuleIndex()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetRuleIndex()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetRuleIndex()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetRuleIndex()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetRuleIndex()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetRuleIndex()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetRuleIndex()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetRuleIndex()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetRuleIndex()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetRuleIndex()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetRuleIndex()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetRuleIndex()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetRuleIndex()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetRuleIndex()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetRuleIndex()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetRuleIndex()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetRuleIndex()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetRuleIndex()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetRuleIndex()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetRuleIndex()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetRuleIndex()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetRuleIndex()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetRuleIndex()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetRuleIndex()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetRuleIndex()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetRuleIndex()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetRuleIndex()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetRuleIndex()
+	}
+	return o.sharedFieldsFallback().GetRuleIndex()
+}
+
+// GetRuleIndexOk returns RuleIndex of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetRuleIndexOk() (*int64, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetRuleIndexOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetRuleIndexOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetRuleIndexOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetRuleIndexOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetRuleIndexOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetRuleIndexOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetRuleIndexOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetRuleIndexOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetRuleIndexOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetRuleIndexOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetRuleIndexOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetRuleIndexOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetRuleIndexOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetRuleIndexOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetRuleIndexOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetRuleIndexOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetRuleIndexOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetRuleIndexOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetRuleIndexOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetRuleIndexOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetRuleIndexOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetRuleIndexOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetRuleIndexOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetRuleIndexOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetRuleIndexOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetRuleIndexOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetRuleIndexOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetRuleIndexOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetRuleIndexOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetRuleIndexOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetRuleIndexOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetRuleIndexOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetRuleIndexOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetRuleIndexOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetRuleIndexOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetRuleIndexOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetRuleIndexOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetRuleIndexOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetRuleIndexOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetRuleIndexOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetRuleIndexOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetRuleIndexOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetRuleIndexOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetRuleIndexOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetRuleIndexOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetRuleIndexOk()
+	}
+	return o.sharedFieldsFallback().GetRuleIndexOk()
+}
+
+// SetRuleIndex sets RuleIndex on the actual instance and on the shared fields.
+func (o *Effect) SetRuleIndex(v int64) {
+	o.sharedFieldsFallback().SetRuleIndex(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetRuleIndex(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetRuleIndex(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetRuleIndex(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetRuleIndex(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetRuleIndex(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetRuleIndex(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetRuleIndex(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetRuleIndex(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetRuleIndex(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetRuleIndex(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetRuleIndex(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetRuleIndex(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetRuleIndex(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetRuleIndex(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetRuleIndex(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetRuleIndex(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetRuleIndex(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetRuleIndex(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetRuleIndex(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetRuleIndex(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetRuleIndex(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetRuleIndex(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetRuleIndex(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetRuleIndex(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetRuleIndex(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetRuleIndex(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetRuleIndex(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetRuleIndex(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetRuleIndex(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetRuleIndex(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetRuleIndex(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetRuleIndex(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetRuleIndex(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetRuleIndex(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetRuleIndex(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetRuleIndex(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetRuleIndex(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetRuleIndex(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetRuleIndex(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetRuleIndex(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetRuleIndex(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetRuleIndex(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetRuleIndex(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetRuleIndex(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetRuleIndex(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetRuleIndex(v)
+	}
+}
+
+// GetRuleName returns RuleName of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetRuleName() string {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetRuleName()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetRuleName()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetRuleName()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetRuleName()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetRuleName()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetRuleName()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetRuleName()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetRuleName()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetRuleName()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetRuleName()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetRuleName()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetRuleName()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetRuleName()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetRuleName()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetRuleName()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetRuleName()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetRuleName()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetRuleName()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetRuleName()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetRuleName()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetRuleName()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetRuleName()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetRuleName()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetRuleName()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetRuleName()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetRuleName()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetRuleName()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetRuleName()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetRuleName()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetRuleName()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetRuleName()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetRuleName()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetRuleName()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetRuleName()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetRuleName()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetRuleName()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetRuleName()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetRuleName()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetRuleName()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetRuleName()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetRuleName()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetRuleName()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetRuleName()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetRuleName()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetRuleName()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetRuleName()
+	}
+	return o.sharedFieldsFallback().GetRuleName()
+}
+
+// GetRuleNameOk returns RuleName of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetRuleNameOk() (*string, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetRuleNameOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetRuleNameOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetRuleNameOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetRuleNameOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetRuleNameOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetRuleNameOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetRuleNameOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetRuleNameOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetRuleNameOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetRuleNameOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetRuleNameOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetRuleNameOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetRuleNameOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetRuleNameOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetRuleNameOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetRuleNameOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetRuleNameOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetRuleNameOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetRuleNameOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetRuleNameOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetRuleNameOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetRuleNameOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetRuleNameOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetRuleNameOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetRuleNameOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetRuleNameOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetRuleNameOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetRuleNameOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetRuleNameOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetRuleNameOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetRuleNameOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetRuleNameOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetRuleNameOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetRuleNameOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetRuleNameOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetRuleNameOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetRuleNameOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetRuleNameOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetRuleNameOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetRuleNameOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetRuleNameOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetRuleNameOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetRuleNameOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetRuleNameOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetRuleNameOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetRuleNameOk()
+	}
+	return o.sharedFieldsFallback().GetRuleNameOk()
+}
+
+// SetRuleName sets RuleName on the actual instance and on the shared fields.
+func (o *Effect) SetRuleName(v string) {
+	o.sharedFieldsFallback().SetRuleName(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetRuleName(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetRuleName(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetRuleName(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetRuleName(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetRuleName(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetRuleName(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetRuleName(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetRuleName(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetRuleName(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetRuleName(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetRuleName(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetRuleName(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetRuleName(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetRuleName(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetRuleName(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetRuleName(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetRuleName(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetRuleName(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetRuleName(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetRuleName(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetRuleName(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetRuleName(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetRuleName(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetRuleName(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetRuleName(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetRuleName(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetRuleName(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetRuleName(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetRuleName(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetRuleName(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetRuleName(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetRuleName(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetRuleName(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetRuleName(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetRuleName(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetRuleName(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetRuleName(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetRuleName(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetRuleName(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetRuleName(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetRuleName(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetRuleName(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetRuleName(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetRuleName(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetRuleName(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetRuleName(v)
+	}
+}
+
+// GetEffectType returns EffectType of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetEffectType() string {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetEffectType()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetEffectType()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetEffectType()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetEffectType()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetEffectType()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetEffectType()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetEffectType()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetEffectType()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetEffectType()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetEffectType()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetEffectType()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetEffectType()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetEffectType()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetEffectType()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetEffectType()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetEffectType()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetEffectType()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetEffectType()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetEffectType()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetEffectType()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetEffectType()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetEffectType()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetEffectType()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetEffectType()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetEffectType()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetEffectType()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetEffectType()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetEffectType()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetEffectType()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetEffectType()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetEffectType()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetEffectType()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetEffectType()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetEffectType()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetEffectType()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetEffectType()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetEffectType()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetEffectType()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetEffectType()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetEffectType()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetEffectType()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetEffectType()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetEffectType()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetEffectType()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetEffectType()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetEffectType()
+	}
+	return o.sharedFieldsFallback().GetEffectType()
+}
+
+// GetEffectTypeOk returns EffectType of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetEffectTypeOk() (*string, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetEffectTypeOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetEffectTypeOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetEffectTypeOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetEffectTypeOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetEffectTypeOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetEffectTypeOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetEffectTypeOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetEffectTypeOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetEffectTypeOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetEffectTypeOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetEffectTypeOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetEffectTypeOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetEffectTypeOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetEffectTypeOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetEffectTypeOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetEffectTypeOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetEffectTypeOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetEffectTypeOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetEffectTypeOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetEffectTypeOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetEffectTypeOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetEffectTypeOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetEffectTypeOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetEffectTypeOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetEffectTypeOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetEffectTypeOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetEffectTypeOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetEffectTypeOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetEffectTypeOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetEffectTypeOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetEffectTypeOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetEffectTypeOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetEffectTypeOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetEffectTypeOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetEffectTypeOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetEffectTypeOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetEffectTypeOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetEffectTypeOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetEffectTypeOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetEffectTypeOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetEffectTypeOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetEffectTypeOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetEffectTypeOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetEffectTypeOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetEffectTypeOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetEffectTypeOk()
+	}
+	return o.sharedFieldsFallback().GetEffectTypeOk()
+}
+
+// SetEffectType sets EffectType on the actual instance and on the shared fields.
+func (o *Effect) SetEffectType(v string) {
+	o.sharedFieldsFallback().SetEffectType(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetEffectType(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetEffectType(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetEffectType(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetEffectType(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetEffectType(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetEffectType(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetEffectType(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetEffectType(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetEffectType(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetEffectType(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetEffectType(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetEffectType(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetEffectType(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetEffectType(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetEffectType(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetEffectType(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetEffectType(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetEffectType(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetEffectType(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetEffectType(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetEffectType(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetEffectType(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetEffectType(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetEffectType(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetEffectType(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetEffectType(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetEffectType(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetEffectType(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetEffectType(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetEffectType(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetEffectType(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetEffectType(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetEffectType(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetEffectType(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetEffectType(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetEffectType(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetEffectType(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetEffectType(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetEffectType(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetEffectType(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetEffectType(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetEffectType(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetEffectType(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetEffectType(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetEffectType(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetEffectType(v)
+	}
+}
+
+// GetTriggeredByCoupon returns TriggeredByCoupon of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetTriggeredByCoupon() int64 {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetTriggeredByCoupon()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetTriggeredByCoupon()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetTriggeredByCoupon()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetTriggeredByCoupon()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetTriggeredByCoupon()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetTriggeredByCoupon()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetTriggeredByCoupon()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetTriggeredByCoupon()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetTriggeredByCoupon()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetTriggeredByCoupon()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetTriggeredByCoupon()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetTriggeredByCoupon()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetTriggeredByCoupon()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetTriggeredByCoupon()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetTriggeredByCoupon()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetTriggeredByCoupon()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetTriggeredByCoupon()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetTriggeredByCoupon()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetTriggeredByCoupon()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetTriggeredByCoupon()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetTriggeredByCoupon()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetTriggeredByCoupon()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetTriggeredByCoupon()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetTriggeredByCoupon()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetTriggeredByCoupon()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetTriggeredByCoupon()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetTriggeredByCoupon()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetTriggeredByCoupon()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetTriggeredByCoupon()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetTriggeredByCoupon()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetTriggeredByCoupon()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetTriggeredByCoupon()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetTriggeredByCoupon()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetTriggeredByCoupon()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetTriggeredByCoupon()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetTriggeredByCoupon()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetTriggeredByCoupon()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetTriggeredByCoupon()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetTriggeredByCoupon()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetTriggeredByCoupon()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetTriggeredByCoupon()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetTriggeredByCoupon()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetTriggeredByCoupon()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetTriggeredByCoupon()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetTriggeredByCoupon()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetTriggeredByCoupon()
+	}
+	return o.sharedFieldsFallback().GetTriggeredByCoupon()
+}
+
+// GetTriggeredByCouponOk returns TriggeredByCoupon of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetTriggeredByCouponOk() (*int64, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetTriggeredByCouponOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetTriggeredByCouponOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetTriggeredByCouponOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetTriggeredByCouponOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetTriggeredByCouponOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetTriggeredByCouponOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetTriggeredByCouponOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetTriggeredByCouponOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetTriggeredByCouponOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetTriggeredByCouponOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetTriggeredByCouponOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetTriggeredByCouponOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetTriggeredByCouponOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetTriggeredByCouponOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetTriggeredByCouponOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetTriggeredByCouponOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetTriggeredByCouponOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetTriggeredByCouponOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetTriggeredByCouponOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetTriggeredByCouponOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetTriggeredByCouponOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetTriggeredByCouponOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetTriggeredByCouponOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetTriggeredByCouponOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetTriggeredByCouponOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetTriggeredByCouponOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetTriggeredByCouponOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetTriggeredByCouponOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetTriggeredByCouponOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetTriggeredByCouponOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetTriggeredByCouponOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetTriggeredByCouponOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetTriggeredByCouponOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetTriggeredByCouponOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetTriggeredByCouponOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetTriggeredByCouponOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetTriggeredByCouponOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetTriggeredByCouponOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetTriggeredByCouponOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetTriggeredByCouponOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetTriggeredByCouponOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetTriggeredByCouponOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetTriggeredByCouponOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetTriggeredByCouponOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetTriggeredByCouponOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetTriggeredByCouponOk()
+	}
+	return o.sharedFieldsFallback().GetTriggeredByCouponOk()
+}
+
+// HasTriggeredByCoupon returns a boolean if TriggeredByCoupon of the actual instance has been set.
+func (o *Effect) HasTriggeredByCoupon() bool {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.HasTriggeredByCoupon()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.HasTriggeredByCoupon()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.HasTriggeredByCoupon()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.HasTriggeredByCoupon()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.HasTriggeredByCoupon()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.HasTriggeredByCoupon()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.HasTriggeredByCoupon()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.HasTriggeredByCoupon()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.HasTriggeredByCoupon()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.HasTriggeredByCoupon()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.HasTriggeredByCoupon()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.HasTriggeredByCoupon()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.HasTriggeredByCoupon()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.HasTriggeredByCoupon()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.HasTriggeredByCoupon()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.HasTriggeredByCoupon()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.HasTriggeredByCoupon()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.HasTriggeredByCoupon()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.HasTriggeredByCoupon()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.HasTriggeredByCoupon()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.HasTriggeredByCoupon()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.HasTriggeredByCoupon()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.HasTriggeredByCoupon()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.HasTriggeredByCoupon()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.HasTriggeredByCoupon()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.HasTriggeredByCoupon()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.HasTriggeredByCoupon()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.HasTriggeredByCoupon()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.HasTriggeredByCoupon()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.HasTriggeredByCoupon()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.HasTriggeredByCoupon()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.HasTriggeredByCoupon()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.HasTriggeredByCoupon()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.HasTriggeredByCoupon()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.HasTriggeredByCoupon()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.HasTriggeredByCoupon()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.HasTriggeredByCoupon()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.HasTriggeredByCoupon()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.HasTriggeredByCoupon()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.HasTriggeredByCoupon()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.HasTriggeredByCoupon()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.HasTriggeredByCoupon()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.HasTriggeredByCoupon()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.HasTriggeredByCoupon()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.HasTriggeredByCoupon()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.HasTriggeredByCoupon()
+	}
+	return o.sharedFieldsFallback().HasTriggeredByCoupon()
+}
+
+// SetTriggeredByCoupon sets TriggeredByCoupon on the actual instance and on the shared fields.
+func (o *Effect) SetTriggeredByCoupon(v int64) {
+	o.sharedFieldsFallback().SetTriggeredByCoupon(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetTriggeredByCoupon(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetTriggeredByCoupon(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetTriggeredByCoupon(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetTriggeredByCoupon(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetTriggeredByCoupon(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetTriggeredByCoupon(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetTriggeredByCoupon(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetTriggeredByCoupon(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetTriggeredByCoupon(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetTriggeredByCoupon(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetTriggeredByCoupon(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetTriggeredByCoupon(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetTriggeredByCoupon(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetTriggeredByCoupon(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetTriggeredByCoupon(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetTriggeredByCoupon(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetTriggeredByCoupon(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetTriggeredByCoupon(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetTriggeredByCoupon(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetTriggeredByCoupon(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetTriggeredByCoupon(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetTriggeredByCoupon(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetTriggeredByCoupon(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetTriggeredByCoupon(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetTriggeredByCoupon(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetTriggeredByCoupon(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetTriggeredByCoupon(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetTriggeredByCoupon(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetTriggeredByCoupon(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetTriggeredByCoupon(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetTriggeredByCoupon(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetTriggeredByCoupon(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetTriggeredByCoupon(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetTriggeredByCoupon(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetTriggeredByCoupon(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetTriggeredByCoupon(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetTriggeredByCoupon(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetTriggeredByCoupon(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetTriggeredByCoupon(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetTriggeredByCoupon(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetTriggeredByCoupon(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetTriggeredByCoupon(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetTriggeredByCoupon(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetTriggeredByCoupon(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetTriggeredByCoupon(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetTriggeredByCoupon(v)
+	}
+}
+
+// GetTriggeredForCatalogItem returns TriggeredForCatalogItem of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetTriggeredForCatalogItem() int64 {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetTriggeredForCatalogItem()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetTriggeredForCatalogItem()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetTriggeredForCatalogItem()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetTriggeredForCatalogItem()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetTriggeredForCatalogItem()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetTriggeredForCatalogItem()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetTriggeredForCatalogItem()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetTriggeredForCatalogItem()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetTriggeredForCatalogItem()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetTriggeredForCatalogItem()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetTriggeredForCatalogItem()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetTriggeredForCatalogItem()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetTriggeredForCatalogItem()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetTriggeredForCatalogItem()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetTriggeredForCatalogItem()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetTriggeredForCatalogItem()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetTriggeredForCatalogItem()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetTriggeredForCatalogItem()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetTriggeredForCatalogItem()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetTriggeredForCatalogItem()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetTriggeredForCatalogItem()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetTriggeredForCatalogItem()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetTriggeredForCatalogItem()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetTriggeredForCatalogItem()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetTriggeredForCatalogItem()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetTriggeredForCatalogItem()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetTriggeredForCatalogItem()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetTriggeredForCatalogItem()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetTriggeredForCatalogItem()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetTriggeredForCatalogItem()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetTriggeredForCatalogItem()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetTriggeredForCatalogItem()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetTriggeredForCatalogItem()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetTriggeredForCatalogItem()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetTriggeredForCatalogItem()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetTriggeredForCatalogItem()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetTriggeredForCatalogItem()
+	}
+	return o.sharedFieldsFallback().GetTriggeredForCatalogItem()
+}
+
+// GetTriggeredForCatalogItemOk returns TriggeredForCatalogItem of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetTriggeredForCatalogItemOk() (*int64, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetTriggeredForCatalogItemOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetTriggeredForCatalogItemOk()
+	}
+	return o.sharedFieldsFallback().GetTriggeredForCatalogItemOk()
+}
+
+// HasTriggeredForCatalogItem returns a boolean if TriggeredForCatalogItem of the actual instance has been set.
+func (o *Effect) HasTriggeredForCatalogItem() bool {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.HasTriggeredForCatalogItem()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.HasTriggeredForCatalogItem()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.HasTriggeredForCatalogItem()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.HasTriggeredForCatalogItem()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.HasTriggeredForCatalogItem()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.HasTriggeredForCatalogItem()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.HasTriggeredForCatalogItem()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.HasTriggeredForCatalogItem()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.HasTriggeredForCatalogItem()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.HasTriggeredForCatalogItem()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.HasTriggeredForCatalogItem()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.HasTriggeredForCatalogItem()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.HasTriggeredForCatalogItem()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.HasTriggeredForCatalogItem()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.HasTriggeredForCatalogItem()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.HasTriggeredForCatalogItem()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.HasTriggeredForCatalogItem()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.HasTriggeredForCatalogItem()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.HasTriggeredForCatalogItem()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.HasTriggeredForCatalogItem()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.HasTriggeredForCatalogItem()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.HasTriggeredForCatalogItem()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.HasTriggeredForCatalogItem()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.HasTriggeredForCatalogItem()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.HasTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.HasTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.HasTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.HasTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.HasTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.HasTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.HasTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.HasTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.HasTriggeredForCatalogItem()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.HasTriggeredForCatalogItem()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.HasTriggeredForCatalogItem()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.HasTriggeredForCatalogItem()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.HasTriggeredForCatalogItem()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.HasTriggeredForCatalogItem()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.HasTriggeredForCatalogItem()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.HasTriggeredForCatalogItem()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.HasTriggeredForCatalogItem()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.HasTriggeredForCatalogItem()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.HasTriggeredForCatalogItem()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.HasTriggeredForCatalogItem()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.HasTriggeredForCatalogItem()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.HasTriggeredForCatalogItem()
+	}
+	return o.sharedFieldsFallback().HasTriggeredForCatalogItem()
+}
+
+// SetTriggeredForCatalogItem sets TriggeredForCatalogItem on the actual instance and on the shared fields.
+func (o *Effect) SetTriggeredForCatalogItem(v int64) {
+	o.sharedFieldsFallback().SetTriggeredForCatalogItem(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetTriggeredForCatalogItem(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetTriggeredForCatalogItem(v)
+	}
+}
+
+// GetConditionIndex returns ConditionIndex of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetConditionIndex() int64 {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetConditionIndex()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetConditionIndex()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetConditionIndex()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetConditionIndex()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetConditionIndex()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetConditionIndex()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetConditionIndex()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetConditionIndex()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetConditionIndex()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetConditionIndex()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetConditionIndex()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetConditionIndex()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetConditionIndex()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetConditionIndex()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetConditionIndex()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetConditionIndex()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetConditionIndex()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetConditionIndex()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetConditionIndex()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetConditionIndex()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetConditionIndex()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetConditionIndex()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetConditionIndex()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetConditionIndex()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetConditionIndex()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetConditionIndex()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetConditionIndex()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetConditionIndex()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetConditionIndex()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetConditionIndex()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetConditionIndex()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetConditionIndex()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetConditionIndex()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetConditionIndex()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetConditionIndex()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetConditionIndex()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetConditionIndex()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetConditionIndex()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetConditionIndex()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetConditionIndex()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetConditionIndex()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetConditionIndex()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetConditionIndex()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetConditionIndex()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetConditionIndex()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetConditionIndex()
+	}
+	return o.sharedFieldsFallback().GetConditionIndex()
+}
+
+// GetConditionIndexOk returns ConditionIndex of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetConditionIndexOk() (*int64, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetConditionIndexOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetConditionIndexOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetConditionIndexOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetConditionIndexOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetConditionIndexOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetConditionIndexOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetConditionIndexOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetConditionIndexOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetConditionIndexOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetConditionIndexOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetConditionIndexOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetConditionIndexOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetConditionIndexOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetConditionIndexOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetConditionIndexOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetConditionIndexOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetConditionIndexOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetConditionIndexOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetConditionIndexOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetConditionIndexOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetConditionIndexOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetConditionIndexOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetConditionIndexOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetConditionIndexOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetConditionIndexOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetConditionIndexOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetConditionIndexOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetConditionIndexOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetConditionIndexOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetConditionIndexOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetConditionIndexOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetConditionIndexOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetConditionIndexOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetConditionIndexOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetConditionIndexOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetConditionIndexOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetConditionIndexOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetConditionIndexOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetConditionIndexOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetConditionIndexOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetConditionIndexOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetConditionIndexOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetConditionIndexOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetConditionIndexOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetConditionIndexOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetConditionIndexOk()
+	}
+	return o.sharedFieldsFallback().GetConditionIndexOk()
+}
+
+// HasConditionIndex returns a boolean if ConditionIndex of the actual instance has been set.
+func (o *Effect) HasConditionIndex() bool {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.HasConditionIndex()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.HasConditionIndex()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.HasConditionIndex()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.HasConditionIndex()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.HasConditionIndex()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.HasConditionIndex()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.HasConditionIndex()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.HasConditionIndex()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.HasConditionIndex()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.HasConditionIndex()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.HasConditionIndex()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.HasConditionIndex()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.HasConditionIndex()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.HasConditionIndex()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.HasConditionIndex()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.HasConditionIndex()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.HasConditionIndex()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.HasConditionIndex()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.HasConditionIndex()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.HasConditionIndex()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.HasConditionIndex()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.HasConditionIndex()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.HasConditionIndex()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.HasConditionIndex()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.HasConditionIndex()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.HasConditionIndex()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.HasConditionIndex()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.HasConditionIndex()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.HasConditionIndex()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.HasConditionIndex()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.HasConditionIndex()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.HasConditionIndex()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.HasConditionIndex()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.HasConditionIndex()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.HasConditionIndex()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.HasConditionIndex()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.HasConditionIndex()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.HasConditionIndex()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.HasConditionIndex()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.HasConditionIndex()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.HasConditionIndex()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.HasConditionIndex()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.HasConditionIndex()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.HasConditionIndex()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.HasConditionIndex()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.HasConditionIndex()
+	}
+	return o.sharedFieldsFallback().HasConditionIndex()
+}
+
+// SetConditionIndex sets ConditionIndex on the actual instance and on the shared fields.
+func (o *Effect) SetConditionIndex(v int64) {
+	o.sharedFieldsFallback().SetConditionIndex(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetConditionIndex(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetConditionIndex(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetConditionIndex(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetConditionIndex(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetConditionIndex(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetConditionIndex(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetConditionIndex(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetConditionIndex(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetConditionIndex(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetConditionIndex(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetConditionIndex(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetConditionIndex(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetConditionIndex(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetConditionIndex(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetConditionIndex(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetConditionIndex(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetConditionIndex(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetConditionIndex(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetConditionIndex(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetConditionIndex(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetConditionIndex(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetConditionIndex(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetConditionIndex(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetConditionIndex(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetConditionIndex(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetConditionIndex(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetConditionIndex(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetConditionIndex(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetConditionIndex(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetConditionIndex(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetConditionIndex(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetConditionIndex(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetConditionIndex(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetConditionIndex(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetConditionIndex(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetConditionIndex(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetConditionIndex(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetConditionIndex(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetConditionIndex(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetConditionIndex(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetConditionIndex(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetConditionIndex(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetConditionIndex(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetConditionIndex(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetConditionIndex(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetConditionIndex(v)
+	}
+}
+
+// GetEvaluationGroupID returns EvaluationGroupID of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetEvaluationGroupID() int64 {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetEvaluationGroupID()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetEvaluationGroupID()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetEvaluationGroupID()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetEvaluationGroupID()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetEvaluationGroupID()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetEvaluationGroupID()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetEvaluationGroupID()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetEvaluationGroupID()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetEvaluationGroupID()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetEvaluationGroupID()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetEvaluationGroupID()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetEvaluationGroupID()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetEvaluationGroupID()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetEvaluationGroupID()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetEvaluationGroupID()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetEvaluationGroupID()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetEvaluationGroupID()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetEvaluationGroupID()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetEvaluationGroupID()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetEvaluationGroupID()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetEvaluationGroupID()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetEvaluationGroupID()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetEvaluationGroupID()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetEvaluationGroupID()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetEvaluationGroupID()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetEvaluationGroupID()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetEvaluationGroupID()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetEvaluationGroupID()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetEvaluationGroupID()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetEvaluationGroupID()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetEvaluationGroupID()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetEvaluationGroupID()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetEvaluationGroupID()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetEvaluationGroupID()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetEvaluationGroupID()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetEvaluationGroupID()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetEvaluationGroupID()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetEvaluationGroupID()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetEvaluationGroupID()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetEvaluationGroupID()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetEvaluationGroupID()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetEvaluationGroupID()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetEvaluationGroupID()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetEvaluationGroupID()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetEvaluationGroupID()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetEvaluationGroupID()
+	}
+	return o.sharedFieldsFallback().GetEvaluationGroupID()
+}
+
+// GetEvaluationGroupIDOk returns EvaluationGroupID of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetEvaluationGroupIDOk() (*int64, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetEvaluationGroupIDOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetEvaluationGroupIDOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetEvaluationGroupIDOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetEvaluationGroupIDOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetEvaluationGroupIDOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetEvaluationGroupIDOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetEvaluationGroupIDOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetEvaluationGroupIDOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetEvaluationGroupIDOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetEvaluationGroupIDOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetEvaluationGroupIDOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetEvaluationGroupIDOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetEvaluationGroupIDOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetEvaluationGroupIDOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetEvaluationGroupIDOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetEvaluationGroupIDOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetEvaluationGroupIDOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetEvaluationGroupIDOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetEvaluationGroupIDOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetEvaluationGroupIDOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetEvaluationGroupIDOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetEvaluationGroupIDOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetEvaluationGroupIDOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetEvaluationGroupIDOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetEvaluationGroupIDOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetEvaluationGroupIDOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetEvaluationGroupIDOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetEvaluationGroupIDOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetEvaluationGroupIDOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetEvaluationGroupIDOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetEvaluationGroupIDOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetEvaluationGroupIDOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetEvaluationGroupIDOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetEvaluationGroupIDOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetEvaluationGroupIDOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetEvaluationGroupIDOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetEvaluationGroupIDOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetEvaluationGroupIDOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetEvaluationGroupIDOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetEvaluationGroupIDOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetEvaluationGroupIDOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetEvaluationGroupIDOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetEvaluationGroupIDOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetEvaluationGroupIDOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetEvaluationGroupIDOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetEvaluationGroupIDOk()
+	}
+	return o.sharedFieldsFallback().GetEvaluationGroupIDOk()
+}
+
+// HasEvaluationGroupID returns a boolean if EvaluationGroupID of the actual instance has been set.
+func (o *Effect) HasEvaluationGroupID() bool {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.HasEvaluationGroupID()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.HasEvaluationGroupID()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.HasEvaluationGroupID()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.HasEvaluationGroupID()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.HasEvaluationGroupID()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.HasEvaluationGroupID()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.HasEvaluationGroupID()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.HasEvaluationGroupID()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.HasEvaluationGroupID()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.HasEvaluationGroupID()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.HasEvaluationGroupID()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.HasEvaluationGroupID()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.HasEvaluationGroupID()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.HasEvaluationGroupID()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.HasEvaluationGroupID()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.HasEvaluationGroupID()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.HasEvaluationGroupID()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.HasEvaluationGroupID()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.HasEvaluationGroupID()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.HasEvaluationGroupID()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.HasEvaluationGroupID()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.HasEvaluationGroupID()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.HasEvaluationGroupID()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.HasEvaluationGroupID()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.HasEvaluationGroupID()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.HasEvaluationGroupID()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.HasEvaluationGroupID()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.HasEvaluationGroupID()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.HasEvaluationGroupID()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.HasEvaluationGroupID()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.HasEvaluationGroupID()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.HasEvaluationGroupID()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.HasEvaluationGroupID()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.HasEvaluationGroupID()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.HasEvaluationGroupID()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.HasEvaluationGroupID()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.HasEvaluationGroupID()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.HasEvaluationGroupID()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.HasEvaluationGroupID()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.HasEvaluationGroupID()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.HasEvaluationGroupID()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.HasEvaluationGroupID()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.HasEvaluationGroupID()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.HasEvaluationGroupID()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.HasEvaluationGroupID()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.HasEvaluationGroupID()
+	}
+	return o.sharedFieldsFallback().HasEvaluationGroupID()
+}
+
+// SetEvaluationGroupID sets EvaluationGroupID on the actual instance and on the shared fields.
+func (o *Effect) SetEvaluationGroupID(v int64) {
+	o.sharedFieldsFallback().SetEvaluationGroupID(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetEvaluationGroupID(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetEvaluationGroupID(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetEvaluationGroupID(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetEvaluationGroupID(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetEvaluationGroupID(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetEvaluationGroupID(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetEvaluationGroupID(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetEvaluationGroupID(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetEvaluationGroupID(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetEvaluationGroupID(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetEvaluationGroupID(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetEvaluationGroupID(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetEvaluationGroupID(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetEvaluationGroupID(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetEvaluationGroupID(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetEvaluationGroupID(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetEvaluationGroupID(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetEvaluationGroupID(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetEvaluationGroupID(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetEvaluationGroupID(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetEvaluationGroupID(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetEvaluationGroupID(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetEvaluationGroupID(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetEvaluationGroupID(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetEvaluationGroupID(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetEvaluationGroupID(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetEvaluationGroupID(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetEvaluationGroupID(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetEvaluationGroupID(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetEvaluationGroupID(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetEvaluationGroupID(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetEvaluationGroupID(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetEvaluationGroupID(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetEvaluationGroupID(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetEvaluationGroupID(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetEvaluationGroupID(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetEvaluationGroupID(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetEvaluationGroupID(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetEvaluationGroupID(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetEvaluationGroupID(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetEvaluationGroupID(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetEvaluationGroupID(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetEvaluationGroupID(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetEvaluationGroupID(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetEvaluationGroupID(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetEvaluationGroupID(v)
+	}
+}
+
+// GetEvaluationGroupMode returns EvaluationGroupMode of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetEvaluationGroupMode() string {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetEvaluationGroupMode()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetEvaluationGroupMode()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetEvaluationGroupMode()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetEvaluationGroupMode()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetEvaluationGroupMode()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetEvaluationGroupMode()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetEvaluationGroupMode()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetEvaluationGroupMode()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetEvaluationGroupMode()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetEvaluationGroupMode()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetEvaluationGroupMode()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetEvaluationGroupMode()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetEvaluationGroupMode()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetEvaluationGroupMode()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetEvaluationGroupMode()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetEvaluationGroupMode()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetEvaluationGroupMode()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetEvaluationGroupMode()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetEvaluationGroupMode()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetEvaluationGroupMode()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetEvaluationGroupMode()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetEvaluationGroupMode()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetEvaluationGroupMode()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetEvaluationGroupMode()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetEvaluationGroupMode()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetEvaluationGroupMode()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetEvaluationGroupMode()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetEvaluationGroupMode()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetEvaluationGroupMode()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetEvaluationGroupMode()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetEvaluationGroupMode()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetEvaluationGroupMode()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetEvaluationGroupMode()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetEvaluationGroupMode()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetEvaluationGroupMode()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetEvaluationGroupMode()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetEvaluationGroupMode()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetEvaluationGroupMode()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetEvaluationGroupMode()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetEvaluationGroupMode()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetEvaluationGroupMode()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetEvaluationGroupMode()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetEvaluationGroupMode()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetEvaluationGroupMode()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetEvaluationGroupMode()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetEvaluationGroupMode()
+	}
+	return o.sharedFieldsFallback().GetEvaluationGroupMode()
+}
+
+// GetEvaluationGroupModeOk returns EvaluationGroupMode of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetEvaluationGroupModeOk() (*string, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetEvaluationGroupModeOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetEvaluationGroupModeOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetEvaluationGroupModeOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetEvaluationGroupModeOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetEvaluationGroupModeOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetEvaluationGroupModeOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetEvaluationGroupModeOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetEvaluationGroupModeOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetEvaluationGroupModeOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetEvaluationGroupModeOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetEvaluationGroupModeOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetEvaluationGroupModeOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetEvaluationGroupModeOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetEvaluationGroupModeOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetEvaluationGroupModeOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetEvaluationGroupModeOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetEvaluationGroupModeOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetEvaluationGroupModeOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetEvaluationGroupModeOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetEvaluationGroupModeOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetEvaluationGroupModeOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetEvaluationGroupModeOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetEvaluationGroupModeOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetEvaluationGroupModeOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetEvaluationGroupModeOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetEvaluationGroupModeOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetEvaluationGroupModeOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetEvaluationGroupModeOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetEvaluationGroupModeOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetEvaluationGroupModeOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetEvaluationGroupModeOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetEvaluationGroupModeOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetEvaluationGroupModeOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetEvaluationGroupModeOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetEvaluationGroupModeOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetEvaluationGroupModeOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetEvaluationGroupModeOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetEvaluationGroupModeOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetEvaluationGroupModeOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetEvaluationGroupModeOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetEvaluationGroupModeOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetEvaluationGroupModeOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetEvaluationGroupModeOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetEvaluationGroupModeOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetEvaluationGroupModeOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetEvaluationGroupModeOk()
+	}
+	return o.sharedFieldsFallback().GetEvaluationGroupModeOk()
+}
+
+// HasEvaluationGroupMode returns a boolean if EvaluationGroupMode of the actual instance has been set.
+func (o *Effect) HasEvaluationGroupMode() bool {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.HasEvaluationGroupMode()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.HasEvaluationGroupMode()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.HasEvaluationGroupMode()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.HasEvaluationGroupMode()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.HasEvaluationGroupMode()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.HasEvaluationGroupMode()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.HasEvaluationGroupMode()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.HasEvaluationGroupMode()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.HasEvaluationGroupMode()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.HasEvaluationGroupMode()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.HasEvaluationGroupMode()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.HasEvaluationGroupMode()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.HasEvaluationGroupMode()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.HasEvaluationGroupMode()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.HasEvaluationGroupMode()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.HasEvaluationGroupMode()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.HasEvaluationGroupMode()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.HasEvaluationGroupMode()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.HasEvaluationGroupMode()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.HasEvaluationGroupMode()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.HasEvaluationGroupMode()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.HasEvaluationGroupMode()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.HasEvaluationGroupMode()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.HasEvaluationGroupMode()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.HasEvaluationGroupMode()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.HasEvaluationGroupMode()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.HasEvaluationGroupMode()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.HasEvaluationGroupMode()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.HasEvaluationGroupMode()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.HasEvaluationGroupMode()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.HasEvaluationGroupMode()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.HasEvaluationGroupMode()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.HasEvaluationGroupMode()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.HasEvaluationGroupMode()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.HasEvaluationGroupMode()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.HasEvaluationGroupMode()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.HasEvaluationGroupMode()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.HasEvaluationGroupMode()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.HasEvaluationGroupMode()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.HasEvaluationGroupMode()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.HasEvaluationGroupMode()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.HasEvaluationGroupMode()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.HasEvaluationGroupMode()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.HasEvaluationGroupMode()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.HasEvaluationGroupMode()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.HasEvaluationGroupMode()
+	}
+	return o.sharedFieldsFallback().HasEvaluationGroupMode()
+}
+
+// SetEvaluationGroupMode sets EvaluationGroupMode on the actual instance and on the shared fields.
+func (o *Effect) SetEvaluationGroupMode(v string) {
+	o.sharedFieldsFallback().SetEvaluationGroupMode(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetEvaluationGroupMode(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetEvaluationGroupMode(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetEvaluationGroupMode(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetEvaluationGroupMode(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetEvaluationGroupMode(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetEvaluationGroupMode(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetEvaluationGroupMode(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetEvaluationGroupMode(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetEvaluationGroupMode(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetEvaluationGroupMode(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetEvaluationGroupMode(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetEvaluationGroupMode(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetEvaluationGroupMode(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetEvaluationGroupMode(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetEvaluationGroupMode(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetEvaluationGroupMode(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetEvaluationGroupMode(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetEvaluationGroupMode(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetEvaluationGroupMode(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetEvaluationGroupMode(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetEvaluationGroupMode(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetEvaluationGroupMode(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetEvaluationGroupMode(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetEvaluationGroupMode(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetEvaluationGroupMode(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetEvaluationGroupMode(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetEvaluationGroupMode(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetEvaluationGroupMode(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetEvaluationGroupMode(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetEvaluationGroupMode(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetEvaluationGroupMode(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetEvaluationGroupMode(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetEvaluationGroupMode(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetEvaluationGroupMode(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetEvaluationGroupMode(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetEvaluationGroupMode(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetEvaluationGroupMode(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetEvaluationGroupMode(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetEvaluationGroupMode(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetEvaluationGroupMode(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetEvaluationGroupMode(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetEvaluationGroupMode(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetEvaluationGroupMode(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetEvaluationGroupMode(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetEvaluationGroupMode(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetEvaluationGroupMode(v)
+	}
+}
+
+// GetCampaignRevisionId returns CampaignRevisionId of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetCampaignRevisionId() int64 {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetCampaignRevisionId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetCampaignRevisionId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetCampaignRevisionId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetCampaignRevisionId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetCampaignRevisionId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetCampaignRevisionId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetCampaignRevisionId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetCampaignRevisionId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetCampaignRevisionId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetCampaignRevisionId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetCampaignRevisionId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetCampaignRevisionId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetCampaignRevisionId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetCampaignRevisionId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetCampaignRevisionId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetCampaignRevisionId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetCampaignRevisionId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetCampaignRevisionId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetCampaignRevisionId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetCampaignRevisionId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetCampaignRevisionId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetCampaignRevisionId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetCampaignRevisionId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetCampaignRevisionId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetCampaignRevisionId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetCampaignRevisionId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetCampaignRevisionId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetCampaignRevisionId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetCampaignRevisionId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetCampaignRevisionId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetCampaignRevisionId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetCampaignRevisionId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetCampaignRevisionId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetCampaignRevisionId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetCampaignRevisionId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetCampaignRevisionId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetCampaignRevisionId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetCampaignRevisionId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetCampaignRevisionId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetCampaignRevisionId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetCampaignRevisionId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetCampaignRevisionId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetCampaignRevisionId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetCampaignRevisionId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetCampaignRevisionId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetCampaignRevisionId()
+	}
+	return o.sharedFieldsFallback().GetCampaignRevisionId()
+}
+
+// GetCampaignRevisionIdOk returns CampaignRevisionId of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetCampaignRevisionIdOk() (*int64, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetCampaignRevisionIdOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetCampaignRevisionIdOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetCampaignRevisionIdOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetCampaignRevisionIdOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetCampaignRevisionIdOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetCampaignRevisionIdOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetCampaignRevisionIdOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetCampaignRevisionIdOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetCampaignRevisionIdOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetCampaignRevisionIdOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetCampaignRevisionIdOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetCampaignRevisionIdOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetCampaignRevisionIdOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetCampaignRevisionIdOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetCampaignRevisionIdOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetCampaignRevisionIdOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetCampaignRevisionIdOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetCampaignRevisionIdOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetCampaignRevisionIdOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetCampaignRevisionIdOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetCampaignRevisionIdOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetCampaignRevisionIdOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetCampaignRevisionIdOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetCampaignRevisionIdOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetCampaignRevisionIdOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetCampaignRevisionIdOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetCampaignRevisionIdOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetCampaignRevisionIdOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetCampaignRevisionIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetCampaignRevisionIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetCampaignRevisionIdOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetCampaignRevisionIdOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetCampaignRevisionIdOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetCampaignRevisionIdOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetCampaignRevisionIdOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetCampaignRevisionIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetCampaignRevisionIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetCampaignRevisionIdOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetCampaignRevisionIdOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetCampaignRevisionIdOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetCampaignRevisionIdOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetCampaignRevisionIdOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetCampaignRevisionIdOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetCampaignRevisionIdOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetCampaignRevisionIdOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetCampaignRevisionIdOk()
+	}
+	return o.sharedFieldsFallback().GetCampaignRevisionIdOk()
+}
+
+// HasCampaignRevisionId returns a boolean if CampaignRevisionId of the actual instance has been set.
+func (o *Effect) HasCampaignRevisionId() bool {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.HasCampaignRevisionId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.HasCampaignRevisionId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.HasCampaignRevisionId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.HasCampaignRevisionId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.HasCampaignRevisionId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.HasCampaignRevisionId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.HasCampaignRevisionId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.HasCampaignRevisionId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.HasCampaignRevisionId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.HasCampaignRevisionId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.HasCampaignRevisionId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.HasCampaignRevisionId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.HasCampaignRevisionId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.HasCampaignRevisionId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.HasCampaignRevisionId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.HasCampaignRevisionId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.HasCampaignRevisionId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.HasCampaignRevisionId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.HasCampaignRevisionId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.HasCampaignRevisionId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.HasCampaignRevisionId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.HasCampaignRevisionId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.HasCampaignRevisionId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.HasCampaignRevisionId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.HasCampaignRevisionId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.HasCampaignRevisionId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.HasCampaignRevisionId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.HasCampaignRevisionId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.HasCampaignRevisionId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.HasCampaignRevisionId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.HasCampaignRevisionId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.HasCampaignRevisionId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.HasCampaignRevisionId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.HasCampaignRevisionId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.HasCampaignRevisionId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.HasCampaignRevisionId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.HasCampaignRevisionId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.HasCampaignRevisionId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.HasCampaignRevisionId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.HasCampaignRevisionId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.HasCampaignRevisionId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.HasCampaignRevisionId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.HasCampaignRevisionId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.HasCampaignRevisionId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.HasCampaignRevisionId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.HasCampaignRevisionId()
+	}
+	return o.sharedFieldsFallback().HasCampaignRevisionId()
+}
+
+// SetCampaignRevisionId sets CampaignRevisionId on the actual instance and on the shared fields.
+func (o *Effect) SetCampaignRevisionId(v int64) {
+	o.sharedFieldsFallback().SetCampaignRevisionId(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetCampaignRevisionId(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetCampaignRevisionId(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetCampaignRevisionId(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetCampaignRevisionId(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetCampaignRevisionId(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetCampaignRevisionId(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetCampaignRevisionId(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetCampaignRevisionId(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetCampaignRevisionId(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetCampaignRevisionId(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetCampaignRevisionId(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetCampaignRevisionId(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetCampaignRevisionId(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetCampaignRevisionId(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetCampaignRevisionId(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetCampaignRevisionId(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetCampaignRevisionId(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetCampaignRevisionId(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetCampaignRevisionId(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetCampaignRevisionId(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetCampaignRevisionId(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetCampaignRevisionId(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetCampaignRevisionId(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetCampaignRevisionId(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetCampaignRevisionId(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetCampaignRevisionId(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetCampaignRevisionId(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetCampaignRevisionId(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetCampaignRevisionId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetCampaignRevisionId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetCampaignRevisionId(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetCampaignRevisionId(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetCampaignRevisionId(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetCampaignRevisionId(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetCampaignRevisionId(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetCampaignRevisionId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetCampaignRevisionId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetCampaignRevisionId(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetCampaignRevisionId(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetCampaignRevisionId(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetCampaignRevisionId(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetCampaignRevisionId(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetCampaignRevisionId(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetCampaignRevisionId(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetCampaignRevisionId(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetCampaignRevisionId(v)
+	}
+}
+
+// GetCampaignRevisionVersionId returns CampaignRevisionVersionId of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetCampaignRevisionVersionId() int64 {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetCampaignRevisionVersionId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetCampaignRevisionVersionId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetCampaignRevisionVersionId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetCampaignRevisionVersionId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetCampaignRevisionVersionId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetCampaignRevisionVersionId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetCampaignRevisionVersionId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetCampaignRevisionVersionId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetCampaignRevisionVersionId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetCampaignRevisionVersionId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetCampaignRevisionVersionId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetCampaignRevisionVersionId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetCampaignRevisionVersionId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetCampaignRevisionVersionId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetCampaignRevisionVersionId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetCampaignRevisionVersionId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetCampaignRevisionVersionId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetCampaignRevisionVersionId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetCampaignRevisionVersionId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetCampaignRevisionVersionId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetCampaignRevisionVersionId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetCampaignRevisionVersionId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetCampaignRevisionVersionId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetCampaignRevisionVersionId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetCampaignRevisionVersionId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetCampaignRevisionVersionId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetCampaignRevisionVersionId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetCampaignRevisionVersionId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetCampaignRevisionVersionId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetCampaignRevisionVersionId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetCampaignRevisionVersionId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetCampaignRevisionVersionId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetCampaignRevisionVersionId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetCampaignRevisionVersionId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetCampaignRevisionVersionId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetCampaignRevisionVersionId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetCampaignRevisionVersionId()
+	}
+	return o.sharedFieldsFallback().GetCampaignRevisionVersionId()
+}
+
+// GetCampaignRevisionVersionIdOk returns CampaignRevisionVersionId of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetCampaignRevisionVersionIdOk() (*int64, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetCampaignRevisionVersionIdOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetCampaignRevisionVersionIdOk()
+	}
+	return o.sharedFieldsFallback().GetCampaignRevisionVersionIdOk()
+}
+
+// HasCampaignRevisionVersionId returns a boolean if CampaignRevisionVersionId of the actual instance has been set.
+func (o *Effect) HasCampaignRevisionVersionId() bool {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.HasCampaignRevisionVersionId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.HasCampaignRevisionVersionId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.HasCampaignRevisionVersionId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.HasCampaignRevisionVersionId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.HasCampaignRevisionVersionId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.HasCampaignRevisionVersionId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.HasCampaignRevisionVersionId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.HasCampaignRevisionVersionId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.HasCampaignRevisionVersionId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.HasCampaignRevisionVersionId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.HasCampaignRevisionVersionId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.HasCampaignRevisionVersionId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.HasCampaignRevisionVersionId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.HasCampaignRevisionVersionId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.HasCampaignRevisionVersionId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.HasCampaignRevisionVersionId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.HasCampaignRevisionVersionId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.HasCampaignRevisionVersionId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.HasCampaignRevisionVersionId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.HasCampaignRevisionVersionId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.HasCampaignRevisionVersionId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.HasCampaignRevisionVersionId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.HasCampaignRevisionVersionId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.HasCampaignRevisionVersionId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.HasCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.HasCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.HasCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.HasCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.HasCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.HasCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.HasCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.HasCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.HasCampaignRevisionVersionId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.HasCampaignRevisionVersionId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.HasCampaignRevisionVersionId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.HasCampaignRevisionVersionId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.HasCampaignRevisionVersionId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.HasCampaignRevisionVersionId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.HasCampaignRevisionVersionId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.HasCampaignRevisionVersionId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.HasCampaignRevisionVersionId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.HasCampaignRevisionVersionId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.HasCampaignRevisionVersionId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.HasCampaignRevisionVersionId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.HasCampaignRevisionVersionId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.HasCampaignRevisionVersionId()
+	}
+	return o.sharedFieldsFallback().HasCampaignRevisionVersionId()
+}
+
+// SetCampaignRevisionVersionId sets CampaignRevisionVersionId on the actual instance and on the shared fields.
+func (o *Effect) SetCampaignRevisionVersionId(v int64) {
+	o.sharedFieldsFallback().SetCampaignRevisionVersionId(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetCampaignRevisionVersionId(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetCampaignRevisionVersionId(v)
+	}
+}
+
+// GetSelectedPriceType returns SelectedPriceType of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetSelectedPriceType() string {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetSelectedPriceType()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetSelectedPriceType()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetSelectedPriceType()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetSelectedPriceType()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetSelectedPriceType()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetSelectedPriceType()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetSelectedPriceType()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetSelectedPriceType()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetSelectedPriceType()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetSelectedPriceType()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetSelectedPriceType()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetSelectedPriceType()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetSelectedPriceType()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetSelectedPriceType()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetSelectedPriceType()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetSelectedPriceType()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetSelectedPriceType()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetSelectedPriceType()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetSelectedPriceType()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetSelectedPriceType()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetSelectedPriceType()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetSelectedPriceType()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetSelectedPriceType()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetSelectedPriceType()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetSelectedPriceType()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetSelectedPriceType()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetSelectedPriceType()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetSelectedPriceType()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetSelectedPriceType()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetSelectedPriceType()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetSelectedPriceType()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetSelectedPriceType()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetSelectedPriceType()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetSelectedPriceType()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetSelectedPriceType()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetSelectedPriceType()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetSelectedPriceType()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetSelectedPriceType()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetSelectedPriceType()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetSelectedPriceType()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetSelectedPriceType()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetSelectedPriceType()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetSelectedPriceType()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetSelectedPriceType()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetSelectedPriceType()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetSelectedPriceType()
+	}
+	return o.sharedFieldsFallback().GetSelectedPriceType()
+}
+
+// GetSelectedPriceTypeOk returns SelectedPriceType of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetSelectedPriceTypeOk() (*string, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetSelectedPriceTypeOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetSelectedPriceTypeOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetSelectedPriceTypeOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetSelectedPriceTypeOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetSelectedPriceTypeOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetSelectedPriceTypeOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetSelectedPriceTypeOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetSelectedPriceTypeOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetSelectedPriceTypeOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetSelectedPriceTypeOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetSelectedPriceTypeOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetSelectedPriceTypeOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetSelectedPriceTypeOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetSelectedPriceTypeOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetSelectedPriceTypeOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetSelectedPriceTypeOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetSelectedPriceTypeOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetSelectedPriceTypeOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetSelectedPriceTypeOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetSelectedPriceTypeOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetSelectedPriceTypeOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetSelectedPriceTypeOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetSelectedPriceTypeOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetSelectedPriceTypeOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetSelectedPriceTypeOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetSelectedPriceTypeOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetSelectedPriceTypeOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetSelectedPriceTypeOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetSelectedPriceTypeOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetSelectedPriceTypeOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetSelectedPriceTypeOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetSelectedPriceTypeOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetSelectedPriceTypeOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetSelectedPriceTypeOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetSelectedPriceTypeOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetSelectedPriceTypeOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetSelectedPriceTypeOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetSelectedPriceTypeOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetSelectedPriceTypeOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetSelectedPriceTypeOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetSelectedPriceTypeOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetSelectedPriceTypeOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetSelectedPriceTypeOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetSelectedPriceTypeOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetSelectedPriceTypeOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetSelectedPriceTypeOk()
+	}
+	return o.sharedFieldsFallback().GetSelectedPriceTypeOk()
+}
+
+// HasSelectedPriceType returns a boolean if SelectedPriceType of the actual instance has been set.
+func (o *Effect) HasSelectedPriceType() bool {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.HasSelectedPriceType()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.HasSelectedPriceType()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.HasSelectedPriceType()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.HasSelectedPriceType()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.HasSelectedPriceType()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.HasSelectedPriceType()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.HasSelectedPriceType()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.HasSelectedPriceType()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.HasSelectedPriceType()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.HasSelectedPriceType()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.HasSelectedPriceType()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.HasSelectedPriceType()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.HasSelectedPriceType()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.HasSelectedPriceType()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.HasSelectedPriceType()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.HasSelectedPriceType()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.HasSelectedPriceType()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.HasSelectedPriceType()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.HasSelectedPriceType()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.HasSelectedPriceType()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.HasSelectedPriceType()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.HasSelectedPriceType()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.HasSelectedPriceType()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.HasSelectedPriceType()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.HasSelectedPriceType()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.HasSelectedPriceType()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.HasSelectedPriceType()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.HasSelectedPriceType()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.HasSelectedPriceType()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.HasSelectedPriceType()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.HasSelectedPriceType()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.HasSelectedPriceType()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.HasSelectedPriceType()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.HasSelectedPriceType()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.HasSelectedPriceType()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.HasSelectedPriceType()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.HasSelectedPriceType()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.HasSelectedPriceType()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.HasSelectedPriceType()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.HasSelectedPriceType()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.HasSelectedPriceType()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.HasSelectedPriceType()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.HasSelectedPriceType()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.HasSelectedPriceType()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.HasSelectedPriceType()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.HasSelectedPriceType()
+	}
+	return o.sharedFieldsFallback().HasSelectedPriceType()
+}
+
+// SetSelectedPriceType sets SelectedPriceType on the actual instance and on the shared fields.
+func (o *Effect) SetSelectedPriceType(v string) {
+	o.sharedFieldsFallback().SetSelectedPriceType(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetSelectedPriceType(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetSelectedPriceType(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetSelectedPriceType(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetSelectedPriceType(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetSelectedPriceType(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetSelectedPriceType(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetSelectedPriceType(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetSelectedPriceType(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetSelectedPriceType(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetSelectedPriceType(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetSelectedPriceType(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetSelectedPriceType(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetSelectedPriceType(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetSelectedPriceType(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetSelectedPriceType(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetSelectedPriceType(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetSelectedPriceType(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetSelectedPriceType(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetSelectedPriceType(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetSelectedPriceType(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetSelectedPriceType(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetSelectedPriceType(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetSelectedPriceType(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetSelectedPriceType(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetSelectedPriceType(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetSelectedPriceType(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetSelectedPriceType(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetSelectedPriceType(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetSelectedPriceType(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetSelectedPriceType(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetSelectedPriceType(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetSelectedPriceType(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetSelectedPriceType(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetSelectedPriceType(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetSelectedPriceType(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetSelectedPriceType(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetSelectedPriceType(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetSelectedPriceType(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetSelectedPriceType(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetSelectedPriceType(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetSelectedPriceType(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetSelectedPriceType(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetSelectedPriceType(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetSelectedPriceType(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetSelectedPriceType(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetSelectedPriceType(v)
+	}
+}
+
+// GetSelectedPrice returns SelectedPrice of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetSelectedPrice() float32 {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetSelectedPrice()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetSelectedPrice()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetSelectedPrice()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetSelectedPrice()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetSelectedPrice()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetSelectedPrice()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetSelectedPrice()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetSelectedPrice()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetSelectedPrice()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetSelectedPrice()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetSelectedPrice()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetSelectedPrice()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetSelectedPrice()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetSelectedPrice()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetSelectedPrice()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetSelectedPrice()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetSelectedPrice()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetSelectedPrice()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetSelectedPrice()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetSelectedPrice()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetSelectedPrice()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetSelectedPrice()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetSelectedPrice()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetSelectedPrice()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetSelectedPrice()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetSelectedPrice()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetSelectedPrice()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetSelectedPrice()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetSelectedPrice()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetSelectedPrice()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetSelectedPrice()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetSelectedPrice()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetSelectedPrice()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetSelectedPrice()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetSelectedPrice()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetSelectedPrice()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetSelectedPrice()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetSelectedPrice()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetSelectedPrice()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetSelectedPrice()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetSelectedPrice()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetSelectedPrice()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetSelectedPrice()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetSelectedPrice()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetSelectedPrice()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetSelectedPrice()
+	}
+	return o.sharedFieldsFallback().GetSelectedPrice()
+}
+
+// GetSelectedPriceOk returns SelectedPrice of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetSelectedPriceOk() (*float32, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetSelectedPriceOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetSelectedPriceOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetSelectedPriceOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetSelectedPriceOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetSelectedPriceOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetSelectedPriceOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetSelectedPriceOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetSelectedPriceOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetSelectedPriceOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetSelectedPriceOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetSelectedPriceOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetSelectedPriceOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetSelectedPriceOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetSelectedPriceOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetSelectedPriceOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetSelectedPriceOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetSelectedPriceOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetSelectedPriceOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetSelectedPriceOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetSelectedPriceOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetSelectedPriceOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetSelectedPriceOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetSelectedPriceOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetSelectedPriceOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetSelectedPriceOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetSelectedPriceOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetSelectedPriceOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetSelectedPriceOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetSelectedPriceOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetSelectedPriceOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetSelectedPriceOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetSelectedPriceOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetSelectedPriceOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetSelectedPriceOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetSelectedPriceOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetSelectedPriceOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetSelectedPriceOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetSelectedPriceOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetSelectedPriceOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetSelectedPriceOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetSelectedPriceOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetSelectedPriceOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetSelectedPriceOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetSelectedPriceOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetSelectedPriceOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetSelectedPriceOk()
+	}
+	return o.sharedFieldsFallback().GetSelectedPriceOk()
+}
+
+// HasSelectedPrice returns a boolean if SelectedPrice of the actual instance has been set.
+func (o *Effect) HasSelectedPrice() bool {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.HasSelectedPrice()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.HasSelectedPrice()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.HasSelectedPrice()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.HasSelectedPrice()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.HasSelectedPrice()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.HasSelectedPrice()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.HasSelectedPrice()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.HasSelectedPrice()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.HasSelectedPrice()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.HasSelectedPrice()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.HasSelectedPrice()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.HasSelectedPrice()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.HasSelectedPrice()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.HasSelectedPrice()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.HasSelectedPrice()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.HasSelectedPrice()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.HasSelectedPrice()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.HasSelectedPrice()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.HasSelectedPrice()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.HasSelectedPrice()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.HasSelectedPrice()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.HasSelectedPrice()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.HasSelectedPrice()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.HasSelectedPrice()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.HasSelectedPrice()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.HasSelectedPrice()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.HasSelectedPrice()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.HasSelectedPrice()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.HasSelectedPrice()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.HasSelectedPrice()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.HasSelectedPrice()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.HasSelectedPrice()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.HasSelectedPrice()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.HasSelectedPrice()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.HasSelectedPrice()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.HasSelectedPrice()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.HasSelectedPrice()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.HasSelectedPrice()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.HasSelectedPrice()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.HasSelectedPrice()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.HasSelectedPrice()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.HasSelectedPrice()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.HasSelectedPrice()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.HasSelectedPrice()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.HasSelectedPrice()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.HasSelectedPrice()
+	}
+	return o.sharedFieldsFallback().HasSelectedPrice()
+}
+
+// SetSelectedPrice sets SelectedPrice on the actual instance and on the shared fields.
+func (o *Effect) SetSelectedPrice(v float32) {
+	o.sharedFieldsFallback().SetSelectedPrice(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetSelectedPrice(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetSelectedPrice(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetSelectedPrice(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetSelectedPrice(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetSelectedPrice(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetSelectedPrice(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetSelectedPrice(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetSelectedPrice(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetSelectedPrice(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetSelectedPrice(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetSelectedPrice(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetSelectedPrice(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetSelectedPrice(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetSelectedPrice(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetSelectedPrice(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetSelectedPrice(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetSelectedPrice(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetSelectedPrice(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetSelectedPrice(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetSelectedPrice(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetSelectedPrice(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetSelectedPrice(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetSelectedPrice(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetSelectedPrice(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetSelectedPrice(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetSelectedPrice(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetSelectedPrice(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetSelectedPrice(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetSelectedPrice(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetSelectedPrice(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetSelectedPrice(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetSelectedPrice(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetSelectedPrice(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetSelectedPrice(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetSelectedPrice(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetSelectedPrice(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetSelectedPrice(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetSelectedPrice(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetSelectedPrice(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetSelectedPrice(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetSelectedPrice(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetSelectedPrice(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetSelectedPrice(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetSelectedPrice(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetSelectedPrice(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetSelectedPrice(v)
+	}
+}
+
+// GetAdjustmentReferenceId returns AdjustmentReferenceId of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetAdjustmentReferenceId() string {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetAdjustmentReferenceId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetAdjustmentReferenceId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetAdjustmentReferenceId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetAdjustmentReferenceId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetAdjustmentReferenceId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetAdjustmentReferenceId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetAdjustmentReferenceId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetAdjustmentReferenceId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetAdjustmentReferenceId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetAdjustmentReferenceId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetAdjustmentReferenceId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetAdjustmentReferenceId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetAdjustmentReferenceId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetAdjustmentReferenceId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetAdjustmentReferenceId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetAdjustmentReferenceId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetAdjustmentReferenceId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetAdjustmentReferenceId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetAdjustmentReferenceId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetAdjustmentReferenceId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetAdjustmentReferenceId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetAdjustmentReferenceId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetAdjustmentReferenceId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetAdjustmentReferenceId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetAdjustmentReferenceId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetAdjustmentReferenceId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetAdjustmentReferenceId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetAdjustmentReferenceId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetAdjustmentReferenceId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetAdjustmentReferenceId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetAdjustmentReferenceId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetAdjustmentReferenceId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetAdjustmentReferenceId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetAdjustmentReferenceId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetAdjustmentReferenceId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetAdjustmentReferenceId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetAdjustmentReferenceId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetAdjustmentReferenceId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetAdjustmentReferenceId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetAdjustmentReferenceId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetAdjustmentReferenceId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetAdjustmentReferenceId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetAdjustmentReferenceId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetAdjustmentReferenceId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetAdjustmentReferenceId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetAdjustmentReferenceId()
+	}
+	return o.sharedFieldsFallback().GetAdjustmentReferenceId()
+}
+
+// GetAdjustmentReferenceIdOk returns AdjustmentReferenceId of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetAdjustmentReferenceIdOk() (*string, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetAdjustmentReferenceIdOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetAdjustmentReferenceIdOk()
+	}
+	return o.sharedFieldsFallback().GetAdjustmentReferenceIdOk()
+}
+
+// HasAdjustmentReferenceId returns a boolean if AdjustmentReferenceId of the actual instance has been set.
+func (o *Effect) HasAdjustmentReferenceId() bool {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.HasAdjustmentReferenceId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.HasAdjustmentReferenceId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.HasAdjustmentReferenceId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.HasAdjustmentReferenceId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.HasAdjustmentReferenceId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.HasAdjustmentReferenceId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.HasAdjustmentReferenceId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.HasAdjustmentReferenceId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.HasAdjustmentReferenceId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.HasAdjustmentReferenceId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.HasAdjustmentReferenceId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.HasAdjustmentReferenceId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.HasAdjustmentReferenceId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.HasAdjustmentReferenceId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.HasAdjustmentReferenceId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.HasAdjustmentReferenceId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.HasAdjustmentReferenceId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.HasAdjustmentReferenceId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.HasAdjustmentReferenceId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.HasAdjustmentReferenceId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.HasAdjustmentReferenceId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.HasAdjustmentReferenceId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.HasAdjustmentReferenceId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.HasAdjustmentReferenceId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.HasAdjustmentReferenceId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.HasAdjustmentReferenceId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.HasAdjustmentReferenceId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.HasAdjustmentReferenceId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.HasAdjustmentReferenceId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.HasAdjustmentReferenceId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.HasAdjustmentReferenceId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.HasAdjustmentReferenceId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.HasAdjustmentReferenceId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.HasAdjustmentReferenceId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.HasAdjustmentReferenceId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.HasAdjustmentReferenceId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.HasAdjustmentReferenceId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.HasAdjustmentReferenceId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.HasAdjustmentReferenceId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.HasAdjustmentReferenceId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.HasAdjustmentReferenceId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.HasAdjustmentReferenceId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.HasAdjustmentReferenceId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.HasAdjustmentReferenceId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.HasAdjustmentReferenceId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.HasAdjustmentReferenceId()
+	}
+	return o.sharedFieldsFallback().HasAdjustmentReferenceId()
+}
+
+// SetAdjustmentReferenceId sets AdjustmentReferenceId on the actual instance and on the shared fields.
+func (o *Effect) SetAdjustmentReferenceId(v string) {
+	o.sharedFieldsFallback().SetAdjustmentReferenceId(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetAdjustmentReferenceId(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetAdjustmentReferenceId(v)
+	}
+}
+
+// GetRewardId returns RewardId of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetRewardId() int64 {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetRewardId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetRewardId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetRewardId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetRewardId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetRewardId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetRewardId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetRewardId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetRewardId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetRewardId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetRewardId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetRewardId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetRewardId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetRewardId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetRewardId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetRewardId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetRewardId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetRewardId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetRewardId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetRewardId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetRewardId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetRewardId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetRewardId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetRewardId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetRewardId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetRewardId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetRewardId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetRewardId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetRewardId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetRewardId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetRewardId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetRewardId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetRewardId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetRewardId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetRewardId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetRewardId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetRewardId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetRewardId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetRewardId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetRewardId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetRewardId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetRewardId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetRewardId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetRewardId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetRewardId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetRewardId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetRewardId()
+	}
+	return o.sharedFieldsFallback().GetRewardId()
+}
+
+// GetRewardIdOk returns RewardId of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetRewardIdOk() (*int64, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetRewardIdOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetRewardIdOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetRewardIdOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetRewardIdOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetRewardIdOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetRewardIdOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetRewardIdOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetRewardIdOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetRewardIdOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetRewardIdOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetRewardIdOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetRewardIdOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetRewardIdOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetRewardIdOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetRewardIdOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetRewardIdOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetRewardIdOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetRewardIdOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetRewardIdOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetRewardIdOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetRewardIdOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetRewardIdOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetRewardIdOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetRewardIdOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetRewardIdOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetRewardIdOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetRewardIdOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetRewardIdOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetRewardIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetRewardIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetRewardIdOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetRewardIdOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetRewardIdOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetRewardIdOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetRewardIdOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetRewardIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetRewardIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetRewardIdOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetRewardIdOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetRewardIdOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetRewardIdOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetRewardIdOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetRewardIdOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetRewardIdOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetRewardIdOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetRewardIdOk()
+	}
+	return o.sharedFieldsFallback().GetRewardIdOk()
+}
+
+// HasRewardId returns a boolean if RewardId of the actual instance has been set.
+func (o *Effect) HasRewardId() bool {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.HasRewardId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.HasRewardId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.HasRewardId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.HasRewardId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.HasRewardId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.HasRewardId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.HasRewardId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.HasRewardId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.HasRewardId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.HasRewardId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.HasRewardId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.HasRewardId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.HasRewardId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.HasRewardId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.HasRewardId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.HasRewardId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.HasRewardId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.HasRewardId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.HasRewardId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.HasRewardId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.HasRewardId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.HasRewardId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.HasRewardId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.HasRewardId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.HasRewardId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.HasRewardId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.HasRewardId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.HasRewardId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.HasRewardId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.HasRewardId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.HasRewardId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.HasRewardId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.HasRewardId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.HasRewardId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.HasRewardId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.HasRewardId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.HasRewardId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.HasRewardId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.HasRewardId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.HasRewardId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.HasRewardId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.HasRewardId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.HasRewardId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.HasRewardId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.HasRewardId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.HasRewardId()
+	}
+	return o.sharedFieldsFallback().HasRewardId()
+}
+
+// SetRewardId sets RewardId on the actual instance and on the shared fields.
+func (o *Effect) SetRewardId(v int64) {
+	o.sharedFieldsFallback().SetRewardId(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetRewardId(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetRewardId(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetRewardId(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetRewardId(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetRewardId(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetRewardId(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetRewardId(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetRewardId(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetRewardId(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetRewardId(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetRewardId(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetRewardId(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetRewardId(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetRewardId(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetRewardId(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetRewardId(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetRewardId(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetRewardId(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetRewardId(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetRewardId(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetRewardId(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetRewardId(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetRewardId(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetRewardId(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetRewardId(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetRewardId(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetRewardId(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetRewardId(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetRewardId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetRewardId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetRewardId(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetRewardId(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetRewardId(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetRewardId(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetRewardId(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetRewardId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetRewardId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetRewardId(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetRewardId(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetRewardId(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetRewardId(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetRewardId(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetRewardId(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetRewardId(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetRewardId(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetRewardId(v)
+	}
+}
+
+// GetRewardIntegrationId returns RewardIntegrationId of the actual instance, which all `oneOf` schemas share.
+func (o *Effect) GetRewardIntegrationId() string {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetRewardIntegrationId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetRewardIntegrationId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetRewardIntegrationId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetRewardIntegrationId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetRewardIntegrationId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetRewardIntegrationId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetRewardIntegrationId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetRewardIntegrationId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetRewardIntegrationId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetRewardIntegrationId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetRewardIntegrationId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetRewardIntegrationId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetRewardIntegrationId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetRewardIntegrationId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetRewardIntegrationId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetRewardIntegrationId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetRewardIntegrationId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetRewardIntegrationId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetRewardIntegrationId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetRewardIntegrationId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetRewardIntegrationId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetRewardIntegrationId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetRewardIntegrationId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetRewardIntegrationId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetRewardIntegrationId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetRewardIntegrationId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetRewardIntegrationId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetRewardIntegrationId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetRewardIntegrationId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetRewardIntegrationId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetRewardIntegrationId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetRewardIntegrationId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetRewardIntegrationId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetRewardIntegrationId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetRewardIntegrationId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetRewardIntegrationId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetRewardIntegrationId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetRewardIntegrationId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetRewardIntegrationId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetRewardIntegrationId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetRewardIntegrationId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetRewardIntegrationId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetRewardIntegrationId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetRewardIntegrationId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetRewardIntegrationId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetRewardIntegrationId()
+	}
+	return o.sharedFieldsFallback().GetRewardIntegrationId()
+}
+
+// GetRewardIntegrationIdOk returns RewardIntegrationId of the actual instance and a boolean to check if the value has been set.
+func (o *Effect) GetRewardIntegrationIdOk() (*string, bool) {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.GetRewardIntegrationIdOk()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.GetRewardIntegrationIdOk()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.GetRewardIntegrationIdOk()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.GetRewardIntegrationIdOk()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.GetRewardIntegrationIdOk()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.GetRewardIntegrationIdOk()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.GetRewardIntegrationIdOk()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.GetRewardIntegrationIdOk()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.GetRewardIntegrationIdOk()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.GetRewardIntegrationIdOk()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.GetRewardIntegrationIdOk()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.GetRewardIntegrationIdOk()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.GetRewardIntegrationIdOk()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.GetRewardIntegrationIdOk()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.GetRewardIntegrationIdOk()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.GetRewardIntegrationIdOk()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.GetRewardIntegrationIdOk()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.GetRewardIntegrationIdOk()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.GetRewardIntegrationIdOk()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.GetRewardIntegrationIdOk()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.GetRewardIntegrationIdOk()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.GetRewardIntegrationIdOk()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.GetRewardIntegrationIdOk()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.GetRewardIntegrationIdOk()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.GetRewardIntegrationIdOk()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.GetRewardIntegrationIdOk()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.GetRewardIntegrationIdOk()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.GetRewardIntegrationIdOk()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.GetRewardIntegrationIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.GetRewardIntegrationIdOk()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.GetRewardIntegrationIdOk()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.GetRewardIntegrationIdOk()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.GetRewardIntegrationIdOk()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.GetRewardIntegrationIdOk()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.GetRewardIntegrationIdOk()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.GetRewardIntegrationIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.GetRewardIntegrationIdOk()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.GetRewardIntegrationIdOk()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.GetRewardIntegrationIdOk()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.GetRewardIntegrationIdOk()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.GetRewardIntegrationIdOk()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.GetRewardIntegrationIdOk()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.GetRewardIntegrationIdOk()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.GetRewardIntegrationIdOk()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.GetRewardIntegrationIdOk()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.GetRewardIntegrationIdOk()
+	}
+	return o.sharedFieldsFallback().GetRewardIntegrationIdOk()
+}
+
+// HasRewardIntegrationId returns a boolean if RewardIntegrationId of the actual instance has been set.
+func (o *Effect) HasRewardIntegrationId() bool {
+	if o.EffectAcceptCoupon != nil {
+		return o.EffectAcceptCoupon.HasRewardIntegrationId()
+	}
+	if o.EffectAcceptReferral != nil {
+		return o.EffectAcceptReferral.HasRewardIntegrationId()
+	}
+	if o.EffectAddFreeItem != nil {
+		return o.EffectAddFreeItem.HasRewardIntegrationId()
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		return o.EffectAddLoyaltyPoints.HasRewardIntegrationId()
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		return o.EffectAddNegativeLoyaltyPoints.HasRewardIntegrationId()
+	}
+	if o.EffectAddToAudience != nil {
+		return o.EffectAddToAudience.HasRewardIntegrationId()
+	}
+	if o.EffectAwardGiveaway != nil {
+		return o.EffectAwardGiveaway.HasRewardIntegrationId()
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		return o.EffectBoostLoyaltyTier.HasRewardIntegrationId()
+	}
+	if o.EffectCallApi != nil {
+		return o.EffectCallApi.HasRewardIntegrationId()
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		return o.EffectChangeLoyaltyTierLevel.HasRewardIntegrationId()
+	}
+	if o.EffectCouponCreated != nil {
+		return o.EffectCouponCreated.HasRewardIntegrationId()
+	}
+	if o.EffectCustomEffect != nil {
+		return o.EffectCustomEffect.HasRewardIntegrationId()
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		return o.EffectDeductLoyaltyPoints.HasRewardIntegrationId()
+	}
+	if o.EffectError != nil {
+		return o.EffectError.HasRewardIntegrationId()
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		return o.EffectExtendLoyaltyPointsExpiryDate.HasRewardIntegrationId()
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		return o.EffectIncreaseAchievementProgress.HasRewardIntegrationId()
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		return o.EffectIncreaseAchievementProgressPerItem.HasRewardIntegrationId()
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		return o.EffectJoinLoyaltyProgram.HasRewardIntegrationId()
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		return o.EffectOffsetNegativeLoyaltyPoints.HasRewardIntegrationId()
+	}
+	if o.EffectRedeemReferral != nil {
+		return o.EffectRedeemReferral.HasRewardIntegrationId()
+	}
+	if o.EffectReferralCreated != nil {
+		return o.EffectReferralCreated.HasRewardIntegrationId()
+	}
+	if o.EffectRejectCoupon != nil {
+		return o.EffectRejectCoupon.HasRewardIntegrationId()
+	}
+	if o.EffectRejectReferral != nil {
+		return o.EffectRejectReferral.HasRewardIntegrationId()
+	}
+	if o.EffectRemoveFromAudience != nil {
+		return o.EffectRemoveFromAudience.HasRewardIntegrationId()
+	}
+	if o.EffectReserveCoupon != nil {
+		return o.EffectReserveCoupon.HasRewardIntegrationId()
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		return o.EffectRollbackAddedLoyaltyPoints.HasRewardIntegrationId()
+	}
+	if o.EffectRollbackCoupon != nil {
+		return o.EffectRollbackCoupon.HasRewardIntegrationId()
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		return o.EffectRollbackDeductedLoyaltyPoints.HasRewardIntegrationId()
+	}
+	if o.EffectRollbackDiscount != nil {
+		return o.EffectRollbackDiscount.HasRewardIntegrationId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		return o.EffectRollbackIncreasedAchievementProgress.HasRewardIntegrationId()
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		return o.EffectRollbackIncreasedAchievementProgressPerItem.HasRewardIntegrationId()
+	}
+	if o.EffectRollbackReferral != nil {
+		return o.EffectRollbackReferral.HasRewardIntegrationId()
+	}
+	if o.EffectRollbackTierBoost != nil {
+		return o.EffectRollbackTierBoost.HasRewardIntegrationId()
+	}
+	if o.EffectRollbackUseReward != nil {
+		return o.EffectRollbackUseReward.HasRewardIntegrationId()
+	}
+	if o.EffectSet != nil {
+		return o.EffectSet.HasRewardIntegrationId()
+	}
+	if o.EffectSetDiscount != nil {
+		return o.EffectSetDiscount.HasRewardIntegrationId()
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		return o.EffectSetDiscountPerAdditionalCost.HasRewardIntegrationId()
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		return o.EffectSetDiscountPerAdditionalCostPerItem.HasRewardIntegrationId()
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		return o.EffectSetDiscountPerItem.HasRewardIntegrationId()
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		return o.EffectSetLoyaltyPointsExpiryDate.HasRewardIntegrationId()
+	}
+	if o.EffectShowBundleMetadata != nil {
+		return o.EffectShowBundleMetadata.HasRewardIntegrationId()
+	}
+	if o.EffectShowNotification != nil {
+		return o.EffectShowNotification.HasRewardIntegrationId()
+	}
+	if o.EffectStartAchievementProgress != nil {
+		return o.EffectStartAchievementProgress.HasRewardIntegrationId()
+	}
+	if o.EffectUnlockReward != nil {
+		return o.EffectUnlockReward.HasRewardIntegrationId()
+	}
+	if o.EffectUseReward != nil {
+		return o.EffectUseReward.HasRewardIntegrationId()
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		return o.EffectWillAwardGiveaway.HasRewardIntegrationId()
+	}
+	return o.sharedFieldsFallback().HasRewardIntegrationId()
+}
+
+// SetRewardIntegrationId sets RewardIntegrationId on the actual instance and on the shared fields.
+func (o *Effect) SetRewardIntegrationId(v string) {
+	o.sharedFieldsFallback().SetRewardIntegrationId(v)
+	if o.EffectAcceptCoupon != nil {
+		o.EffectAcceptCoupon.SetRewardIntegrationId(v)
+	}
+	if o.EffectAcceptReferral != nil {
+		o.EffectAcceptReferral.SetRewardIntegrationId(v)
+	}
+	if o.EffectAddFreeItem != nil {
+		o.EffectAddFreeItem.SetRewardIntegrationId(v)
+	}
+	if o.EffectAddLoyaltyPoints != nil {
+		o.EffectAddLoyaltyPoints.SetRewardIntegrationId(v)
+	}
+	if o.EffectAddNegativeLoyaltyPoints != nil {
+		o.EffectAddNegativeLoyaltyPoints.SetRewardIntegrationId(v)
+	}
+	if o.EffectAddToAudience != nil {
+		o.EffectAddToAudience.SetRewardIntegrationId(v)
+	}
+	if o.EffectAwardGiveaway != nil {
+		o.EffectAwardGiveaway.SetRewardIntegrationId(v)
+	}
+	if o.EffectBoostLoyaltyTier != nil {
+		o.EffectBoostLoyaltyTier.SetRewardIntegrationId(v)
+	}
+	if o.EffectCallApi != nil {
+		o.EffectCallApi.SetRewardIntegrationId(v)
+	}
+	if o.EffectChangeLoyaltyTierLevel != nil {
+		o.EffectChangeLoyaltyTierLevel.SetRewardIntegrationId(v)
+	}
+	if o.EffectCouponCreated != nil {
+		o.EffectCouponCreated.SetRewardIntegrationId(v)
+	}
+	if o.EffectCustomEffect != nil {
+		o.EffectCustomEffect.SetRewardIntegrationId(v)
+	}
+	if o.EffectDeductLoyaltyPoints != nil {
+		o.EffectDeductLoyaltyPoints.SetRewardIntegrationId(v)
+	}
+	if o.EffectError != nil {
+		o.EffectError.SetRewardIntegrationId(v)
+	}
+	if o.EffectExtendLoyaltyPointsExpiryDate != nil {
+		o.EffectExtendLoyaltyPointsExpiryDate.SetRewardIntegrationId(v)
+	}
+	if o.EffectIncreaseAchievementProgress != nil {
+		o.EffectIncreaseAchievementProgress.SetRewardIntegrationId(v)
+	}
+	if o.EffectIncreaseAchievementProgressPerItem != nil {
+		o.EffectIncreaseAchievementProgressPerItem.SetRewardIntegrationId(v)
+	}
+	if o.EffectJoinLoyaltyProgram != nil {
+		o.EffectJoinLoyaltyProgram.SetRewardIntegrationId(v)
+	}
+	if o.EffectOffsetNegativeLoyaltyPoints != nil {
+		o.EffectOffsetNegativeLoyaltyPoints.SetRewardIntegrationId(v)
+	}
+	if o.EffectRedeemReferral != nil {
+		o.EffectRedeemReferral.SetRewardIntegrationId(v)
+	}
+	if o.EffectReferralCreated != nil {
+		o.EffectReferralCreated.SetRewardIntegrationId(v)
+	}
+	if o.EffectRejectCoupon != nil {
+		o.EffectRejectCoupon.SetRewardIntegrationId(v)
+	}
+	if o.EffectRejectReferral != nil {
+		o.EffectRejectReferral.SetRewardIntegrationId(v)
+	}
+	if o.EffectRemoveFromAudience != nil {
+		o.EffectRemoveFromAudience.SetRewardIntegrationId(v)
+	}
+	if o.EffectReserveCoupon != nil {
+		o.EffectReserveCoupon.SetRewardIntegrationId(v)
+	}
+	if o.EffectRollbackAddedLoyaltyPoints != nil {
+		o.EffectRollbackAddedLoyaltyPoints.SetRewardIntegrationId(v)
+	}
+	if o.EffectRollbackCoupon != nil {
+		o.EffectRollbackCoupon.SetRewardIntegrationId(v)
+	}
+	if o.EffectRollbackDeductedLoyaltyPoints != nil {
+		o.EffectRollbackDeductedLoyaltyPoints.SetRewardIntegrationId(v)
+	}
+	if o.EffectRollbackDiscount != nil {
+		o.EffectRollbackDiscount.SetRewardIntegrationId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgress != nil {
+		o.EffectRollbackIncreasedAchievementProgress.SetRewardIntegrationId(v)
+	}
+	if o.EffectRollbackIncreasedAchievementProgressPerItem != nil {
+		o.EffectRollbackIncreasedAchievementProgressPerItem.SetRewardIntegrationId(v)
+	}
+	if o.EffectRollbackReferral != nil {
+		o.EffectRollbackReferral.SetRewardIntegrationId(v)
+	}
+	if o.EffectRollbackTierBoost != nil {
+		o.EffectRollbackTierBoost.SetRewardIntegrationId(v)
+	}
+	if o.EffectRollbackUseReward != nil {
+		o.EffectRollbackUseReward.SetRewardIntegrationId(v)
+	}
+	if o.EffectSet != nil {
+		o.EffectSet.SetRewardIntegrationId(v)
+	}
+	if o.EffectSetDiscount != nil {
+		o.EffectSetDiscount.SetRewardIntegrationId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCost != nil {
+		o.EffectSetDiscountPerAdditionalCost.SetRewardIntegrationId(v)
+	}
+	if o.EffectSetDiscountPerAdditionalCostPerItem != nil {
+		o.EffectSetDiscountPerAdditionalCostPerItem.SetRewardIntegrationId(v)
+	}
+	if o.EffectSetDiscountPerItem != nil {
+		o.EffectSetDiscountPerItem.SetRewardIntegrationId(v)
+	}
+	if o.EffectSetLoyaltyPointsExpiryDate != nil {
+		o.EffectSetLoyaltyPointsExpiryDate.SetRewardIntegrationId(v)
+	}
+	if o.EffectShowBundleMetadata != nil {
+		o.EffectShowBundleMetadata.SetRewardIntegrationId(v)
+	}
+	if o.EffectShowNotification != nil {
+		o.EffectShowNotification.SetRewardIntegrationId(v)
+	}
+	if o.EffectStartAchievementProgress != nil {
+		o.EffectStartAchievementProgress.SetRewardIntegrationId(v)
+	}
+	if o.EffectUnlockReward != nil {
+		o.EffectUnlockReward.SetRewardIntegrationId(v)
+	}
+	if o.EffectUseReward != nil {
+		o.EffectUseReward.SetRewardIntegrationId(v)
+	}
+	if o.EffectWillAwardGiveaway != nil {
+		o.EffectWillAwardGiveaway.SetRewardIntegrationId(v)
 	}
 }
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *Effect) UnmarshalJSON(data []byte) error {
 	var err error
+	// the fields that all schemas share do not depend on which one matches
+	if err = json.Unmarshal(data, &dst.EffectEntity); err != nil {
+		return fmt.Errorf("failed to unmarshal the fields that all Effect schemas share: %s", err.Error())
+	}
+
 	// use discriminator value to speed up the lookup
 	var jsonDict map[string]interface{}
 	err = newStrictDecoder(data).Decode(&jsonDict)

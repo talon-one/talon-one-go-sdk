@@ -1020,6 +1020,7 @@ docs/WillAwardGiveawayEffectProps.md
 docs/WithinCheckAttributeBlock.md
 docs/WithinCheckAttributeBlock1End.md
 docs/WithinCheckAttributeBlock1Start.md
+effect_shared_fields_test.go
 git_push.sh
 go.mod
 go.sum
