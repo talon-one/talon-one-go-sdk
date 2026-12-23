@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | **string** | Destination type can be Google Cloud Storage (gcs) or file. | 
-**Compression** | Pointer to **string** | Compression applied to the exported file. | [optional] [default to "none"]
-**Path** | Pointer to **string** | Directory on the exporter host where the file is written. Required for file destinations; must be omitted for gcs. | [optional] 
-**Bucket** | Pointer to **string** | GCS bucket name for storage. Absent for file. | [optional] 
+**Type** | **string** | Identifies a local file destination. | 
+**Compression** | Pointer to [**ExportJobDestinationCompression**](ExportJobDestinationCompression.md) |  | [optional] [default to EXPORTJOBDESTINATIONCOMPRESSION_NONE]
+**Path** | **string** | Directory on the exporter host where the file is written. | 
+**Bucket** | **string** | Amazon S3 bucket where the export is written. | 
 
 ## Methods
 
 ### NewExportJobDestination
 
-`func NewExportJobDestination(type_ string, ) *ExportJobDestination`
+`func NewExportJobDestination(type_ string, path string, bucket string, ) *ExportJobDestination`
 
 NewExportJobDestination instantiates a new ExportJobDestination object
 This constructor will assign default values to properties that have it defined,
@@ -50,20 +50,20 @@ SetType sets Type field to given value.
 
 ### GetCompression
 
-`func (o *ExportJobDestination) GetCompression() string`
+`func (o *ExportJobDestination) GetCompression() ExportJobDestinationCompression`
 
 GetCompression returns the Compression field if non-nil, zero value otherwise.
 
 ### GetCompressionOk
 
-`func (o *ExportJobDestination) GetCompressionOk() (*string, bool)`
+`func (o *ExportJobDestination) GetCompressionOk() (*ExportJobDestinationCompression, bool)`
 
 GetCompressionOk returns a tuple with the Compression field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCompression
 
-`func (o *ExportJobDestination) SetCompression(v string)`
+`func (o *ExportJobDestination) SetCompression(v ExportJobDestinationCompression)`
 
 SetCompression sets Compression field to given value.
 
@@ -92,11 +92,6 @@ and a boolean to check if the value has been set.
 
 SetPath sets Path field to given value.
 
-### HasPath
-
-`func (o *ExportJobDestination) HasPath() bool`
-
-HasPath returns a boolean if a field has been set.
 
 ### GetBucket
 
@@ -117,11 +112,6 @@ and a boolean to check if the value has been set.
 
 SetBucket sets Bucket field to given value.
 
-### HasBucket
-
-`func (o *ExportJobDestination) HasBucket() bool`
-
-HasBucket returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

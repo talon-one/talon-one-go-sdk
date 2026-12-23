@@ -8185,7 +8185,7 @@ type ApiExportLoyaltyBalanceRequest struct {
 	balances         *string
 }
 
-// Used to return expired, active, and pending loyalty balances before this timestamp. You can enter any past, present, or future timestamp value.  &gt; [!note] **Note** &gt; - This must be an RFC3339 timestamp string. &gt; - You can include a time component in your string, for example, &#x60;T23:59:59&#x60; to specify the end of the day. The time zone setting &gt;   considered is &#x60;UTC&#x60;. If you do not include a time component, a default time value of &#x60;T00:00:00&#x60; (midnight) in &#x60;UTC&#x60; is considered.
+// Used to return expired, active, and pending loyalty balances before this timestamp. You can enter any past, present, or future timestamp value.  &gt; [!note] **Note** &gt; - This must be an RFC3339 timestamp string. &gt; - You can include a time component in your string, for example, &#x60;T23:59:59&#x60; to specify the end of the day. The time zone setting &gt;   considered is &#x60;UTC&#x60;. If you do not include a time component, a default time value of &#x60;T00:00:00&#x60; (midnight) in &#x60;UTC&#x60; is considered.  &gt; [!note] **Spent points and &#x60;endDate&#x60;**&lt;br&gt; &gt; The &#x60;spentBalance&#x60; column is calculated differently depending on &#x60;endDate&#x60;: &gt; - If you do not set &#x60;endDate&#x60;, or set it to within 1 minute of the time the request &gt;   is processed, &#x60;spentBalance&#x60; is a net value: the points deducted minus the points &gt;   reimbursed, for example, when a closed customer session is reopened. This matches &gt;   the spent points shown in the Campaign Manager and returned by the &gt;   [Get customer&#39;s loyalty balances](https://docs.talon.one/integration-api#tag/Loyalty/operation/getLoyaltyBalances) &gt;   endpoint without &#x60;endDate&#x60;. &gt; - If you set &#x60;endDate&#x60; to a time more than 1 minute before or after the time the request &gt;   is processed, &#x60;spentBalance&#x60; is a gross value: all points deducted up to &#x60;endDate&#x60;, &gt;   without subtracting reimbursements. &gt; &gt; For example, a customer redeems 75 points in a customer session. The session is closed, &gt; reopened, and closed again, so the ledger contains two deductions of 75 points and one &gt; reimbursement of 75 points. Without &#x60;endDate&#x60;, &#x60;spentBalance&#x60; is &#x60;75&#x60;. With &#x60;endDate&#x60; set &gt; to a time after these events, for example, &#x60;2024-05-31T00:00:00Z&#x60;, and more than 1 minute &gt; away from the time the request is processed, &#x60;spentBalance&#x60; is &#x60;150&#x60;.
 func (r ApiExportLoyaltyBalanceRequest) EndDate(endDate time.Time) ApiExportLoyaltyBalanceRequest {
 	r.endDate = &endDate
 	return r
@@ -8356,7 +8356,7 @@ type ApiExportLoyaltyBalancesRequest struct {
 	subledgerIds     *[]string
 }
 
-// Used to return expired, active, and pending loyalty balances before this timestamp. You can enter any past, present, or future timestamp value.  &gt; [!note] **Note** &gt; - This must be an RFC3339 timestamp string. &gt; - You can include a time component in your string, for example, &#x60;T23:59:59&#x60; to specify the end of the day. The time zone setting &gt;   considered is &#x60;UTC&#x60;. If you do not include a time component, a default time value of &#x60;T00:00:00&#x60; (midnight) in &#x60;UTC&#x60; is considered. &gt; - This parameter does not affect the &#x60;currentTier&#x60; field in the CSV file, which shows the customer&#39;s tier at the time of export.
+// Used to return expired, active, and pending loyalty balances before this timestamp. You can enter any past, present, or future timestamp value.  &gt; [!note] **Note** &gt; - This must be an RFC3339 timestamp string. &gt; - You can include a time component in your string, for example, &#x60;T23:59:59&#x60; to specify the end of the day. The time zone setting &gt;   considered is &#x60;UTC&#x60;. If you do not include a time component, a default time value of &#x60;T00:00:00&#x60; (midnight) in &#x60;UTC&#x60; is considered. &gt; - If the customer is assigned to a tier for the ledger, &#x60;currentTier&#x60; in the CSV file is that tier regardless of &#x60;endDate&#x60;. Otherwise, &#x60;currentTier&#x60; is the highest tier that the customer qualifies for based on &#x60;currentBalance&#x60; on &#x60;endDate&#x60;. Changing &#x60;endDate&#x60; can change this balance and the tier shown.  &gt; [!note] **Spent points and &#x60;endDate&#x60;**&lt;br&gt; &gt; The &#x60;spentBalance&#x60; column is calculated differently depending on &#x60;endDate&#x60;: &gt; - If you do not set &#x60;endDate&#x60;, or set it to within 1 minute of the time the request &gt;   is processed, &#x60;spentBalance&#x60; is a net value: the points deducted minus the points &gt;   reimbursed, for example, when a closed customer session is reopened. This matches &gt;   the spent points shown in the Campaign Manager and returned by the &gt;   [Get customer&#39;s loyalty balances](https://docs.talon.one/integration-api#tag/Loyalty/operation/getLoyaltyBalances) &gt;   endpoint without &#x60;endDate&#x60;. &gt; - If you set &#x60;endDate&#x60; to a time more than 1 minute before or after the time the request &gt;   is processed, &#x60;spentBalance&#x60; is a gross value: all points deducted up to &#x60;endDate&#x60;, &gt;   without subtracting reimbursements. &gt; &gt; For example, a customer redeems 75 points in a customer session. The session is closed, &gt; reopened, and closed again, so the ledger contains two deductions of 75 points and one &gt; reimbursement of 75 points. Without &#x60;endDate&#x60;, &#x60;spentBalance&#x60; is &#x60;75&#x60;. With &#x60;endDate&#x60; set &gt; to a time after these events, for example, &#x60;2024-05-31T00:00:00Z&#x60;, and more than 1 minute &gt; away from the time the request is processed, &#x60;spentBalance&#x60; is &#x60;150&#x60;.
 func (r ApiExportLoyaltyBalancesRequest) EndDate(endDate time.Time) ApiExportLoyaltyBalancesRequest {
 	r.endDate = &endDate
 	return r
@@ -8396,8 +8396,15 @@ The generated file contains the following columns:
 - `pendingBalance`: The number of pending points.
 - `expiredBalance`: The number of expired points.
 - `spentBalance`: The number of spent points.
-- `currentTier`: The tier that the customer is in at the time of the export.
+- `currentTier`: The tier of the customer based on their loyalty points. Tier boosts, which temporarily move a customer to a higher tier, are not included.
+  - If the loyalty program uses immediate tier downgrades, `currentTier` is the highest tier that the customer qualifies for based on `currentBalance`. The field is empty if the customer does not qualify for any tier.
+  - If the loyalty program uses scheduled tier downgrades, `currentTier` is the tier that the customer is assigned to for the ledger when the export runs.
+  - If the loyalty program uses scheduled tier downgrades but the customer is not assigned to any tier, `currentTier` is the highest tier that the customer qualifies for based on `currentBalance`. The field is empty if the customer does not qualify for any tier.
+
 - `negativeBalance`: The number of negative points. Only contains a value when requested via `balances` and the program uses negative points.
+
+For more information about loyalty tiers, see
+[Using loyalty tiers](https://docs.talon.one/docs/product/loyalty-programs/profile-based/using-loyalty-tiers).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param loyaltyProgramId The identifier for the loyalty program.
@@ -8540,7 +8547,7 @@ type ApiExportLoyaltyCardBalancesRequest struct {
 	balances         *string
 }
 
-// Used to return expired, active, and pending loyalty balances before this timestamp. You can enter any past, present, or future timestamp value.  &gt; [!note] **Note** &gt; - This must be an RFC3339 timestamp string. &gt; - You can include a time component in your string, for example, &#x60;T23:59:59&#x60; to specify the end of the day. The time zone setting &gt;   considered is &#x60;UTC&#x60;. If you do not include a time component, a default time value of &#x60;T00:00:00&#x60; (midnight) in &#x60;UTC&#x60; is considered.
+// Used to return expired, active, and pending loyalty balances before this timestamp. You can enter any past, present, or future timestamp value.  &gt; [!note] **Note** &gt; - This must be an RFC3339 timestamp string. &gt; - You can include a time component in your string, for example, &#x60;T23:59:59&#x60; to specify the end of the day. The time zone setting &gt;   considered is &#x60;UTC&#x60;. If you do not include a time component, a default time value of &#x60;T00:00:00&#x60; (midnight) in &#x60;UTC&#x60; is considered.  &gt; [!note] **Spent points and &#x60;endDate&#x60;**&lt;br&gt; &gt; The &#x60;spentBalance&#x60; column is calculated differently depending on whether you set &#x60;endDate&#x60;: &gt; - Without &#x60;endDate&#x60;, &#x60;spentBalance&#x60; is a net value: the points deducted minus the points &gt;   reimbursed, for example, when a closed customer session is reopened. &gt; - With &#x60;endDate&#x60;, &#x60;spentBalance&#x60; is a gross value: all points deducted up to &#x60;endDate&#x60;, &gt;   without subtracting reimbursements. This applies even when &#x60;endDate&#x60; is close to &gt;   the current time. &gt; &gt; For example, a customer redeems 75 points from a loyalty card in a customer session. The &gt; session is closed, reopened, and closed again, so the ledger contains two deductions of &gt; 75 points and one reimbursement of 75 points. Without &#x60;endDate&#x60;, &#x60;spentBalance&#x60; is &#x60;75&#x60;. &gt; With &#x60;endDate&#x60; set to a time after these events, for example, &#x60;2024-05-31T00:00:00Z&#x60;, &gt; &#x60;spentBalance&#x60; is &#x60;150&#x60;.
 func (r ApiExportLoyaltyCardBalancesRequest) EndDate(endDate time.Time) ApiExportLoyaltyCardBalancesRequest {
 	r.endDate = &endDate
 	return r
@@ -8572,14 +8579,19 @@ The CSV file contains the following columns:
 expression `^[A-Za-z0-9._%+@-]+$`.
 - `cardState`:The state of the loyalty card. It can be `active` or
 `inactive`.
-- `currentBalance`: The current point balance.
-- `pendingBalance`: The number of pending points.
-- `expiredBalance`: The number of expired points.
-- `spentBalance`: The number of spent points.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param loyaltyProgramId Identifier of the card-based loyalty program containing the loyalty card. You can get the ID with the [List loyalty programs](https://docs.talon.one/management-api#tag/Loyalty/operation/getLoyaltyPrograms) endpoint.
-	@return ApiExportLoyaltyCardBalancesRequest
+  - `currentBalance`: The current point balance.
+
+  - `pendingBalance`: The number of pending points.
+
+  - `expiredBalance`: The number of expired points.
+
+  - `spentBalance`: The number of spent points. Depending on `endDate`, this is a net value
+    (reimbursements subtracted) or a gross value (reimbursements not subtracted). See `endDate`.
+
+    @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+    @param loyaltyProgramId Identifier of the card-based loyalty program containing the loyalty card. You can get the ID with the [List loyalty programs](https://docs.talon.one/management-api#tag/Loyalty/operation/getLoyaltyPrograms) endpoint.
+    @return ApiExportLoyaltyCardBalancesRequest
 */
 func (a *ManagementAPIService) ExportLoyaltyCardBalances(ctx context.Context, loyaltyProgramId int64) ApiExportLoyaltyCardBalancesRequest {
 	return ApiExportLoyaltyCardBalancesRequest{
@@ -18709,7 +18721,7 @@ type ApiGetLoyaltyLedgerBalancesRequest struct {
 	includeProjectedTier *bool
 }
 
-// Used to return expired, active, and pending loyalty balances before this timestamp. You can enter any past, present, or future timestamp value.  &gt; [!note] **Note** &gt; - This must be an RFC3339 timestamp string. &gt; - You can include a time component in your string, for example, &#x60;T23:59:59&#x60; to specify the end of the day. The time zone setting &gt;   considered is &#x60;UTC&#x60;. If you do not include a time component, a default time value of &#x60;T00:00:00&#x60; (midnight) in &#x60;UTC&#x60; is considered.
+// Used to return expired, active, and pending loyalty balances before this timestamp. You can enter any past, present, or future timestamp value.  &gt; [!note] **Note** &gt; - This must be an RFC3339 timestamp string. &gt; - You can include a time component in your string, for example, &#x60;T23:59:59&#x60; to specify the end of the day. The time zone setting &gt;   considered is &#x60;UTC&#x60;. If you do not include a time component, a default time value of &#x60;T00:00:00&#x60; (midnight) in &#x60;UTC&#x60; is considered.  &gt; [!note] **Spent points and &#x60;endDate&#x60;**&lt;br&gt; &gt; &#x60;spentPoints&#x60; is calculated differently depending on whether you set &#x60;endDate&#x60;: &gt; - Without &#x60;endDate&#x60;, &#x60;spentPoints&#x60; is a net value: the points deducted minus the points &gt;   reimbursed, for example, when a closed customer session is reopened. This matches &gt;   the spent points shown in the Campaign Manager. &gt; - With &#x60;endDate&#x60;, &#x60;spentPoints&#x60; is a gross value: all points deducted up to &#x60;endDate&#x60;, &gt;   without subtracting reimbursements. This applies even when &#x60;endDate&#x60; is close to &gt;   the current time. &gt; &gt; For example, a customer redeems 75 points in a customer session. The session is closed, &gt; reopened, and closed again, so the ledger contains two deductions of 75 points and one &gt; reimbursement of 75 points. Without &#x60;endDate&#x60;, &#x60;spentPoints&#x60; is &#x60;75&#x60;. With &#x60;endDate&#x60; set &gt; to a time after these events, for example, &#x60;2024-05-31T00:00:00Z&#x60;, &#x60;spentPoints&#x60; is &#x60;150&#x60;.
 func (r ApiGetLoyaltyLedgerBalancesRequest) EndDate(endDate time.Time) ApiGetLoyaltyLedgerBalancesRequest {
 	r.endDate = &endDate
 	return r
@@ -18721,13 +18733,13 @@ func (r ApiGetLoyaltyLedgerBalancesRequest) SubledgerId(subledgerId string) ApiG
 	return r
 }
 
-// Indicates whether tier information is included in the response.  When set to &#x60;true&#x60;, the response includes information about the current tier and the number of points required to move to next tier.
+// Indicates whether tier information is included in the response.  When set to &#x60;true&#x60;, the response includes information about the current tier and the number of points required to move to next tier.  Cannot be combined with &#x60;endDate&#x60;.
 func (r ApiGetLoyaltyLedgerBalancesRequest) IncludeTiers(includeTiers bool) ApiGetLoyaltyLedgerBalancesRequest {
 	r.includeTiers = &includeTiers
 	return r
 }
 
-// Indicates whether the customer&#39;s projected tier information is included in the response.  When set to &#x60;true&#x60;, the response includes information about the customer&#39;s active points and the name of the projected tier.  **Note** We recommend filtering by &#x60;subledgerId&#x60; for better performance.
+// Indicates whether the customer&#39;s projected tier information is included in the response.  When set to &#x60;true&#x60;, the response includes information about the customer&#39;s active points and the name of the projected tier.  Cannot be combined with &#x60;endDate&#x60;.  **Note** We recommend filtering by &#x60;subledgerId&#x60; for better performance.
 func (r ApiGetLoyaltyLedgerBalancesRequest) IncludeProjectedTier(includeProjectedTier bool) ApiGetLoyaltyLedgerBalancesRequest {
 	r.includeProjectedTier = &includeProjectedTier
 	return r

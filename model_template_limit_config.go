@@ -20,7 +20,7 @@ var _ MappedNullable = &TemplateLimitConfig{}
 
 // TemplateLimitConfig struct for TemplateLimitConfig
 type TemplateLimitConfig struct {
-	// The limitable action to which this limit applies. For example: - `setDiscount` - `setDiscountEffect` - `redeemCoupon` - `createCoupon`
+	// The limitable action to which this [budget limit](https://docs.talon.one/docs/product/campaigns/settings/manage-campaign-budgets) applies. For example: - `setDiscount` - `setDiscountEffect` - `createCoupon` - `redeemCoupon` - `createReferral` - `redeemReferral` - `createLoyaltyPoints` - `createLoyaltyPointsEffect` - `redeemLoyaltyPoints` - `redeemLoyaltyPointsEffect` - `awardGiveaway` - `customEffect` - `callApi` - `addFreeItemEffect`
 	Action string `json:"action"`
 	// The value to set for the limit.
 	Limit float32 `json:"limit"`

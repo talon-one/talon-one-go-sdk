@@ -28,7 +28,7 @@ type LimitCounter struct {
 	AccountId int64 `json:"accountId"`
 	// Unique ID for this entity.
 	Id int64 `json:"id"`
-	// The limitable action of the limit counter.
+	// The limitable action of the limit counter. For example: - `setDiscount` - `setDiscountEffect` - `createCoupon` - `redeemCoupon` - `createReferral` - `redeemReferral` - `createLoyaltyPoints` - `createLoyaltyPointsEffect` - `redeemLoyaltyPoints` - `redeemLoyaltyPointsEffect` - `awardGiveaway` - `customEffect` - `callApi` - `addFreeItemEffect`
 	Action string `json:"action"`
 	// The profile ID for which this limit counter is used.
 	ProfileId *int64 `json:"profileId,omitempty"`

@@ -408,6 +408,10 @@ docs/ExpiringPointsData.md
 docs/Export.md
 docs/ExportJob.md
 docs/ExportJobDestination.md
+docs/ExportJobDestinationCompression.md
+docs/ExportJobDestinationFile.md
+docs/ExportJobDestinationGCS.md
+docs/ExportJobDestinationS3.md
 docs/ExportJobLog.md
 docs/ExportJobLogResult.md
 docs/ExportJobStatus.md
@@ -522,12 +526,16 @@ docs/IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.md
 docs/IntegrationHubEventRecord.md
 docs/IntegrationHubEventStatusUpdate.md
 docs/IntegrationHubEventType.md
+docs/IntegrationHubExpiringPointsJobParams.md
 docs/IntegrationHubFlow.md
 docs/IntegrationHubFlowConfig.md
 docs/IntegrationHubFlowConfigResponse.md
 docs/IntegrationHubFlowResponse.md
 docs/IntegrationHubFlowWithConfig.md
 docs/IntegrationHubInstance.md
+docs/IntegrationHubJobCreated.md
+docs/IntegrationHubJobParams.md
+docs/IntegrationHubJobStatus.md
 docs/IntegrationHubPaginatedEventPayload.md
 docs/IntegrationHubPaginatedEventPayloadDataInner.md
 docs/IntegrationProfileEntity.md
@@ -619,6 +627,7 @@ docs/LoyaltyProgramLedgers.md
 docs/LoyaltyProgramTransaction.md
 docs/LoyaltySubLedger.md
 docs/LoyaltyTier.md
+docs/LoyaltyTransactionReference.md
 docs/MCPCompleteOAuthSession.md
 docs/MCPKey.md
 docs/MCPOAuthClient.md
@@ -694,6 +703,7 @@ docs/NewExportJob.md
 docs/NewExternalInvitation.md
 docs/NewGiveawaysPool.md
 docs/NewIntegrationHubCoupons.md
+docs/NewIntegrationHubJob.md
 docs/NewInternalAudience.md
 docs/NewInvitation.md
 docs/NewInviteEmail.md
@@ -998,6 +1008,8 @@ docs/UpdateRiskNotification.md
 docs/UpdateRole.md
 docs/UpdateStore.md
 docs/UpdateSupportRequest.md
+docs/UpdateTierBlock.md
+docs/UpdateTierBlock1Program.md
 docs/UpdateUser.md
 docs/UseRewardEffectProps.md
 docs/User.md
@@ -1412,6 +1424,10 @@ model_expiring_points_data.go
 model_export.go
 model_export_job.go
 model_export_job_destination.go
+model_export_job_destination_compression.go
+model_export_job_destination_file.go
+model_export_job_destination_gcs.go
+model_export_job_destination_s3.go
 model_export_job_log.go
 model_export_job_log_result.go
 model_export_job_status.go
@@ -1525,12 +1541,16 @@ model_integration_hub_event_payload_loyalty_profile_based_tier_upgrade_notificat
 model_integration_hub_event_record.go
 model_integration_hub_event_status_update.go
 model_integration_hub_event_type.go
+model_integration_hub_expiring_points_job_params.go
 model_integration_hub_flow.go
 model_integration_hub_flow_config.go
 model_integration_hub_flow_config_response.go
 model_integration_hub_flow_response.go
 model_integration_hub_flow_with_config.go
 model_integration_hub_instance.go
+model_integration_hub_job_created.go
+model_integration_hub_job_params.go
+model_integration_hub_job_status.go
 model_integration_hub_paginated_event_payload.go
 model_integration_hub_paginated_event_payload_data_inner.go
 model_integration_profile_entity.go
@@ -1622,6 +1642,7 @@ model_loyalty_program_ledgers.go
 model_loyalty_program_transaction.go
 model_loyalty_sub_ledger.go
 model_loyalty_tier.go
+model_loyalty_transaction_reference.go
 model_management_key.go
 model_manager_config.go
 model_map_selector_step.go
@@ -1696,6 +1717,7 @@ model_new_export_job.go
 model_new_external_invitation.go
 model_new_giveaways_pool.go
 model_new_integration_hub_coupons.go
+model_new_integration_hub_job.go
 model_new_internal_audience.go
 model_new_invitation.go
 model_new_invite_email.go
@@ -2000,6 +2022,8 @@ model_update_risk_notification.go
 model_update_role.go
 model_update_store.go
 model_update_support_request.go
+model_update_tier_block.go
+model_update_tier_block_1_program.go
 model_update_user.go
 model_use_reward_effect_props.go
 model_user.go

@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **Created** | Pointer to **time.Time** | The timestamp when the loyalty transaction occurred. | [optional] 
 **AwaitsActivation** | Pointer to **bool** | Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date. | [optional] 
 **ValidityDuration** | Pointer to **string** | The duration for which the points remain active, relative to the activation date.  **Note**: This only applies to points for which &#x60;AwaitsActivation&#x60; is &#x60;true&#x60; and &#x60;ExpiryDate&#x60; is not set.  | [optional] 
+**ReferenceTransactions** | Pointer to [**[]LoyaltyTransactionReference**](LoyaltyTransactionReference.md) | The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions.  | [optional] 
 
 ## Methods
 
@@ -447,6 +448,31 @@ SetValidityDuration sets ValidityDuration field to given value.
 `func (o *LoyaltyCardPointsAddedDeductedNotification) HasValidityDuration() bool`
 
 HasValidityDuration returns a boolean if a field has been set.
+
+### GetReferenceTransactions
+
+`func (o *LoyaltyCardPointsAddedDeductedNotification) GetReferenceTransactions() []LoyaltyTransactionReference`
+
+GetReferenceTransactions returns the ReferenceTransactions field if non-nil, zero value otherwise.
+
+### GetReferenceTransactionsOk
+
+`func (o *LoyaltyCardPointsAddedDeductedNotification) GetReferenceTransactionsOk() (*[]LoyaltyTransactionReference, bool)`
+
+GetReferenceTransactionsOk returns a tuple with the ReferenceTransactions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReferenceTransactions
+
+`func (o *LoyaltyCardPointsAddedDeductedNotification) SetReferenceTransactions(v []LoyaltyTransactionReference)`
+
+SetReferenceTransactions sets ReferenceTransactions field to given value.
+
+### HasReferenceTransactions
+
+`func (o *LoyaltyCardPointsAddedDeductedNotification) HasReferenceTransactions() bool`
+
+HasReferenceTransactions returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

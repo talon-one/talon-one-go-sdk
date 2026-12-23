@@ -58,8 +58,10 @@ type LoyaltyCardPointsAddedDeductedNotification struct {
 	// Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.
 	AwaitsActivation *bool `json:"AwaitsActivation,omitempty"`
 	// The duration for which the points remain active, relative to the activation date.  **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
-	ValidityDuration     *string `json:"ValidityDuration,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ValidityDuration *string `json:"ValidityDuration,omitempty"`
+	// The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions.
+	ReferenceTransactions []LoyaltyTransactionReference `json:"ReferenceTransactions,omitempty"`
+	AdditionalProperties  map[string]interface{}
 }
 
 type _LoyaltyCardPointsAddedDeductedNotification LoyaltyCardPointsAddedDeductedNotification
@@ -591,6 +593,38 @@ func (o *LoyaltyCardPointsAddedDeductedNotification) SetValidityDuration(v strin
 	o.ValidityDuration = &v
 }
 
+// GetReferenceTransactions returns the ReferenceTransactions field value if set, zero value otherwise.
+func (o *LoyaltyCardPointsAddedDeductedNotification) GetReferenceTransactions() []LoyaltyTransactionReference {
+	if o == nil || IsNil(o.ReferenceTransactions) {
+		var ret []LoyaltyTransactionReference
+		return ret
+	}
+	return o.ReferenceTransactions
+}
+
+// GetReferenceTransactionsOk returns a tuple with the ReferenceTransactions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LoyaltyCardPointsAddedDeductedNotification) GetReferenceTransactionsOk() ([]LoyaltyTransactionReference, bool) {
+	if o == nil || IsNil(o.ReferenceTransactions) {
+		return nil, false
+	}
+	return o.ReferenceTransactions, true
+}
+
+// HasReferenceTransactions returns a boolean if a field has been set.
+func (o *LoyaltyCardPointsAddedDeductedNotification) HasReferenceTransactions() bool {
+	if o != nil && !IsNil(o.ReferenceTransactions) {
+		return true
+	}
+
+	return false
+}
+
+// SetReferenceTransactions gets a reference to the given []LoyaltyTransactionReference and assigns it to the ReferenceTransactions field.
+func (o *LoyaltyCardPointsAddedDeductedNotification) SetReferenceTransactions(v []LoyaltyTransactionReference) {
+	o.ReferenceTransactions = v
+}
+
 func (o LoyaltyCardPointsAddedDeductedNotification) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -629,6 +663,9 @@ func (o LoyaltyCardPointsAddedDeductedNotification) ToMap() (map[string]interfac
 	}
 	if !IsNil(o.ValidityDuration) {
 		toSerialize["ValidityDuration"] = o.ValidityDuration
+	}
+	if !IsNil(o.ReferenceTransactions) {
+		toSerialize["ReferenceTransactions"] = o.ReferenceTransactions
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -705,6 +742,7 @@ func (o *LoyaltyCardPointsAddedDeductedNotification) UnmarshalJSON(data []byte) 
 		delete(additionalProperties, "Created")
 		delete(additionalProperties, "AwaitsActivation")
 		delete(additionalProperties, "ValidityDuration")
+		delete(additionalProperties, "ReferenceTransactions")
 		o.AdditionalProperties = additionalProperties
 	}
 

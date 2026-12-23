@@ -21,6 +21,8 @@ Name | Type | Description | Notes
 **Created** | Pointer to **time.Time** | The timestamp when the loyalty transaction occurred. | [optional] 
 **AwaitsActivation** | Pointer to **bool** | Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date. | [optional] 
 **ValidityDuration** | Pointer to **string** | The duration for which the points remain active, relative to the activation date.  **Note**: This only applies to points for which &#x60;AwaitsActivation&#x60; is &#x60;true&#x60; and &#x60;ExpiryDate&#x60; is not set.  | [optional] 
+**ReferenceTransactions** | Pointer to [**[]LoyaltyTransactionReference**](LoyaltyTransactionReference.md) | The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions.  | [optional] 
+**NegativeAmount** | Pointer to **float32** | The number of deducted points that exceeded the active points balance  and were recorded as negative points. This property is returned only when  negative points are enabled and the deduction created negative points.  | [optional] 
 
 ## Methods
 
@@ -405,6 +407,56 @@ SetValidityDuration sets ValidityDuration field to given value.
 `func (o *LoyaltyPointsAddedDeductedNotification) HasValidityDuration() bool`
 
 HasValidityDuration returns a boolean if a field has been set.
+
+### GetReferenceTransactions
+
+`func (o *LoyaltyPointsAddedDeductedNotification) GetReferenceTransactions() []LoyaltyTransactionReference`
+
+GetReferenceTransactions returns the ReferenceTransactions field if non-nil, zero value otherwise.
+
+### GetReferenceTransactionsOk
+
+`func (o *LoyaltyPointsAddedDeductedNotification) GetReferenceTransactionsOk() (*[]LoyaltyTransactionReference, bool)`
+
+GetReferenceTransactionsOk returns a tuple with the ReferenceTransactions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReferenceTransactions
+
+`func (o *LoyaltyPointsAddedDeductedNotification) SetReferenceTransactions(v []LoyaltyTransactionReference)`
+
+SetReferenceTransactions sets ReferenceTransactions field to given value.
+
+### HasReferenceTransactions
+
+`func (o *LoyaltyPointsAddedDeductedNotification) HasReferenceTransactions() bool`
+
+HasReferenceTransactions returns a boolean if a field has been set.
+
+### GetNegativeAmount
+
+`func (o *LoyaltyPointsAddedDeductedNotification) GetNegativeAmount() float32`
+
+GetNegativeAmount returns the NegativeAmount field if non-nil, zero value otherwise.
+
+### GetNegativeAmountOk
+
+`func (o *LoyaltyPointsAddedDeductedNotification) GetNegativeAmountOk() (*float32, bool)`
+
+GetNegativeAmountOk returns a tuple with the NegativeAmount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNegativeAmount
+
+`func (o *LoyaltyPointsAddedDeductedNotification) SetNegativeAmount(v float32)`
+
+SetNegativeAmount sets NegativeAmount field to given value.
+
+### HasNegativeAmount
+
+`func (o *LoyaltyPointsAddedDeductedNotification) HasNegativeAmount() bool`
+
+HasNegativeAmount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

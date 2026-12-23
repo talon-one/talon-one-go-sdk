@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | Unique identifier for this block. | [optional] [readonly] 
 **Type** | **string** | Identifies the block variant and determines which additional properties are present in it. | 
 **Tags** | Pointer to **[]string** | Semantic labels attached to this block. | [optional] [readonly] 
-**Operator** | **string** | An indicator of how the block compares its elements. | 
+**Operator** | **string** | The action to perform. | 
 **Blocks** | [**[]Block**](Block.md) | Child blocks evaluated according to the operator. | 
 **OnFailure** | Pointer to [**[]Block**](Block.md) | Promotion blocks evaluated when this block fails or returns false. | [optional] 
 **OnError** | Pointer to [**map[string][]Block**](array.md) | Named error handlers evaluated when a specific error occurs. | [optional] 
@@ -36,8 +36,8 @@ Name | Type | Description | Notes
 **Values** | [**LocationCheckAttributeBlock1Values**](LocationCheckAttributeBlock1Values.md) |  | 
 **Count** | **interface{}** | The count threshold for this operator. | 
 **Audience** | [**AudienceBlockReference**](AudienceBlockReference.md) | The audience to add the customer to or remove them from. | 
-**Program** | [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) | The loyalty program whose balance points are deducted from. | 
-**Subledger** | **string** | The name of the subledger to deduct points from. Can be empty if this block deducts from the loyalty program&#39;s main ledger instead of a subledger. | 
+**Program** | [**UpdateTierBlock1Program**](UpdateTierBlock1Program.md) |  | 
+**Subledger** | **string** | The name of the subledger to update the tier in, if subledgers are enabled for the loyalty program. Can be empty if this block boosts the tier in the loyalty program&#39;s main ledger instead of a subledger. | 
 **Balance** | **string** | The type of balance to check:  - &#x60;current&#x60; is the sum of currently active points  - &#x60;pending&#x60; is the sum of pending points.  - &#x60;negative&#x60; is the sum of negative points. It cannot be used with a subledger.  - &#x60;tentativeCurrent&#x60; is the tentative points balance within the current open customer session. | 
 **Redeem** | **bool** | When &#x60;true&#x60;, the referral code is redeemed. | 
 **Achievement** | [**AchievementBlockReference**](AchievementBlockReference.md) | The achievement to check for. | 
@@ -53,23 +53,24 @@ Name | Type | Description | Notes
 **UsageLimit** | Pointer to [**CreateReferralBlock1UsageLimit**](CreateReferralBlock1UsageLimit.md) |  | [optional] 
 **DiscountLimit** | Pointer to [**CreateCouponBlock1DiscountLimit**](CreateCouponBlock1DiscountLimit.md) |  | [optional] 
 **StartDate** | Pointer to **interface{}** | Timestamp at which the awarded points become active. Mutually exclusive with &#x60;awaitsActivation&#x60;. | [optional] 
-**ExpiryDate** | Pointer to **interface{}** | Timestamp at which the awarded points expire. Mutually exclusive with &#x60;validityDuration&#x60;. | [optional] 
+**ExpiryDate** | **interface{}** | Expiration date of the loyalty tier boost. | 
 **Attributes** | Pointer to **interface{}** | Custom attributes associated with this referral code. | [optional] 
 **ValidCharacters** | Pointer to **string** | Characters used to generate the random parts of a code. | [optional] 
 **Pattern** | Pointer to **string** | The pattern used to generate codes, such as coupon codes, referral codes, and loyalty cards. The character &#x60;#&#x60; is a placeholder and is replaced by a random character from the &#x60;validCharacters&#x60; set.  | [optional] 
 **FriendId** | **string** | An optional integration ID of the friend&#39;s profile. | 
 **Recipient** | **string** | The customer profile that receives the points. &#x60;Current&#x60; targets the customer in the current session; &#x60;Advocate&#x60; targets the person who invited their friend via referral program. | 
 **JoinDate** | **interface{}** | The date and time the customer joins the program. Cannot be in the future. Accepts one of: - An absolute timestamp in RFC 3339 format (e.g. &#x60;2026-01-15T10:00:00Z&#x60;). - A reference to a value, such as &#x60;{{$Now}}&#x60; or an attribute. - A relative time: an object with a &#x60;baseline&#x60; time, a &#x60;duration&#x60;, and an &#x60;operator&#x60;   that is &#x60;laterBy&#x60; or &#x60;earlierBy&#x60;. - A rounded time: an object with a &#x60;baseline&#x60; time, a &#x60;unit&#x60; (such as &#x60;day&#x60;, &#x60;hour&#x60; or   &#x60;month&#x60;), and a &#x60;direction&#x60; that is &#x60;start&#x60; or &#x60;end&#x60;. The baseline must be a relative   time whose duration uses the same unit.  See the examples for each form. | 
-**Tier** | [**TierBlockReference**](TierBlockReference.md) | The tier to check for. | 
+**Tier** | [**TierBlockReference**](TierBlockReference.md) | The tier to update. | 
 **AwaitsActivation** | Pointer to **bool** | When &#x60;true&#x60;, the awarded points require manual or delayed activation before becoming active. Mutually exclusive with &#x60;startDate&#x60;. | [optional] 
 **ValidityDuration** | Pointer to **string** | Relative duration (e.g. &#x60;30D&#x60;) after which the awarded points expire. Mutually exclusive with &#x60;expiryDate&#x60;. | [optional] 
 **PendingDuration** | Pointer to **string** | Relative duration (e.g. &#x60;3D&#x60;) the awarded points remain pending before activation. | [optional] 
+**Reason** | **string** | The reason for the tier update.  | 
 
 ## Methods
 
 ### NewBlock
 
-`func NewBlock(type_ string, operator string, blocks []Block, name string, value RedeemLoyaltyPointsBlock1Value, partial bool, target AwardLoyaltyPointsTarget, expression []interface{}, notificationType string, title string, body string, sku string, quantity string, giveawayPool GiveawayPoolBlockReference, profile string, attribute AttributeBlockReference, min interface{}, max interface{}, start WithinCheckAttributeBlock1Start, end WithinCheckAttributeBlock1End, values LocationCheckAttributeBlock1Values, count interface{}, audience AudienceBlockReference, program LoyaltyProgramBlockReference, subledger string, balance string, redeem bool, achievement AchievementBlockReference, webhook WebhookBlockReference, customEffect CustomEffectBlockReference, eventType string, action string, campaignId CreateReferralBlock1CampaignId, recipientId string, storeInSession bool, friendId string, recipient string, joinDate interface{}, tier TierBlockReference, ) *Block`
+`func NewBlock(type_ string, operator string, blocks []Block, name string, value RedeemLoyaltyPointsBlock1Value, partial bool, target AwardLoyaltyPointsTarget, expression []interface{}, notificationType string, title string, body string, sku string, quantity string, giveawayPool GiveawayPoolBlockReference, profile string, attribute AttributeBlockReference, min interface{}, max interface{}, start WithinCheckAttributeBlock1Start, end WithinCheckAttributeBlock1End, values LocationCheckAttributeBlock1Values, count interface{}, audience AudienceBlockReference, program UpdateTierBlock1Program, subledger string, balance string, redeem bool, achievement AchievementBlockReference, webhook WebhookBlockReference, customEffect CustomEffectBlockReference, eventType string, action string, campaignId CreateReferralBlock1CampaignId, recipientId string, storeInSession bool, expiryDate interface{}, friendId string, recipient string, joinDate interface{}, tier TierBlockReference, reason string, ) *Block`
 
 NewBlock instantiates a new Block object
 This constructor will assign default values to properties that have it defined,
@@ -801,20 +802,20 @@ SetAudience sets Audience field to given value.
 
 ### GetProgram
 
-`func (o *Block) GetProgram() LoyaltyProgramBlockReference`
+`func (o *Block) GetProgram() UpdateTierBlock1Program`
 
 GetProgram returns the Program field if non-nil, zero value otherwise.
 
 ### GetProgramOk
 
-`func (o *Block) GetProgramOk() (*LoyaltyProgramBlockReference, bool)`
+`func (o *Block) GetProgramOk() (*UpdateTierBlock1Program, bool)`
 
 GetProgramOk returns a tuple with the Program field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProgram
 
-`func (o *Block) SetProgram(v LoyaltyProgramBlockReference)`
+`func (o *Block) SetProgram(v UpdateTierBlock1Program)`
 
 SetProgram sets Program field to given value.
 
@@ -1193,11 +1194,6 @@ and a boolean to check if the value has been set.
 
 SetExpiryDate sets ExpiryDate field to given value.
 
-### HasExpiryDate
-
-`func (o *Block) HasExpiryDate() bool`
-
-HasExpiryDate returns a boolean if a field has been set.
 
 ### SetExpiryDateNil
 
@@ -1458,6 +1454,26 @@ SetPendingDuration sets PendingDuration field to given value.
 `func (o *Block) HasPendingDuration() bool`
 
 HasPendingDuration returns a boolean if a field has been set.
+
+### GetReason
+
+`func (o *Block) GetReason() string`
+
+GetReason returns the Reason field if non-nil, zero value otherwise.
+
+### GetReasonOk
+
+`func (o *Block) GetReasonOk() (*string, bool)`
+
+GetReasonOk returns a tuple with the Reason field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReason
+
+`func (o *Block) SetReason(v string)`
+
+SetReason sets Reason field to given value.
+
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

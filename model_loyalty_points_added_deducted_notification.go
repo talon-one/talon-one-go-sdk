@@ -54,7 +54,11 @@ type LoyaltyPointsAddedDeductedNotification struct {
 	// Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.
 	AwaitsActivation *bool `json:"AwaitsActivation,omitempty"`
 	// The duration for which the points remain active, relative to the activation date.  **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
-	ValidityDuration     *string `json:"ValidityDuration,omitempty"`
+	ValidityDuration *string `json:"ValidityDuration,omitempty"`
+	// The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions.
+	ReferenceTransactions []LoyaltyTransactionReference `json:"ReferenceTransactions,omitempty"`
+	// The number of deducted points that exceeded the active points balance  and were recorded as negative points. This property is returned only when  negative points are enabled and the deduction created negative points.
+	NegativeAmount       *float32 `json:"NegativeAmount,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -537,6 +541,70 @@ func (o *LoyaltyPointsAddedDeductedNotification) SetValidityDuration(v string) {
 	o.ValidityDuration = &v
 }
 
+// GetReferenceTransactions returns the ReferenceTransactions field value if set, zero value otherwise.
+func (o *LoyaltyPointsAddedDeductedNotification) GetReferenceTransactions() []LoyaltyTransactionReference {
+	if o == nil || IsNil(o.ReferenceTransactions) {
+		var ret []LoyaltyTransactionReference
+		return ret
+	}
+	return o.ReferenceTransactions
+}
+
+// GetReferenceTransactionsOk returns a tuple with the ReferenceTransactions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LoyaltyPointsAddedDeductedNotification) GetReferenceTransactionsOk() ([]LoyaltyTransactionReference, bool) {
+	if o == nil || IsNil(o.ReferenceTransactions) {
+		return nil, false
+	}
+	return o.ReferenceTransactions, true
+}
+
+// HasReferenceTransactions returns a boolean if a field has been set.
+func (o *LoyaltyPointsAddedDeductedNotification) HasReferenceTransactions() bool {
+	if o != nil && !IsNil(o.ReferenceTransactions) {
+		return true
+	}
+
+	return false
+}
+
+// SetReferenceTransactions gets a reference to the given []LoyaltyTransactionReference and assigns it to the ReferenceTransactions field.
+func (o *LoyaltyPointsAddedDeductedNotification) SetReferenceTransactions(v []LoyaltyTransactionReference) {
+	o.ReferenceTransactions = v
+}
+
+// GetNegativeAmount returns the NegativeAmount field value if set, zero value otherwise.
+func (o *LoyaltyPointsAddedDeductedNotification) GetNegativeAmount() float32 {
+	if o == nil || IsNil(o.NegativeAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.NegativeAmount
+}
+
+// GetNegativeAmountOk returns a tuple with the NegativeAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LoyaltyPointsAddedDeductedNotification) GetNegativeAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.NegativeAmount) {
+		return nil, false
+	}
+	return o.NegativeAmount, true
+}
+
+// HasNegativeAmount returns a boolean if a field has been set.
+func (o *LoyaltyPointsAddedDeductedNotification) HasNegativeAmount() bool {
+	if o != nil && !IsNil(o.NegativeAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetNegativeAmount gets a reference to the given float32 and assigns it to the NegativeAmount field.
+func (o *LoyaltyPointsAddedDeductedNotification) SetNegativeAmount(v float32) {
+	o.NegativeAmount = &v
+}
+
 func (o LoyaltyPointsAddedDeductedNotification) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -573,6 +641,12 @@ func (o LoyaltyPointsAddedDeductedNotification) ToMap() (map[string]interface{},
 	}
 	if !IsNil(o.ValidityDuration) {
 		toSerialize["ValidityDuration"] = o.ValidityDuration
+	}
+	if !IsNil(o.ReferenceTransactions) {
+		toSerialize["ReferenceTransactions"] = o.ReferenceTransactions
+	}
+	if !IsNil(o.NegativeAmount) {
+		toSerialize["NegativeAmount"] = o.NegativeAmount
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -645,6 +719,8 @@ func (o *LoyaltyPointsAddedDeductedNotification) UnmarshalJSON(data []byte) (err
 		delete(additionalProperties, "Created")
 		delete(additionalProperties, "AwaitsActivation")
 		delete(additionalProperties, "ValidityDuration")
+		delete(additionalProperties, "ReferenceTransactions")
+		delete(additionalProperties, "NegativeAmount")
 		o.AdditionalProperties = additionalProperties
 	}
 
