@@ -13,239 +13,149 @@ package talon
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
-// checks if the ExportJobDestination type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ExportJobDestination{}
-
-// ExportJobDestination struct for ExportJobDestination
+// ExportJobDestination - Identifies where an export job writes its output. The `type` field selects the destination.
 type ExportJobDestination struct {
-	// Destination type can be Google Cloud Storage (gcs) or file.
-	Type string `json:"type"`
-	// Compression applied to the exported file.
-	Compression *string `json:"compression,omitempty"`
-	// Directory on the exporter host where the file is written. Required for file destinations; must be omitted for gcs.
-	Path *string `json:"path,omitempty" validate:"regexp=^/?[A-Za-z0-9_-][A-Za-z0-9._/-]*$"`
-	// GCS bucket name for storage. Absent for file.
-	Bucket               *string `json:"bucket,omitempty" validate:"regexp=^[a-z0-9][a-z0-9._-]{1\\,61}[a-z0-9]$"`
-	AdditionalProperties map[string]interface{}
+	ExportJobDestinationFile *ExportJobDestinationFile
+	ExportJobDestinationGCS  *ExportJobDestinationGCS
+	ExportJobDestinationS3   *ExportJobDestinationS3
 }
 
-type _ExportJobDestination ExportJobDestination
-
-// NewExportJobDestination instantiates a new ExportJobDestination object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func BuildExportJobDestination(type_ string) *ExportJobDestination {
-	this := ExportJobDestination{}
-	this.Type = type_
-	var compression string = "none"
-	this.Compression = &compression
-	return &this
-}
-
-// NewExportJobDestinationWithDefaults instantiates a new ExportJobDestination object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewExportJobDestinationWithDefaults() *ExportJobDestination {
-	this := ExportJobDestination{}
-	var compression string = "none"
-	this.Compression = &compression
-	return &this
-}
-
-// GetType returns the Type field value
-func (o *ExportJobDestination) GetType() string {
-	if o == nil {
-		var ret string
-		return ret
+// ExportJobDestinationFileAsExportJobDestination is a convenience function that returns ExportJobDestinationFile wrapped in ExportJobDestination
+func ExportJobDestinationFileAsExportJobDestination(v *ExportJobDestinationFile) ExportJobDestination {
+	return ExportJobDestination{
+		ExportJobDestinationFile: v,
 	}
-
-	return o.Type
 }
 
-// GetTypeOk returns a tuple with the Type field value
-// and a boolean to check if the value has been set.
-func (o *ExportJobDestination) GetTypeOk() (*string, bool) {
-	if o == nil {
-		return nil, false
+// ExportJobDestinationGCSAsExportJobDestination is a convenience function that returns ExportJobDestinationGCS wrapped in ExportJobDestination
+func ExportJobDestinationGCSAsExportJobDestination(v *ExportJobDestinationGCS) ExportJobDestination {
+	return ExportJobDestination{
+		ExportJobDestinationGCS: v,
 	}
-	return &o.Type, true
 }
 
-// SetType sets field value
-func (o *ExportJobDestination) SetType(v string) {
-	o.Type = v
-}
-
-// GetCompression returns the Compression field value if set, zero value otherwise.
-func (o *ExportJobDestination) GetCompression() string {
-	if o == nil || IsNil(o.Compression) {
-		var ret string
-		return ret
+// ExportJobDestinationS3AsExportJobDestination is a convenience function that returns ExportJobDestinationS3 wrapped in ExportJobDestination
+func ExportJobDestinationS3AsExportJobDestination(v *ExportJobDestinationS3) ExportJobDestination {
+	return ExportJobDestination{
+		ExportJobDestinationS3: v,
 	}
-	return *o.Compression
 }
 
-// GetCompressionOk returns a tuple with the Compression field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ExportJobDestination) GetCompressionOk() (*string, bool) {
-	if o == nil || IsNil(o.Compression) {
-		return nil, false
-	}
-	return o.Compression, true
-}
-
-// HasCompression returns a boolean if a field has been set.
-func (o *ExportJobDestination) HasCompression() bool {
-	if o != nil && !IsNil(o.Compression) {
-		return true
-	}
-
-	return false
-}
-
-// SetCompression gets a reference to the given string and assigns it to the Compression field.
-func (o *ExportJobDestination) SetCompression(v string) {
-	o.Compression = &v
-}
-
-// GetPath returns the Path field value if set, zero value otherwise.
-func (o *ExportJobDestination) GetPath() string {
-	if o == nil || IsNil(o.Path) {
-		var ret string
-		return ret
-	}
-	return *o.Path
-}
-
-// GetPathOk returns a tuple with the Path field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ExportJobDestination) GetPathOk() (*string, bool) {
-	if o == nil || IsNil(o.Path) {
-		return nil, false
-	}
-	return o.Path, true
-}
-
-// HasPath returns a boolean if a field has been set.
-func (o *ExportJobDestination) HasPath() bool {
-	if o != nil && !IsNil(o.Path) {
-		return true
-	}
-
-	return false
-}
-
-// SetPath gets a reference to the given string and assigns it to the Path field.
-func (o *ExportJobDestination) SetPath(v string) {
-	o.Path = &v
-}
-
-// GetBucket returns the Bucket field value if set, zero value otherwise.
-func (o *ExportJobDestination) GetBucket() string {
-	if o == nil || IsNil(o.Bucket) {
-		var ret string
-		return ret
-	}
-	return *o.Bucket
-}
-
-// GetBucketOk returns a tuple with the Bucket field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ExportJobDestination) GetBucketOk() (*string, bool) {
-	if o == nil || IsNil(o.Bucket) {
-		return nil, false
-	}
-	return o.Bucket, true
-}
-
-// HasBucket returns a boolean if a field has been set.
-func (o *ExportJobDestination) HasBucket() bool {
-	if o != nil && !IsNil(o.Bucket) {
-		return true
-	}
-
-	return false
-}
-
-// SetBucket gets a reference to the given string and assigns it to the Bucket field.
-func (o *ExportJobDestination) SetBucket(v string) {
-	o.Bucket = &v
-}
-
-func (o ExportJobDestination) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+// Unmarshal JSON data into one of the pointers in the struct
+func (dst *ExportJobDestination) UnmarshalJSON(data []byte) error {
+	var err error
+	// use discriminator value to speed up the lookup
+	var jsonDict map[string]interface{}
+	err = newStrictDecoder(data).Decode(&jsonDict)
 	if err != nil {
-		return []byte{}, err
-	}
-	return json.Marshal(toSerialize)
-}
-
-func (o ExportJobDestination) ToMap() (map[string]interface{}, error) {
-	toSerialize := map[string]interface{}{}
-	toSerialize["type"] = o.Type
-	if !IsNil(o.Compression) {
-		toSerialize["compression"] = o.Compression
-	}
-	if !IsNil(o.Path) {
-		toSerialize["path"] = o.Path
-	}
-	if !IsNil(o.Bucket) {
-		toSerialize["bucket"] = o.Bucket
+		return fmt.Errorf("failed to unmarshal JSON into map for the discriminator lookup")
 	}
 
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
-	}
-
-	return toSerialize, nil
-}
-
-func (o *ExportJobDestination) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"type",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
+	// check if the discriminator value is 'file'
+	if jsonDict["type"] == "file" {
+		// try to unmarshal JSON data into ExportJobDestinationFile
+		err = json.Unmarshal(data, &dst.ExportJobDestinationFile)
+		if err == nil {
+			err = validator.Validate(dst.ExportJobDestinationFile)
+		}
+		if err == nil {
+			return nil // data stored in dst.ExportJobDestinationFile, return on the first match
+		} else {
+			dst.ExportJobDestinationFile = nil
+			return fmt.Errorf("failed to unmarshal ExportJobDestination as ExportJobDestinationFile: %s", err.Error())
 		}
 	}
 
-	varExportJobDestination := _ExportJobDestination{}
-
-	err = json.Unmarshal(data, &varExportJobDestination)
-
-	if err != nil {
-		return err
+	// check if the discriminator value is 'gcs'
+	if jsonDict["type"] == "gcs" {
+		// try to unmarshal JSON data into ExportJobDestinationGCS
+		err = json.Unmarshal(data, &dst.ExportJobDestinationGCS)
+		if err == nil {
+			err = validator.Validate(dst.ExportJobDestinationGCS)
+		}
+		if err == nil {
+			return nil // data stored in dst.ExportJobDestinationGCS, return on the first match
+		} else {
+			dst.ExportJobDestinationGCS = nil
+			return fmt.Errorf("failed to unmarshal ExportJobDestination as ExportJobDestinationGCS: %s", err.Error())
+		}
 	}
 
-	*o = ExportJobDestination(varExportJobDestination)
-
-	additionalProperties := make(map[string]interface{})
-
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "type")
-		delete(additionalProperties, "compression")
-		delete(additionalProperties, "path")
-		delete(additionalProperties, "bucket")
-		o.AdditionalProperties = additionalProperties
+	// check if the discriminator value is 's3'
+	if jsonDict["type"] == "s3" {
+		// try to unmarshal JSON data into ExportJobDestinationS3
+		err = json.Unmarshal(data, &dst.ExportJobDestinationS3)
+		if err == nil {
+			err = validator.Validate(dst.ExportJobDestinationS3)
+		}
+		if err == nil {
+			return nil // data stored in dst.ExportJobDestinationS3, return on the first match
+		} else {
+			dst.ExportJobDestinationS3 = nil
+			return fmt.Errorf("failed to unmarshal ExportJobDestination as ExportJobDestinationS3: %s", err.Error())
+		}
 	}
 
-	return err
+	return nil
+}
+
+// Marshal data from the first non-nil pointers in the struct to JSON
+func (src ExportJobDestination) MarshalJSON() ([]byte, error) {
+	if src.ExportJobDestinationFile != nil {
+		return json.Marshal(&src.ExportJobDestinationFile)
+	}
+
+	if src.ExportJobDestinationGCS != nil {
+		return json.Marshal(&src.ExportJobDestinationGCS)
+	}
+
+	if src.ExportJobDestinationS3 != nil {
+		return json.Marshal(&src.ExportJobDestinationS3)
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// Get the actual instance
+func (obj *ExportJobDestination) GetActualInstance() interface{} {
+	if obj == nil {
+		return nil
+	}
+	if obj.ExportJobDestinationFile != nil {
+		return obj.ExportJobDestinationFile
+	}
+
+	if obj.ExportJobDestinationGCS != nil {
+		return obj.ExportJobDestinationGCS
+	}
+
+	if obj.ExportJobDestinationS3 != nil {
+		return obj.ExportJobDestinationS3
+	}
+
+	// all schemas are nil
+	return nil
+}
+
+// Get the actual instance value
+func (obj ExportJobDestination) GetActualInstanceValue() interface{} {
+	if obj.ExportJobDestinationFile != nil {
+		return *obj.ExportJobDestinationFile
+	}
+
+	if obj.ExportJobDestinationGCS != nil {
+		return *obj.ExportJobDestinationGCS
+	}
+
+	if obj.ExportJobDestinationS3 != nil {
+		return *obj.ExportJobDestinationS3
+	}
+
+	// all schemas are nil
+	return nil
 }
 
 type NullableExportJobDestination struct {

@@ -52,7 +52,7 @@ type RuleFailureReason struct {
 	EvaluationGroupID *int64 `json:"evaluationGroupID,omitempty"`
 	// The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
 	EvaluationGroupMode *string `json:"evaluationGroupMode,omitempty"`
-	// The limitable action of the budget limit that was reached.
+	// The limitable action of the budget limit that was reached. For example: - `setDiscount` - `setDiscountEffect` - `createCoupon` - `redeemCoupon` - `createReferral` - `redeemReferral` - `createLoyaltyPoints` - `createLoyaltyPointsEffect` - `redeemLoyaltyPoints` - `redeemLoyaltyPointsEffect` - `awardGiveaway` - `customEffect` - `callApi` - `addFreeItemEffect`
 	BudgetAction *string `json:"budgetAction,omitempty"`
 	// The configured budget limit that was reached.
 	BudgetLimit *float32 `json:"budgetLimit,omitempty"`

@@ -46,6 +46,7 @@ type Block struct {
 	UpdateAudienceMembershipBlock       *UpdateAudienceMembershipBlock
 	UpdateLoyaltyPointsExpiryBlock      *UpdateLoyaltyPointsExpiryBlock
 	UpdateLoyaltyProgramMembershipBlock *UpdateLoyaltyProgramMembershipBlock
+	UpdateTierBlock                     *UpdateTierBlock
 }
 
 // AwardDiscountBlockAsBlock is a convenience function that returns AwardDiscountBlock wrapped in Block
@@ -241,6 +242,13 @@ func UpdateLoyaltyPointsExpiryBlockAsBlock(v *UpdateLoyaltyPointsExpiryBlock) Bl
 func UpdateLoyaltyProgramMembershipBlockAsBlock(v *UpdateLoyaltyProgramMembershipBlock) Block {
 	return Block{
 		UpdateLoyaltyProgramMembershipBlock: v,
+	}
+}
+
+// UpdateTierBlockAsBlock is a convenience function that returns UpdateTierBlock wrapped in Block
+func UpdateTierBlockAsBlock(v *UpdateTierBlock) Block {
+	return Block{
+		UpdateTierBlock: v,
 	}
 }
 
@@ -674,6 +682,21 @@ func (dst *Block) UnmarshalJSON(data []byte) error {
 		}
 	}
 
+	// check if the discriminator value is 'updateTier'
+	if jsonDict["type"] == "updateTier" {
+		// try to unmarshal JSON data into UpdateTierBlock
+		err = json.Unmarshal(data, &dst.UpdateTierBlock)
+		if err == nil {
+			err = validator.Validate(dst.UpdateTierBlock)
+		}
+		if err == nil {
+			return nil // data stored in dst.UpdateTierBlock, return on the first match
+		} else {
+			dst.UpdateTierBlock = nil
+			return fmt.Errorf("failed to unmarshal Block as UpdateTierBlock: %s", err.Error())
+		}
+	}
+
 	return nil
 }
 
@@ -789,6 +812,10 @@ func (src Block) MarshalJSON() ([]byte, error) {
 
 	if src.UpdateLoyaltyProgramMembershipBlock != nil {
 		return json.Marshal(&src.UpdateLoyaltyProgramMembershipBlock)
+	}
+
+	if src.UpdateTierBlock != nil {
+		return json.Marshal(&src.UpdateTierBlock)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -911,6 +938,10 @@ func (obj *Block) GetActualInstance() interface{} {
 		return obj.UpdateLoyaltyProgramMembershipBlock
 	}
 
+	if obj.UpdateTierBlock != nil {
+		return obj.UpdateTierBlock
+	}
+
 	// all schemas are nil
 	return nil
 }
@@ -1027,6 +1058,10 @@ func (obj Block) GetActualInstanceValue() interface{} {
 
 	if obj.UpdateLoyaltyProgramMembershipBlock != nil {
 		return *obj.UpdateLoyaltyProgramMembershipBlock
+	}
+
+	if obj.UpdateTierBlock != nil {
+		return *obj.UpdateTierBlock
 	}
 
 	// all schemas are nil
